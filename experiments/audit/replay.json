@@ -1,0 +1,44 @@
+[
+  {
+    "trial": "feedback-3f8f503860fc489b977d9ee27468dfd7.json",
+    "task": "gcd",
+    "passed": 48,
+    "total": 48
+  },
+  {
+    "trial": "feedback-6abb8604081b4fc28ff9d759d67749b5.json",
+    "task": "gcd",
+    "passed": 48,
+    "total": 48
+  },
+  {
+    "trial": "full-76263047f7f947a0868790d455464526.json",
+    "task": "gcd",
+    "passed": 48,
+    "total": 48
+  },
+  {
+    "trial": "no-adversary-35c50efecaf3468d87860f24a827b9d0.json",
+    "task": "gcd",
+    "passed": 48,
+    "total": 48
+  },
+  {
+    "trial": "no-adversary-a2f3819db9c54b389bd1461c67ff95ae.json",
+    "task": "gcd",
+    "passed": 48,
+    "total": 48
+  },
+  {
+    "trial": "single-503f60ea71a5491e9fd02674c63ab90a.json",
+    "task": "gcd",
+    "passed": 48,
+    "total": 48
+  },
+  {
+    "trial": "single-657b2e8ff990420d8a1efaad08e65fa1.json",
+    "task": "gcd",
+    "passed": 48,
+    "total": 48
+  }
+]

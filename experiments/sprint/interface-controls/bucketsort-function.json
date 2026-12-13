@@ -1,0 +1,77 @@
+{
+  "task": "bucketsort",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "6f030cfcff2ad1fc199ee2ce1566f9a24f1f160d40c5b7b00c7779b6e9035cba",
+  "baseline": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          2
+        ],
+        3
+      ],
+      "expected": [
+        0,
+        2,
+        2
+      ],
+      "actual": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          0
+        ],
+        2
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        0
+      ],
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.796,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"sort nonnegative integer array with exclusive upper bound k\", \"function\": \"def bucketsort(arr, k):\\n    counts = [0] * k\\n    for x in arr:\\n        counts[x] += 1\\n\\n    sorted_arr = []\\n    for i, count in enumerate(arr):\\n        sorted_arr.extend([i] * count)\\n\\n    return sorted_arr\", \"observations\": [{\"args\": [[2, 0, 2], 3], \"expected\": [0, 2, 2], \"actual\": [0, 0, 2, 2], \"passed\": false}, {\"args\": [[], 3], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [[1, 0], 2], \"expected\": [0, 1], \"actual\": [0], \"passed\": false}]}",
+      "response": "{\"function\": \"def bucketsort(arr, k):\\n    counts = [0] * k\\n    for x in arr:\\n        counts[x] += 1\\n\\n    sorted_arr = []\\n    for i, count in enumerate(arr):\\n        sorted:  # This line is faulty\\n        sorted_arr.extend([i] * count)\\n\\n    return sorted_arr\"}",
+      "input_tokens": 222,
+      "output_tokens": 82
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def bucketsort(arr, k):\n    counts = [0] * k\n    for x in arr:\n        counts[x] += 1\n\n    sorted_arr = []\n    for i, count in enumerate(arr):\n        sorted:  # This line is faulty\n        sorted_arr.extend([i] * count)\n\n    return sorted_arr"
+  },
+  "error": "Expected exactly one changed body line; observed 17 differing aligned lines and net length change 1",
+  "seconds": 3.2959999999729916
+}

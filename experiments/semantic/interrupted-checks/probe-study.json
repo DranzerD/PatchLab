@@ -1,0 +1,3705 @@
+[
+  {
+    "task": "bucketsort",
+    "diff": "--- a/bucketsort.py\n+++ b/bucketsort.py\n@@ -4,7 +4,7 @@\n         counts[x] += 1\n \n     sorted_arr = []\n-    for i, count in enumerate(arr):\n+    for i, count in enumerate(counts):\n         sorted_arr.extend([i] * count)\n \n     return sorted_arr\n",
+    "origins": [
+      "experiments\\sprint\\trials\\bucketsort-17-feedback.json",
+      "experiments\\sprint\\trials\\bucketsort-17-single.json"
+    ],
+    "calls": [
+      {
+        "role": "tester",
+        "seconds": 13.25,
+        "cap": 128,
+        "prompt": "Write new test inputs for this function. Use the named argument fields in each case.\n{\"contract\": \"sort nonnegative integer array with exclusive upper bound k\", \"patch\": \"--- a/bucketsort.py\\n+++ b/bucketsort.py\\n@@ -4,7 +4,7 @@\\n         counts[x] += 1\\n \\n     sorted_arr = []\\n-    for i, count in enumerate(arr):\\n+    for i, count in enumerate(counts):\\n         sorted_arr.extend([i] * count)\\n \\n     return sorted_arr\\n\", \"already_tested\": [[[2, 0, 2], 3], [[], 3], [[1, 0], 2]]}",
+        "response": "{\n  \"cases\": [\n    {\n      \"arr\": [2, 0, 2],\n      \"k\": 3\n    },\n    {\n      \"arr\": [],\n      \"k\": 3\n    },\n    {\n      \"arr\": [1, 0],\n      \"k\": 2\n    }\n  ]\n}",
+        "input_tokens": 162,
+        "output_tokens": 73
+      }
+    ],
+    "model": [],
+    "deterministic": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            2,
+            1,
+            4,
+            2
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            3,
+            4
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            3,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            3,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "public": [
+      {
+        "args": [
+          [
+            2,
+            0,
+            2
+          ],
+          3
+        ],
+        "expected": [
+          0,
+          2,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [],
+          3
+        ],
+        "expected": [],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            0
+          ],
+          2
+        ],
+        "expected": [
+          0,
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "grade": [
+      {
+        "args": [
+          [],
+          5
+        ],
+        "expected": [],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2
+          ],
+          5
+        ],
+        "expected": [
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          5
+        ],
+        "expected": [
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            4
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            0,
+            2,
+            3,
+            2
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            2,
+            4,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          2,
+          4,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            4
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            1,
+            4,
+            4,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          0,
+          1,
+          3,
+          4,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            1,
+            2,
+            4,
+            2,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            2,
+            4,
+            1,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4
+          ],
+          5
+        ],
+        "expected": [
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            1,
+            1,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            4,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          1,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            4
+          ],
+          5
+        ],
+        "expected": [
+          2,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            1,
+            0,
+            3,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          1,
+          3,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            3,
+            0,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            4,
+            2,
+            3,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            3,
+            3,
+            0,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          2,
+          3,
+          3,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            4,
+            4,
+            0,
+            2,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          1,
+          1,
+          2,
+          4,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            1,
+            4
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          2,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            4
+          ],
+          5
+        ],
+        "expected": [
+          4,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            2
+          ],
+          5
+        ],
+        "expected": [
+          2,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            0,
+            2,
+            4,
+            4
+          ],
+          5
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          4,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            3,
+            4,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          3,
+          3,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            4,
+            3,
+            3,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          3,
+          3,
+          3,
+          4,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            4,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3
+          ],
+          5
+        ],
+        "expected": [
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            4,
+            2
+          ],
+          5
+        ],
+        "expected": [
+          2,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            3,
+            3,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          1,
+          1,
+          3,
+          3,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ]
+  },
+  {
+    "task": "quicksort",
+    "diff": "--- a/quicksort.py\n+++ b/quicksort.py\n@@ -3,7 +3,7 @@\n         return []\n \n     pivot = arr[0]\n-    lesser = quicksort([x for x in arr[1:] if x < pivot])\n+    lesser = quicksort([x for x in arr[1:] if x <= pivot])\n     greater = quicksort([x for x in arr[1:] if x > pivot])\n     return lesser + [pivot] + greater\n \n",
+    "origins": [
+      "experiments\\sprint\\trials\\quicksort-17-feedback.json",
+      "experiments\\sprint\\trials\\quicksort-17-full.json",
+      "experiments\\sprint\\trials\\quicksort-17-no-adversary.json",
+      "experiments\\sprint\\typed-tests\\quicksort-17-full.json"
+    ],
+    "calls": [
+      {
+        "role": "tester",
+        "seconds": 3.422,
+        "cap": 128,
+        "prompt": "Write new test inputs for this function. Use the named argument fields in each case.\n{\"contract\": \"return array in ascending order preserving duplicates\", \"patch\": \"--- a/quicksort.py\\n+++ b/quicksort.py\\n@@ -3,7 +3,7 @@\\n         return []\\n \\n     pivot = arr[0]\\n-    lesser = quicksort([x for x in arr[1:] if x < pivot])\\n+    lesser = quicksort([x for x in arr[1:] if x <= pivot])\\n     greater = quicksort([x for x in arr[1:] if x > pivot])\\n     return lesser + [pivot] + greater\\n \\n\", \"already_tested\": [[[]], [[2, 1, 2]], [[3, 2, 1]]]}",
+        "response": "{\n  \"cases\": [\n    {\n      \"arr\": [\n        1,\n        2,\n        3\n      ]\n    },\n    {\n      \"arr\": [\n        2,\n        1,\n        2\n      ]\n    },\n    {\n      \"arr\": [\n        3,\n        2,\n        1\n      ]\n    }\n  ]\n}",
+        "input_tokens": 188,
+        "output_tokens": 83
+      }
+    ],
+    "model": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "deterministic": [
+      {
+        "args": [
+          [
+            4,
+            -2
+          ]
+        ],
+        "expected": [
+          -2,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            -1
+          ]
+        ],
+        "expected": [
+          -4,
+          -1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4
+          ]
+        ],
+        "expected": [
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "public": [
+      {
+        "args": [
+          []
+        ],
+        "expected": [],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "grade": [
+      {
+        "args": [
+          [
+            3,
+            1,
+            -2
+          ]
+        ],
+        "expected": [
+          -2,
+          1,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -1,
+            3,
+            2,
+            -2,
+            -1,
+            -1
+          ]
+        ],
+        "expected": [
+          -2,
+          -1,
+          -1,
+          -1,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -3,
+            -1,
+            0,
+            1,
+            -4
+          ]
+        ],
+        "expected": [
+          -4,
+          -3,
+          -1,
+          0,
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            -4,
+            -1,
+            3
+          ]
+        ],
+        "expected": [
+          -4,
+          -1,
+          0,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -1,
+            -2,
+            -3
+          ]
+        ],
+        "expected": [
+          -3,
+          -2,
+          -1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            2,
+            -2
+          ]
+        ],
+        "expected": [
+          -2,
+          0,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            -1,
+            1,
+            4
+          ]
+        ],
+        "expected": [
+          -1,
+          1,
+          2,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -1,
+            -4
+          ]
+        ],
+        "expected": [
+          -4,
+          -1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            2,
+            -1,
+            1,
+            1
+          ]
+        ],
+        "expected": [
+          -1,
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -3,
+            0
+          ]
+        ],
+        "expected": [
+          -3,
+          0
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            -1,
+            -3,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          -4,
+          -3,
+          -1,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            -3,
+            1,
+            -3,
+            -3
+          ]
+        ],
+        "expected": [
+          -3,
+          -3,
+          -3,
+          0,
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -1,
+            0,
+            -3,
+            -4
+          ]
+        ],
+        "expected": [
+          -4,
+          -3,
+          -1,
+          0
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            -4
+          ]
+        ],
+        "expected": [
+          -4,
+          -4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            2
+          ]
+        ],
+        "expected": [
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            3,
+            2,
+            2
+          ]
+        ],
+        "expected": [
+          -4,
+          2,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3
+          ]
+        ],
+        "expected": [
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            0,
+            4,
+            -4
+          ]
+        ],
+        "expected": [
+          -4,
+          -4,
+          0,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -2,
+            -3,
+            -2,
+            -2
+          ]
+        ],
+        "expected": [
+          -3,
+          -2,
+          -2,
+          -2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            0,
+            1,
+            -2
+          ]
+        ],
+        "expected": [
+          -2,
+          0,
+          1,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            4,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            -2,
+            2,
+            -2
+          ]
+        ],
+        "expected": [
+          -2,
+          -2,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            -2,
+            4,
+            -4
+          ]
+        ],
+        "expected": [
+          -4,
+          -2,
+          1,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            -1,
+            4,
+            1
+          ]
+        ],
+        "expected": [
+          -1,
+          1,
+          1,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -3,
+            -4
+          ]
+        ],
+        "expected": [
+          -4,
+          -3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            -3,
+            1
+          ]
+        ],
+        "expected": [
+          -3,
+          1,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            1,
+            1,
+            0,
+            -3,
+            -2
+          ]
+        ],
+        "expected": [
+          -3,
+          -2,
+          0,
+          1,
+          1,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            -1,
+            -1,
+            2,
+            -2,
+            -3
+          ]
+        ],
+        "expected": [
+          -3,
+          -2,
+          -1,
+          -1,
+          0,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -3,
+            -2,
+            -3,
+            1
+          ]
+        ],
+        "expected": [
+          -3,
+          -3,
+          -2,
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            1,
+            -3,
+            -1,
+            4
+          ]
+        ],
+        "expected": [
+          -3,
+          -1,
+          1,
+          3,
+          4
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            -4,
+            1,
+            -3,
+            -2,
+            -3
+          ]
+        ],
+        "expected": [
+          -4,
+          -3,
+          -3,
+          -2,
+          0,
+          1
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ]
+  },
+  {
+    "task": "sieve",
+    "diff": "--- a/sieve.py\n+++ b/sieve.py\n@@ -1,7 +1,7 @@\n def sieve(max):\n     primes = []\n     for n in range(2, max + 1):\n-        if any(n % p > 0 for p in primes):\n+        if all(n % p > 0 for p in primes):\n             primes.append(n)\n     return primes\n \n",
+    "origins": [
+      "experiments\\sprint\\trials\\sieve-17-feedback.json",
+      "experiments\\sprint\\trials\\sieve-17-full.json",
+      "experiments\\sprint\\trials\\sieve-17-no-adversary.json",
+      "experiments\\sprint\\trials\\sieve-17-single.json",
+      "experiments\\sprint\\typed-tests\\sieve-17-full.json"
+    ],
+    "calls": [
+      {
+        "role": "tester",
+        "seconds": 2.109,
+        "cap": 128,
+        "prompt": "Write new test inputs for this function. Use the named argument fields in each case.\n{\"contract\": \"primes up to positive bound inclusive\", \"patch\": \"--- a/sieve.py\\n+++ b/sieve.py\\n@@ -1,7 +1,7 @@\\n def sieve(max):\\n     primes = []\\n     for n in range(2, max + 1):\\n-        if any(n % p > 0 for p in primes):\\n+        if all(n % p > 0 for p in primes):\\n             primes.append(n)\\n     return primes\\n \\n\", \"already_tested\": [[1], [2], [10]]}",
+        "response": "{\n  \"cases\": [\n    {\n      \"max\": 1\n    },\n    {\n      \"max\": 2\n    },\n    {\n      \"max\": 10\n    }\n  ]\n}",
+        "input_tokens": 152,
+        "output_tokens": 45
+      }
+    ],
+    "model": [],
+    "deterministic": [
+      {
+        "args": [
+          76
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          37
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          49
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          42
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "public": [
+      {
+        "args": [
+          1
+        ],
+        "expected": [],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "grade": [
+      {
+        "args": [
+          72
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          65
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": [
+          2,
+          3,
+          5
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          19
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          13
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          29
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          62
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          74
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          59
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          58
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          63
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          28
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          14
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          68
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": [
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          47
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          66
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          36
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          22
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          15
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          75
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          46
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          21
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": [
+          2,
+          3,
+          5
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          79
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73,
+          79
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          69
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          35
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          33
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          73
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          54
+        ],
+        "expected": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ]
+  },
+  {
+    "task": "to_base",
+    "diff": "--- a/to_base.py\n+++ b/to_base.py\n@@ -6,7 +6,7 @@\n     while num > 0:\n         i = num % b\n         num = num // b\n-        result = result + alphabet[i]\n+        result = alphabet[i] + result\n     return result\n \n \n",
+    "origins": [
+      "experiments\\sprint\\trials\\to_base-17-feedback.json",
+      "experiments\\sprint\\trials\\to_base-17-full.json",
+      "experiments\\sprint\\trials\\to_base-17-no-adversary.json",
+      "experiments\\sprint\\trials\\to_base-17-single.json",
+      "experiments\\sprint\\typed-tests\\to_base-17-full.json"
+    ],
+    "calls": [
+      {
+        "role": "tester",
+        "seconds": 3.766,
+        "cap": 128,
+        "prompt": "Write new test inputs for this function. Use the named argument fields in each case.\n{\"contract\": \"represent positive integer in base 2 through 36 using uppercase digits\", \"patch\": \"--- a/to_base.py\\n+++ b/to_base.py\\n@@ -6,7 +6,7 @@\\n     while num > 0:\\n         i = num % b\\n         num = num // b\\n-        result = result + alphabet[i]\\n+        result = alphabet[i] + result\\n     return result\\n \\n \\n\", \"already_tested\": [[31, 16], [1, 2], [12, 10]]}",
+        "response": "{\n  \"cases\": [\n    {\n      \"num\": 0,\n      \"b\": 10\n    },\n    {\n      \"num\": 1,\n      \"b\": 16\n    },\n    {\n      \"num\": 10,\n      \"b\": 10\n    },\n    {\n      \"num\": 12,\n      \"b\": 10\n    }\n  ]\n}",
+        "input_tokens": 152,
+        "output_tokens": 89
+      }
+    ],
+    "model": [
+      {
+        "args": [
+          1,
+          16
+        ],
+        "expected": "1",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          10,
+          10
+        ],
+        "expected": "10",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "deterministic": [
+      {
+        "args": [
+          275,
+          29
+        ],
+        "expected": "9E",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          384,
+          17
+        ],
+        "expected": "15A",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          228,
+          6
+        ],
+        "expected": "1020",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          403,
+          32
+        ],
+        "expected": "CJ",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "public": [
+      {
+        "args": [
+          31,
+          16
+        ],
+        "expected": "1F",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          1,
+          2
+        ],
+        "expected": "1",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          12,
+          10
+        ],
+        "expected": "12",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "grade": [
+      {
+        "args": [
+          259,
+          28
+        ],
+        "expected": "97",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          329,
+          36
+        ],
+        "expected": "95",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          37,
+          32
+        ],
+        "expected": "15",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          184,
+          23
+        ],
+        "expected": "80",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          108,
+          32
+        ],
+        "expected": "3C",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          59,
+          29
+        ],
+        "expected": "21",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          269,
+          16
+        ],
+        "expected": "10D",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          318,
+          12
+        ],
+        "expected": "226",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          203,
+          4
+        ],
+        "expected": "3023",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          409,
+          4
+        ],
+        "expected": "12121",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          386,
+          9
+        ],
+        "expected": "468",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          89,
+          24
+        ],
+        "expected": "3H",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          299,
+          10
+        ],
+        "expected": "299",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          251,
+          34
+        ],
+        "expected": "7D",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          415,
+          3
+        ],
+        "expected": "120101",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          399,
+          20
+        ],
+        "expected": "JJ",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          117,
+          27
+        ],
+        "expected": "49",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          340,
+          17
+        ],
+        "expected": "130",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          55,
+          3
+        ],
+        "expected": "2001",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          445,
+          23
+        ],
+        "expected": "J8",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          302,
+          36
+        ],
+        "expected": "8E",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          389,
+          31
+        ],
+        "expected": "CH",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          334,
+          30
+        ],
+        "expected": "B4",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          394,
+          24
+        ],
+        "expected": "GA",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          151,
+          3
+        ],
+        "expected": "12121",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          313,
+          30
+        ],
+        "expected": "AD",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          53,
+          16
+        ],
+        "expected": "35",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          428,
+          18
+        ],
+        "expected": "15E",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          95,
+          14
+        ],
+        "expected": "6B",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          511,
+          25
+        ],
+        "expected": "KB",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          34,
+          15
+        ],
+        "expected": "24",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          314,
+          27
+        ],
+        "expected": "BH",
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ]
+  },
+  {
+    "task": "get_factors",
+    "diff": "--- a/get_factors.py\n+++ b/get_factors.py\n@@ -7,7 +7,7 @@\n         if n % i == 0:\n             return [i] + get_factors(n // i)\n \n-    return []\n+    return [n]\n \n \n \"\"\"\n",
+    "origins": [
+      "experiments\\sprint\\interface-controls\\get_factors-legacy.json"
+    ],
+    "calls": [
+      {
+        "role": "tester",
+        "seconds": 2.141,
+        "cap": 128,
+        "prompt": "Write new test inputs for this function. Use the named argument fields in each case.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"patch\": \"--- a/get_factors.py\\n+++ b/get_factors.py\\n@@ -7,7 +7,7 @@\\n         if n % i == 0:\\n             return [i] + get_factors(n // i)\\n \\n-    return []\\n+    return [n]\\n \\n \\n \\\"\\\"\\\"\\n\", \"already_tested\": [[1], [7], [12]]}",
+        "response": "{\n  \"cases\": [\n    {\n      \"n\": 12\n    },\n    {\n      \"n\": 7\n    },\n    {\n      \"n\": 1\n    }\n  ]\n}",
+        "input_tokens": 131,
+        "output_tokens": 45
+      }
+    ],
+    "model": [],
+    "deterministic": [
+      {
+        "args": [
+          92
+        ],
+        "expected": [
+          2,
+          2,
+          23
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          85
+        ],
+        "expected": [
+          5,
+          17
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          36
+        ],
+        "expected": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          32
+        ],
+        "expected": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "public": [
+      {
+        "args": [
+          1
+        ],
+        "expected": [],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": [
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          12
+        ],
+        "expected": [
+          2,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "grade": [
+      {
+        "args": [
+          2
+        ],
+        "expected": [
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          13
+        ],
+        "expected": [
+          13
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          61
+        ],
+        "expected": [
+          61
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          29
+        ],
+        "expected": [
+          29
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          98
+        ],
+        "expected": [
+          2,
+          7,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          56
+        ],
+        "expected": [
+          2,
+          2,
+          2,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          40
+        ],
+        "expected": [
+          2,
+          2,
+          2,
+          5
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          97
+        ],
+        "expected": [
+          97
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          21
+        ],
+        "expected": [
+          3,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          63
+        ],
+        "expected": [
+          3,
+          3,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          31
+        ],
+        "expected": [
+          31
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          17
+        ],
+        "expected": [
+          17
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          81
+        ],
+        "expected": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          24
+        ],
+        "expected": [
+          2,
+          2,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          38
+        ],
+        "expected": [
+          2,
+          19
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          44
+        ],
+        "expected": [
+          2,
+          2,
+          11
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          74
+        ],
+        "expected": [
+          2,
+          37
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          34
+        ],
+        "expected": [
+          2,
+          17
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          70
+        ],
+        "expected": [
+          2,
+          5,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          37
+        ],
+        "expected": [
+          37
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          91
+        ],
+        "expected": [
+          7,
+          13
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          88
+        ],
+        "expected": [
+          2,
+          2,
+          2,
+          11
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          18
+        ],
+        "expected": [
+          2,
+          3,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          59
+        ],
+        "expected": [
+          59
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          11
+        ],
+        "expected": [
+          11
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          96
+        ],
+        "expected": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          19
+        ],
+        "expected": [
+          19
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          80
+        ],
+        "expected": [
+          2,
+          2,
+          2,
+          2,
+          5
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          79
+        ],
+        "expected": [
+          79
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          58
+        ],
+        "expected": [
+          2,
+          29
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          8
+        ],
+        "expected": [
+          2,
+          2,
+          2
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          35
+        ],
+        "expected": [
+          5,
+          7
+        ],
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ]
+  },
+  {
+    "task": "kth",
+    "diff": "--- a/kth.py\n+++ b/kth.py\n@@ -4,7 +4,7 @@\n     above = [x for x in arr if x > pivot]\n \n     num_less = len(below)\n-    num_lessoreq = len(arr) - len(above)\n+    num_lessoreq = len(arr) - len(above) + 1\n \n     if k < num_less:\n         return kth(below, k)\n",
+    "origins": [
+      "experiments\\sprint\\interface-controls\\kth-legacy.json"
+    ],
+    "calls": [
+      {
+        "role": "tester",
+        "seconds": 3.157,
+        "cap": 128,
+        "prompt": "Write new test inputs for this function. Use the named argument fields in each case.\n{\"contract\": \"zero-based kth smallest array value\", \"patch\": \"--- a/kth.py\\n+++ b/kth.py\\n@@ -4,7 +4,7 @@\\n     above = [x for x in arr if x > pivot]\\n \\n     num_less = len(below)\\n-    num_lessoreq = len(arr) - len(above)\\n+    num_lessoreq = len(arr) - len(above) + 1\\n \\n     if k < num_less:\\n         return kth(below, k)\\n\", \"already_tested\": [[[1, 3, 2], 2], [[2, 1], 0], [[5], 0]]}",
+        "response": "{\n  \"cases\": [\n    {\n      \"arr\": [1, 3, 2],\n      \"k\": 2\n    },\n    {\n      \"arr\": [2, 1],\n      \"k\": 0\n    },\n    {\n      \"arr\": [5],\n      \"k\": 0\n    }\n  ]\n}",
+        "input_tokens": 181,
+        "output_tokens": 74
+      }
+    ],
+    "model": [],
+    "deterministic": [
+      {
+        "args": [
+          [
+            0,
+            -2,
+            -3,
+            3,
+            -4,
+            -3
+          ],
+          0
+        ],
+        "expected": -4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -3,
+            -2
+          ],
+          1
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            4,
+            2,
+            0,
+            4,
+            1
+          ],
+          0
+        ],
+        "expected": 0,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            1,
+            0,
+            -3,
+            -3
+          ],
+          4
+        ],
+        "expected": 4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "public": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            2
+          ],
+          2
+        ],
+        "expected": 3,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            1
+          ],
+          0
+        ],
+        "expected": 1,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          0
+        ],
+        "expected": 5,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ],
+    "grade": [
+      {
+        "args": [
+          [
+            -4,
+            4
+          ],
+          1
+        ],
+        "expected": 4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          0
+        ],
+        "expected": 1,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            -4,
+            0,
+            -3,
+            -2,
+            -2
+          ],
+          2
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            4,
+            2,
+            2
+          ],
+          0
+        ],
+        "expected": 2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            1
+          ],
+          0
+        ],
+        "expected": 1,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -3,
+            1,
+            3,
+            -3,
+            -2
+          ],
+          3
+        ],
+        "expected": 1,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -2,
+            4,
+            0,
+            -2,
+            -3,
+            -3
+          ],
+          2
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -2,
+            -3
+          ],
+          1
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            2,
+            -3,
+            0,
+            1
+          ],
+          4
+        ],
+        "expected": 2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0,
+            -1
+          ],
+          1
+        ],
+        "expected": 0,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            -3,
+            2
+          ],
+          1
+        ],
+        "expected": 2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -2,
+            -2,
+            0,
+            3,
+            -3
+          ],
+          2
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -2,
+            1,
+            -3
+          ],
+          0
+        ],
+        "expected": -3,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            -4,
+            -4,
+            -2
+          ],
+          2
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -1,
+            -3,
+            0,
+            0,
+            -2
+          ],
+          1
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            -2,
+            2,
+            1,
+            -4
+          ],
+          3
+        ],
+        "expected": 1,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            -4,
+            -3,
+            3
+          ],
+          1
+        ],
+        "expected": -4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4,
+            -2,
+            -2,
+            -1
+          ],
+          1
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            -4,
+            2,
+            2,
+            0
+          ],
+          1
+        ],
+        "expected": -4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          0
+        ],
+        "expected": 0,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            1
+          ],
+          0
+        ],
+        "expected": -4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            0,
+            1
+          ],
+          0
+        ],
+        "expected": 0,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            -4,
+            1,
+            3,
+            -2
+          ],
+          0
+        ],
+        "expected": -4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            0,
+            -2,
+            1,
+            2
+          ],
+          0
+        ],
+        "expected": -2,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            3,
+            3,
+            -1
+          ],
+          0
+        ],
+        "expected": -1,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            -2,
+            2,
+            3
+          ],
+          2
+        ],
+        "expected": 1,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -2,
+            -1,
+            2,
+            -4
+          ],
+          0
+        ],
+        "expected": -4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            2,
+            -3,
+            -4
+          ],
+          1
+        ],
+        "expected": -3,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3
+          ],
+          0
+        ],
+        "expected": 3,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            3,
+            4,
+            -1
+          ],
+          1
+        ],
+        "expected": 3,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            -4,
+            -1,
+            0,
+            4
+          ],
+          0
+        ],
+        "expected": -4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      },
+      {
+        "args": [
+          [
+            4
+          ],
+          0
+        ],
+        "expected": 4,
+        "actual": "Invalid or incomplete worker output",
+        "passed": false
+      }
+    ]
+  }
+]

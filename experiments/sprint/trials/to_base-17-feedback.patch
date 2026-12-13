@@ -1,0 +1,11 @@
+--- a/to_base.py
++++ b/to_base.py
+@@ -6,7 +6,7 @@
+     while num > 0:
+         i = num % b
+         num = num // b
+-        result = result + alphabet[i]
++        result = alphabet[i] + result
+     return result
+ 
+ 

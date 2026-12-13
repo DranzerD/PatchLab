@@ -1,0 +1,56 @@
+[
+  {
+    "trial": "hanoi-13-single-previous.json",
+    "task": "hanoi",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "hanoi-31-single-previous.json",
+    "task": "hanoi",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "kheapsort-13-feedback-statement.json",
+    "task": "kheapsort",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "kheapsort-13-single-statement.json",
+    "task": "kheapsort",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "kheapsort-31-feedback-statement.json",
+    "task": "kheapsort",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "kheapsort-31-single-statement.json",
+    "task": "kheapsort",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "knapsack-0-mutation-line.json",
+    "task": "knapsack",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "natural_list-13-full-statement.json",
+    "task": "natural_list",
+    "passed": 24,
+    "total": 24
+  },
+  {
+    "trial": "natural_list-31-full-statement.json",
+    "task": "natural_list",
+    "passed": 24,
+    "total": 24
+  }
+]

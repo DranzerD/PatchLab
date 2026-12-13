@@ -1,0 +1,150 @@
+{
+  "protocol": "sprint-v1",
+  "task": "quixbugs/possible_change",
+  "category": "combinatorial",
+  "seed": 17,
+  "mode": "feedback",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "9cad3eabf25c3b14ae92c70bbe63862c2478669691305a0a11b63001bed8d19d",
+  "source_sha256": "e21854dbb1a8f299bab639e71797a14989ab6bd6b700665a2056c48a70154917",
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.969,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}]}",
+      "response": "{ \"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total)\" }",
+      "input_tokens": 211,
+      "output_tokens": 50
+    },
+    {
+      "role": "repair",
+      "seconds": 1.297,
+      "cap": 462,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total)\"}, \"failures\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"RecursionError\"}, \"passed\": false}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}]}}",
+      "response": "{\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"\"}",
+      "input_tokens": 331,
+      "output_tokens": 30
+    },
+    {
+      "role": "repair",
+      "seconds": 1.843,
+      "cap": 432,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"\"}, \"validation_error\": \"Provide one corrected statement without line numbers or a code fence\"}}",
+      "response": "{\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total)\"}",
+      "input_tokens": 263,
+      "output_tokens": 47
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return possible_change(coins, total - first) + possible_change(rest, total)",
+        "corrected_statement": "return possible_change(rest, total - first) + possible_change(coins, total)"
+      },
+      "valid": true,
+      "diff": "--- a/possible_change.py\n+++ b/possible_change.py\n@@ -6,7 +6,7 @@\n         return 0\n \n     first, *rest = coins\n-    return possible_change(coins, total - first) + possible_change(rest, total)\n+    return possible_change(rest, total - first) + possible_change(coins, total)\n \n \n \n",
+      "development": [
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            3
+          ],
+          "expected": 2,
+          "actual": {
+            "error": "RecursionError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              2
+            ],
+            0
+          ],
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "args": [
+            [],
+            2
+          ],
+          "expected": 0,
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "proposal": {
+        "original_statement": "return possible_change(coins, total - first) + possible_change(rest, total)",
+        "corrected_statement": ""
+      },
+      "valid": false,
+      "validation_error": "Provide one corrected statement without line numbers or a code fence"
+    },
+    {
+      "proposal": {
+        "original_statement": "return possible_change(coins, total - first) + possible_change(rest, total)",
+        "corrected_statement": "return possible_change(rest, total - first) + possible_change(coins, total)"
+      },
+      "valid": true,
+      "diff": "--- a/possible_change.py\n+++ b/possible_change.py\n@@ -6,7 +6,7 @@\n         return 0\n \n     first, *rest = coins\n-    return possible_change(coins, total - first) + possible_change(rest, total)\n+    return possible_change(rest, total - first) + possible_change(coins, total)\n \n \n \n",
+      "duplicate_of": 1
+    }
+  ],
+  "verdict": "duplicate_stop",
+  "code_sha256": "567af0664c119a1c258f84c0c88dba96f4a583df09c1fcaeca69491795b83d3a",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "expected": 2,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "expected": 0,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    }
+  ],
+  "remaining_tokens": 385,
+  "seconds": 6.5
+}

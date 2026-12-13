@@ -1,0 +1,87 @@
+{
+  "bucketsort": {
+    "total": 7,
+    "in_domain": 3,
+    "mismatches": []
+  },
+  "find_first_in_sorted": {
+    "total": 7,
+    "in_domain": 3,
+    "mismatches": []
+  },
+  "find_in_sorted": {
+    "total": 7,
+    "in_domain": 3,
+    "mismatches": []
+  },
+  "get_factors": {
+    "total": 11,
+    "in_domain": 8,
+    "mismatches": []
+  },
+  "kth": {
+    "total": 7,
+    "in_domain": 4,
+    "mismatches": []
+  },
+  "lcs_length": {
+    "total": 9,
+    "in_domain": 3,
+    "mismatches": []
+  },
+  "levenshtein": {
+    "total": 7,
+    "in_domain": 2,
+    "mismatches": []
+  },
+  "lis": {
+    "total": 12,
+    "in_domain": 9,
+    "mismatches": []
+  },
+  "max_sublist_sum": {
+    "total": 6,
+    "in_domain": 4,
+    "mismatches": []
+  },
+  "mergesort": {
+    "total": 14,
+    "in_domain": 6,
+    "mismatches": []
+  },
+  "next_permutation": {
+    "total": 8,
+    "in_domain": 7,
+    "mismatches": []
+  },
+  "pascal": {
+    "total": 5,
+    "in_domain": 5,
+    "mismatches": []
+  },
+  "possible_change": {
+    "total": 10,
+    "in_domain": 0,
+    "mismatches": []
+  },
+  "powerset": {
+    "total": 5,
+    "in_domain": 1,
+    "mismatches": []
+  },
+  "quicksort": {
+    "total": 13,
+    "in_domain": 5,
+    "mismatches": []
+  },
+  "sieve": {
+    "total": 6,
+    "in_domain": 6,
+    "mismatches": []
+  },
+  "to_base": {
+    "total": 10,
+    "in_domain": 7,
+    "mismatches": []
+  }
+}

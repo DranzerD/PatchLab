@@ -1,0 +1,158 @@
+{
+  "protocol": "sprint-typed-tests-v1",
+  "task": "quixbugs/kth",
+  "category": "selection",
+  "seed": 17,
+  "mode": "full",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "6fffc480320338f4f3964be7f2811c7b3cd4eb3a2795ecd09d507c59f64f8262",
+  "source_sha256": "505b7d8079de35173a8371dc40e6064d12f597441e1e7c49b782ed3892c37e7b",
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 2.516,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"zero-based kth smallest array value\", \"function\": \"def kth(arr, k):\\n    pivot = arr[0]\\n    below = [x for x in arr if x < pivot]\\n    above = [x for x in arr if x > pivot]\\n\\n    num_less = len(below)\\n    num_lessoreq = len(arr) - len(above)\\n\\n    if k < num_less:\\n        return kth(below, k)\\n    elif k >= num_lessoreq:\\n        return kth(above, k)\\n    else:\\n        return pivot\", \"observations\": [{\"args\": [[1, 3, 2], 2], \"expected\": 3, \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}, {\"args\": [[2, 1], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[5], 0], \"expected\": 5, \"actual\": 5, \"passed\": true}]}",
+      "response": "{\"assessment\": \"The function kth is supposed to find the kth smallest element in an array. Let's analyze the function and the observations to find the faulty statement.\\n\\nFirst, let's understand what the function does:\\n\\n1. It picks the first element as the \"}",
+      "input_tokens": 256,
+      "output_tokens": 63
+    },
+    {
+      "role": "repair",
+      "seconds": 1.875,
+      "cap": 449,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"zero-based kth smallest array value\", \"function\": \"def kth(arr, k):\\n    pivot = arr[0]\\n    below = [x for x in arr if x < pivot]\\n    above = [x for x in arr if x > pivot]\\n\\n    num_less = len(below)\\n    num_lessoreq = len(arr) - len(above)\\n\\n    if k < num_less:\\n        return kth(below, k)\\n    elif k >= num_lessoreq:\\n        return kth(above, k)\\n    else:\\n        return pivot\", \"observations\": [{\"args\": [[1, 3, 2], 2], \"expected\": 3, \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}, {\"args\": [[2, 1], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[5], 0], \"expected\": 5, \"actual\": 5, \"passed\": true}], \"diagnosis\": {\"assessment\": \"The function kth is supposed to find the kth smallest element in an array. Let's analyze the function and the observations to find the faulty statement.\\n\\nFirst, let's understand what the function does:\\n\\n1. It picks the first element as the \"}}",
+      "response": "{\n  \"original_statement\": \"num_lessoreq = len(arr) - len(above)\",\n  \"corrected_statement\": \"num_lessoreq = len(below) + 1\"\n}",
+      "input_tokens": 330,
+      "output_tokens": 43
+    },
+    {
+      "role": "reviewer",
+      "seconds": 2.516,
+      "cap": 80,
+      "prompt": "Explain why this specific edit failed. Recommend a different correction using the observed mismatch.\n{\"contract\": \"zero-based kth smallest array value\", \"diff\": \"--- a/kth.py\\n+++ b/kth.py\\n@@ -4,7 +4,7 @@\\n     above = [x for x in arr if x > pivot]\\n \\n     num_less = len(below)\\n-    num_lessoreq = len(arr) - len(above)\\n+    num_lessoreq = len(below) + 1\\n \\n     if k < num_less:\\n         return kth(below, k)\\n\", \"evidence\": {\"proposal\": {\"original_statement\": \"num_lessoreq = len(arr) - len(above)\", \"corrected_statement\": \"num_lessoreq = len(below) + 1\"}, \"failures\": [{\"args\": [[1, 3, 2], 2], \"expected\": 3, \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}]}}",
+      "response": "{\n  \"assessment\": \"The user has provided a specific edit to a Python code snippet for finding the kth smallest element in an array. The edit is supposed to fix a problem with the calculation of `num_lessoreq` (the number of elements less than or equal to the \"}",
+      "input_tokens": 229,
+      "output_tokens": 65
+    },
+    {
+      "role": "repair",
+      "seconds": 1.734,
+      "cap": 341,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"zero-based kth smallest array value\", \"function\": \"def kth(arr, k):\\n    pivot = arr[0]\\n    below = [x for x in arr if x < pivot]\\n    above = [x for x in arr if x > pivot]\\n\\n    num_less = len(below)\\n    num_lessoreq = len(arr) - len(above)\\n\\n    if k < num_less:\\n        return kth(below, k)\\n    elif k >= num_lessoreq:\\n        return kth(above, k)\\n    else:\\n        return pivot\", \"observations\": [{\"args\": [[1, 3, 2], 2], \"expected\": 3, \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}, {\"args\": [[2, 1], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[5], 0], \"expected\": 5, \"actual\": 5, \"passed\": true}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"num_lessoreq = len(arr) - len(above)\", \"corrected_statement\": \"num_lessoreq = len(below) + 1\"}, \"failures\": [{\"args\": [[1, 3, 2], 2], \"expected\": 3, \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}], \"review\": {\"assessment\": \"The user has provided a specific edit to a Python code snippet for finding the kth smallest element in an array. The edit is supposed to fix a problem with the calculation of `num_lessoreq` (the number of elements less than or equal to the \"}}, \"diagnosis\": {\"assessment\": \"The function kth is supposed to find the kth smallest element in an array. Let's analyze the function and the observations to find the faulty statement.\\n\\nFirst, let's understand what the function does:\\n\\n1. It picks the first element as the \"}}",
+      "response": "{\n  \"original_statement\": \"num_lessoreq = len(arr) - len(above)\",\n  \"corrected_statement\": \"num_lessoreq = len(below) + 1\"\n}",
+      "input_tokens": 475,
+      "output_tokens": 42
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "num_lessoreq = len(arr) - len(above)",
+        "corrected_statement": "num_lessoreq = len(below) + 1"
+      },
+      "valid": true,
+      "diff": "--- a/kth.py\n+++ b/kth.py\n@@ -4,7 +4,7 @@\n     above = [x for x in arr if x > pivot]\n \n     num_less = len(below)\n-    num_lessoreq = len(arr) - len(above)\n+    num_lessoreq = len(below) + 1\n \n     if k < num_less:\n         return kth(below, k)\n",
+      "development": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              2
+            ],
+            2
+          ],
+          "expected": 3,
+          "actual": {
+            "error": "IndexError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              2,
+              1
+            ],
+            0
+          ],
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              5
+            ],
+            0
+          ],
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "review": {
+        "assessment": "The user has provided a specific edit to a Python code snippet for finding the kth smallest element in an array. The edit is supposed to fix a problem with the calculation of `num_lessoreq` (the number of elements less than or equal to the "
+      }
+    },
+    {
+      "proposal": {
+        "original_statement": "num_lessoreq = len(arr) - len(above)",
+        "corrected_statement": "num_lessoreq = len(below) + 1"
+      },
+      "valid": true,
+      "diff": "--- a/kth.py\n+++ b/kth.py\n@@ -4,7 +4,7 @@\n     above = [x for x in arr if x > pivot]\n \n     num_less = len(below)\n-    num_lessoreq = len(arr) - len(above)\n+    num_lessoreq = len(below) + 1\n \n     if k < num_less:\n         return kth(below, k)\n",
+      "duplicate_of": 1
+    }
+  ],
+  "verdict": "duplicate_stop",
+  "code_sha256": "c20f0912864d4ec0c33ac1bf85f401d54ad5eb423aaadc7583acb9bcb051ecc7",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2
+        ],
+        2
+      ],
+      "expected": 3,
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        0
+      ],
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    }
+  ],
+  "remaining_tokens": 299,
+  "seconds": 9.625
+}

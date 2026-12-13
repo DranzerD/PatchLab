@@ -1,0 +1,458 @@
+{
+  "task": "fractional",
+  "seed": 0,
+  "mode": "mutation",
+  "interface": "line",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "valid": true,
+      "proposal": {
+        "location": "53",
+        "replacement": [
+          "frac = Fraction(number + whole_number).limit_denominator(1000)"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -50,7 +50,7 @@\n     from fractions import Fraction\n \n     whole_number = int(number)\n-    frac = Fraction(number - whole_number).limit_denominator(1000)\n+    frac = Fraction(number + whole_number).limit_denominator(1000)\n     numerator = frac.numerator\n     denominator = frac.denominator\n     if whole_number and not numerator and denominator == 1:\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -5/2",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 9/4",
+          "passed": false
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2 4/1",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "56",
+        "replacement": [
+          "if whole_number or not numerator and denominator == 1:"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -53,7 +53,7 @@\n     frac = Fraction(number - whole_number).limit_denominator(1000)\n     numerator = frac.numerator\n     denominator = frac.denominator\n-    if whole_number and not numerator and denominator == 1:\n+    if whole_number or not numerator and denominator == 1:\n         # this means that an integer was passed in\n         # (or variants of that integer like 1.0000)\n         return f\"{whole_number:.0f}\"\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "56",
+        "replacement": [
+          "if whole_number and not numerator or denominator == 1:"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -53,7 +53,7 @@\n     frac = Fraction(number - whole_number).limit_denominator(1000)\n     numerator = frac.numerator\n     denominator = frac.denominator\n-    if whole_number and not numerator and denominator == 1:\n+    if whole_number and not numerator or denominator == 1:\n         # this means that an integer was passed in\n         # (or variants of that integer like 1.0000)\n         return f\"{whole_number:.0f}\"\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -1/2",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 1/4",
+          "passed": true
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "56",
+        "replacement": [
+          "if whole_number and not numerator and denominator != 1:"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -53,7 +53,7 @@\n     frac = Fraction(number - whole_number).limit_denominator(1000)\n     numerator = frac.numerator\n     denominator = frac.denominator\n-    if whole_number and not numerator and denominator == 1:\n+    if whole_number and not numerator and denominator != 1:\n         # this means that an integer was passed in\n         # (or variants of that integer like 1.0000)\n         return f\"{whole_number:.0f}\"\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -1/2",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 1/4",
+          "passed": true
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2 0/1",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "53",
+        "replacement": [
+          "frac = Fraction(number - whole_number).limit_denominator(1001)"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -50,7 +50,7 @@\n     from fractions import Fraction\n \n     whole_number = int(number)\n-    frac = Fraction(number - whole_number).limit_denominator(1000)\n+    frac = Fraction(number - whole_number).limit_denominator(1001)\n     numerator = frac.numerator\n     denominator = frac.denominator\n     if whole_number and not numerator and denominator == 1:\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -1/2",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 1/4",
+          "passed": true
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "53",
+        "replacement": [
+          "frac = Fraction(number - whole_number).limit_denominator(999)"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -50,7 +50,7 @@\n     from fractions import Fraction\n \n     whole_number = int(number)\n-    frac = Fraction(number - whole_number).limit_denominator(1000)\n+    frac = Fraction(number - whole_number).limit_denominator(999)\n     numerator = frac.numerator\n     denominator = frac.denominator\n     if whole_number and not numerator and denominator == 1:\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -1/2",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 1/4",
+          "passed": true
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "56",
+        "replacement": [
+          "if whole_number and not numerator and denominator == 0:"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -53,7 +53,7 @@\n     frac = Fraction(number - whole_number).limit_denominator(1000)\n     numerator = frac.numerator\n     denominator = frac.denominator\n-    if whole_number and not numerator and denominator == 1:\n+    if whole_number and not numerator and denominator == 0:\n         # this means that an integer was passed in\n         # (or variants of that integer like 1.0000)\n         return f\"{whole_number:.0f}\"\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -1/2",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 1/4",
+          "passed": true
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2 0/1",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "56",
+        "replacement": [
+          "if whole_number and not numerator and denominator == 2:"
+        ]
+      },
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -53,7 +53,7 @@\n     frac = Fraction(number - whole_number).limit_denominator(1000)\n     numerator = frac.numerator\n     denominator = frac.denominator\n-    if whole_number and not numerator and denominator == 1:\n+    if whole_number and not numerator and denominator == 2:\n         # this means that an integer was passed in\n         # (or variants of that integer like 1.0000)\n         return f\"{whole_number:.0f}\"\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -1/2",
+          "passed": false
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 1/4",
+          "passed": true
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2 0/1",
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "calls": [],
+  "split_seed": 81263,
+  "source_hash": "f456916d98899584cffa1cee1426138f5187826efc3ecab519b935c119fce41a",
+  "split_hash": "18e26e187e4d0e9e1f93f331051e5cd4ecaa8bc9401bb5372a988d96311f7eba",
+  "baseline": [
+    {
+      "args": [
+        "-1.5"
+      ],
+      "expected": "-1 1/2",
+      "actual": "-1 -1/2",
+      "passed": false,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        61,
+        64
+      ]
+    },
+    {
+      "args": [
+        "1.25"
+      ],
+      "expected": "1 1/4",
+      "actual": "1 1/4",
+      "passed": true,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        61,
+        64
+      ]
+    },
+    {
+      "args": [
+        "-0.5"
+      ],
+      "expected": "-1/2",
+      "actual": "-1/2",
+      "passed": true,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        61,
+        62
+      ]
+    },
+    {
+      "args": [
+        "2"
+      ],
+      "expected": "2",
+      "actual": "2",
+      "passed": true,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        59
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "seconds": 3.641
+}

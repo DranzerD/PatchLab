@@ -1,0 +1,89 @@
+{
+  "task": "powerset",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "ad941f7540a652c57ec614602ca7f02bbb3ecb60da03aaa41c3e1ed6bae160ca",
+  "baseline": [
+    {
+      "args": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          1
+        ]
+      ],
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.031,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"all subsets of distinct integers exactly once, order irrelevant\", \"function\": \"def powerset(arr):\\n    if arr:\\n        first, *rest = arr #python3 just like car and cdr (in this case anyway..)\\n        rest_subsets = powerset(rest)\\n        return [[first] + subset for subset in rest_subsets]\\n    else:\\n        return [[]]\", \"observations\": [{\"args\": [[]], \"expected\": [[]], \"actual\": [[]], \"passed\": true}, {\"args\": [[1]], \"expected\": [[], [1]], \"actual\": [[1]], \"passed\": false}, {\"args\": [[2, 1]], \"expected\": [[], [2], [1], [2, 1]], \"actual\": [[2, 1]], \"passed\": false}]}",
+      "response": "{\"function\": \"def powerset(arr):\\n    if arr:\\n        first, *rest = arr\\n        rest_subsets = powerset(rest)\\n        return [[first] + subset for subset in rest_subsets]\\n    else:\\n        return [[]]\"}",
+      "input_tokens": 207,
+      "output_tokens": 58
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def powerset(arr):\n    if arr:\n        first, *rest = arr\n        rest_subsets = powerset(rest)\n        return [[first] + subset for subset in rest_subsets]\n    else:\n        return [[]]"
+  },
+  "transport_errors": [],
+  "error": "Edit has identical Python syntax tree (only whitespace or comments changed)",
+  "seconds": 2.547000000020489
+}

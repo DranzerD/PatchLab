@@ -1,0 +1,67 @@
+{
+  "task": "find_first_in_sorted",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "c646bb8245c0805350da7b149cb747abe66be3b05800480aca11b9cd4e4fb3d9",
+  "baseline": [
+    {
+      "args": [
+        [],
+        1
+      ],
+      "expected": -1,
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          3
+        ],
+        1
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          4
+        ],
+        3
+      ],
+      "expected": -1,
+      "actual": {
+        "error": "TimeoutError"
+      },
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 3.797,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"first matching index in sorted array or -1\", \"function\": \"def find_first_in_sorted(arr, x):\\n    lo = 0\\n    hi = len(arr)\\n\\n    while lo <= hi:\\n        mid = (lo + hi) // 2\\n\\n        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):\\n            return mid\\n\\n        elif x <= arr[mid]:\\n            hi = mid\\n\\n        else:\\n            lo = mid + 1\\n\\n    return -1\", \"observations\": [{\"args\": [[], 1], \"expected\": -1, \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}, {\"args\": [[1, 1, 3], 1], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [[2, 4], 3], \"expected\": -1, \"actual\": {\"error\": \"TimeoutError\"}, \"passed\": false}]}",
+      "response": "{\"function\": \"def find_first_in_sorted(arr, x):\\n    lo = 0\\n    hi = len(arr)\\n\\n    while lo <= hi:\\n        mid = (lo + hi) // 2\\n\\n        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):\\n            return mid\\n\\n        elif x <= arr[mid]:\\n            hi = mid\\n\\n        else:\\n            lo = mid + 1\\n\\n    return -1\"}",
+      "input_tokens": 254,
+      "output_tokens": 111
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def find_first_in_sorted(arr, x):\n    lo = 0\n    hi = len(arr)\n\n    while lo <= hi:\n        mid = (lo + hi) // 2\n\n        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):\n            return mid\n\n        elif x <= arr[mid]:\n            hi = mid\n\n        else:\n            lo = mid + 1\n\n    return -1"
+  },
+  "error": "Expected exactly one changed body line; observed 0 differing aligned lines and net length change 0",
+  "seconds": 4.438000000023749
+}

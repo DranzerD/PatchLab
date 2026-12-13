@@ -1,0 +1,68 @@
+{
+  "task": "quixbugs/is_valid_parenthesization",
+  "category": "termination condition",
+  "split_seed": 20261123,
+  "split_sha256": "7aaacaf9096fb48ed443653f9ae49bab5744140852ae3a0ea4f5140e67f06dfa",
+  "source_sha256": "2340cddfce49b055a5a7a70c3341351bf130702512278bafaed5d5b345d0ba60",
+  "mode": "single",
+  "model": "qwen3:4b",
+  "seed": 29,
+  "cpu": false,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "output_budget": 2048,
+  "attempts": [
+    {
+      "error": "Change exactly one line. Matching context is optional."
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 3.781,
+      "cap": 2048,
+      "prompt": "Fix is_valid_parenthesization: whether a string of parentheses is properly nested. Return JSON with old and new containing the exact complete lines including leading spaces, and explanation. Replace one line only.\n{\"source\": \"\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\\n\\n\\n\\\"\\\"\\\"\\nNested Parens\\nInput:\\n    parens: A string of parentheses\\n\\nPrecondition:\\n    all(paren in '()' for paren in parens)\\n\\nOutput:\\n    Whether the parentheses are properly nested\\n\\nExamples:\\n    >>> is_valid_parenthesization('((()()))()')\\n    True\\n    >>> is_valid_parenthesization(')()(')\\n    False\\n\\\"\\\"\\\"\\n\", \"feedback\": [{\"args\": [\"(()\"], \"expected\": false, \"actual\": true, \"passed\": false}], \"diagnosis\": {}}",
+      "response": "{\n  \"old\": \"    if depth < 0:\\n        return False\",\n  \"new\": \"    if depth < 0:\\n        return False\",\n  \"explanation\": \"The code is already correct. The issue is that the test case '(()' is not properly handled by the current implementation. However, the code correctly returns True for '(()' which is incorrect. The problem is that the code does not check for\" }",
+      "input_tokens": 247,
+      "output_tokens": 95
+    }
+  ],
+  "verdict": "rejected",
+  "protocol": "audit-v1",
+  "code_sha256": "961117ee438fab30f237dc921f2337a4a8f47643ce86e52ab875776c3e2cb36c",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "baseline": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "args": [
+        "(()"
+      ],
+      "expected": false,
+      "actual": true,
+      "passed": false
+    },
+    {
+      "args": [
+        ")("
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "args": [
+        "(())"
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "seconds": 4.359
+}

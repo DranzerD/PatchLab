@@ -1,0 +1,432 @@
+{
+  "task": "lcs_length",
+  "seed": 13,
+  "mode": "single",
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "dp[i, j] = dp[i - 1, j] + 1",
+        "corrected_statement": "dp[i, j] = dp[i - 1, j - 1] + 1"
+      },
+      "valid": true,
+      "diff": "--- a/lcs_length.py\n+++ b/lcs_length.py\n@@ -6,7 +6,7 @@\n     for i in range(len(s)):\n         for j in range(len(t)):\n             if s[i] == t[j]:\n-                dp[i, j] = dp[i - 1, j] + 1\n+                dp[i, j] = dp[i - 1, j - 1] + 1\n \n     return max(dp.values()) if dp else 0\n \n",
+      "development": [
+        {
+          "args": [
+            "ab",
+            "ab"
+          ],
+          "expected": 2,
+          "actual": 2,
+          "passed": true,
+          "lines": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11
+          ]
+        },
+        {
+          "args": [
+            "",
+            "a"
+          ],
+          "expected": 0,
+          "actual": 0,
+          "passed": true,
+          "lines": [
+            2,
+            4,
+            6,
+            11
+          ]
+        },
+        {
+          "args": [
+            "aa",
+            "a"
+          ],
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "lines": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11
+          ]
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.187,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"length of longest common contiguous substring\", \"function\": \"1: def lcs_length(s, t):\\n2:     from collections import Counter\\n3: \\n4:     dp = Counter()\\n5: \\n6:     for i in range(len(s)):\\n7:         for j in range(len(t)):\\n8:             if s[i] == t[j]:\\n9:                 dp[i, j] = dp[i - 1, j] + 1\\n10: \\n11:     return max(dp.values()) if dp else 0\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 2, \"actual\": 1, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [\"aa\", \"a\"], \"expected\": 1, \"actual\": 2, \"passed\": false}], \"failing_path_scores\": [[7, 1.0], [8, 1.0], [9, 1.0], [2, 0.816], [4, 0.816], [6, 0.816]]}",
+      "response": "{\"original_statement\": \"dp[i, j] = dp[i - 1, j] + 1\", \"corrected_statement\": \"dp[i, j] = dp[i - 1, j - 1] + 1\"}",
+      "input_tokens": 307,
+      "output_tokens": 52
+    }
+  ],
+  "split_seed": 39271,
+  "source_hash": "ab35b03aa24601348e41e39b70514c9837d5d029009862c0b1d9c90e09b9f532",
+  "split_hash": "f7520f0e259b681873ca1173f33d25011fe8bdcbd2a10972490be1fb823625e3",
+  "baseline": [
+    {
+      "args": [
+        "ab",
+        "ab"
+      ],
+      "expected": 2,
+      "actual": 1,
+      "passed": false,
+      "lines": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "lines": [
+        2,
+        4,
+        6,
+        11
+      ]
+    },
+    {
+      "args": [
+        "aa",
+        "a"
+      ],
+      "expected": 1,
+      "actual": 2,
+      "passed": false,
+      "lines": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    }
+  ],
+  "heldout": [
+    {
+      "args": [
+        "a",
+        "bcc"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "baaa",
+        "cab"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "aba",
+        "aaab"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "cca",
+        "cba"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "aabaa",
+        "cbac"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "acbca",
+        "bac"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "bac",
+        "cbc"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "ccbcb",
+        "bc"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "abbba",
+        "bbb"
+      ],
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "args": [
+        "",
+        "abac"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "cbba",
+        ""
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "aacb",
+        "c"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "abb",
+        "ac"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "abccc",
+        "caabb"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "aabc",
+        "accbc"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "baab",
+        "ca"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "accbb",
+        "c"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "c",
+        "aacaa"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "ccaa",
+        "baba"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "bbbaa",
+        "a"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "",
+        "ccaab"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "bcb",
+        "aa"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "ac",
+        "acc"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "abcbc",
+        "cb"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        "",
+        "cac"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "aaaa",
+        "c"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "aba",
+        "cb"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "aaa",
+        ""
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "",
+        "bcb"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "ba",
+        "aca"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "cacc",
+        "b"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        "",
+        "caaca"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    }
+  ],
+  "verdict": "verified",
+  "remaining_tokens": 460,
+  "seconds": 3.515
+}

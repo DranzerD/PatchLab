@@ -1,0 +1,1261 @@
+{
+  "protocol": "sprint-v1",
+  "task": "quixbugs/sieve",
+  "category": "numeric",
+  "seed": 17,
+  "mode": "no-adversary",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "08118534d24ac37aaa89ac81e2c3161d7048cc70b66c15311226b5bc92660e1b",
+  "source_sha256": "577f762267c71617107ca3ec8d509012a7d6b692fb94432f943cd5b694ad5ffc",
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 1.36,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"primes up to positive bound inclusive\", \"function\": \"def sieve(max):\\n    primes = []\\n    for n in range(2, max + 1):\\n        if any(n % p > 0 for p in primes):\\n            primes.append(n)\\n    return primes\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [2], \"expected\": [2], \"actual\": [], \"passed\": false}, {\"args\": [10], \"expected\": [2, 3, 5, 7], \"actual\": [], \"passed\": false}]}",
+      "response": "{\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}",
+      "input_tokens": 168,
+      "output_tokens": 26
+    },
+    {
+      "role": "repair",
+      "seconds": 1.781,
+      "cap": 486,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"primes up to positive bound inclusive\", \"function\": \"def sieve(max):\\n    primes = []\\n    for n in range(2, max + 1):\\n        if any(n % p > 0 for p in primes):\\n            primes.append(n)\\n    return primes\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [2], \"expected\": [2], \"actual\": [], \"passed\": false}, {\"args\": [10], \"expected\": [2, 3, 5, 7], \"actual\": [], \"passed\": false}], \"diagnosis\": {\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}}",
+      "response": "{\n  \"original_statement\": \"if any(n % p > 0 for p in primes):\",\n  \"corrected_statement\": \"if all(n % p > 0 for p in primes):\"\n}",
+      "input_tokens": 204,
+      "output_tokens": 45
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "if any(n % p > 0 for p in primes):",
+        "corrected_statement": "if all(n % p > 0 for p in primes):"
+      },
+      "valid": true,
+      "diff": "--- a/sieve.py\n+++ b/sieve.py\n@@ -1,7 +1,7 @@\n def sieve(max):\n     primes = []\n     for n in range(2, max + 1):\n-        if any(n % p > 0 for p in primes):\n+        if all(n % p > 0 for p in primes):\n             primes.append(n)\n     return primes\n \n",
+      "development": [
+        {
+          "args": [
+            1
+          ],
+          "expected": [],
+          "actual": [],
+          "passed": true
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": [
+            2
+          ],
+          "actual": [
+            2
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": [
+            2,
+            3,
+            5,
+            7
+          ],
+          "actual": [
+            2,
+            3,
+            5,
+            7
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "verdict": "verified",
+  "code_sha256": "567af0664c119a1c258f84c0c88dba96f4a583df09c1fcaeca69491795b83d3a",
+  "baseline": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "actual": [],
+      "passed": false
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "actual": [],
+      "passed": false
+    }
+  ],
+  "heldout": [
+    {
+      "args": [
+        72
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        65
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": [
+        2,
+        3,
+        5
+      ],
+      "actual": [
+        2,
+        3,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        19
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        13
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        29
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        62
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        74
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        59
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        58
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        63
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        28
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        14
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        68
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        4
+      ],
+      "expected": [
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        47
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        66
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        36
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        22
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        15
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        75
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        46
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        21
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": [
+        2,
+        3,
+        5
+      ],
+      "actual": [
+        2,
+        3,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        79
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        69
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        35
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        33
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        73
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        30
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        54
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53
+      ],
+      "passed": true
+    }
+  ],
+  "remaining_tokens": 441,
+  "seconds": 4.546
+}

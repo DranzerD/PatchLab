@@ -1,0 +1,61 @@
+{
+  "task": "sieve",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "08118534d24ac37aaa89ac81e2c3161d7048cc70b66c15311226b5bc92660e1b",
+  "baseline": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "actual": [],
+      "passed": false
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "actual": [],
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.953,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"primes up to positive bound inclusive\", \"function\": \"def sieve(max):\\n    primes = []\\n    for n in range(2, max + 1):\\n        if any(n % p > 0 for p in primes):\\n            primes.append(n)\\n    return primes\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [2], \"expected\": [2], \"actual\": [], \"passed\": false}, {\"args\": [10], \"expected\": [2, 3, 5, 7], \"actual\": [], \"passed\": false}]}",
+      "response": "{\"function\": \"def sieve(max):\\n    primes = []\\n    for n in range(2, max + 1):\\n        if any(n % p > 0 for p in primes):\\n            primes.append(n)\\n    return primes\"}",
+      "input_tokens": 173,
+      "output_tokens": 55
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def sieve(max):\n    primes = []\n    for n in range(2, max + 1):\n        if any(n % p > 0 for p in primes):\n            primes.append(n)\n    return primes"
+  },
+  "transport_errors": [],
+  "error": "Expected exactly one changed body line; observed 0 differing aligned lines and net length change 0",
+  "seconds": 2.4369999999762513
+}

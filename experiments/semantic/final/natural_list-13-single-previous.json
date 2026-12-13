@@ -1,0 +1,106 @@
+{
+  "task": "natural_list",
+  "seed": 13,
+  "mode": "single",
+  "interface": "previous",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return \", \".join(str(item) for item in items[:-1]) + f\" and {str(items[-1])}\"",
+        "corrected_statement": "return \", \".join(str(item) for item  in items[:-1]) + f\" and {str(items[-1])}\","
+      },
+      "valid": true,
+      "diff": "--- a/natural_list.py\n+++ b/natural_list.py\n@@ -24,4 +24,4 @@\n     elif len(items) == 2:\n         return f\"{str(items[0])} and {str(items[1])}\"\n     else:\n-        return \", \".join(str(item) for item in items[:-1]) + f\" and {str(items[-1])}\"\n+        return \", \".join(str(item) for item  in items[:-1]) + f\" and {str(items[-1])}\",\n",
+      "development": [
+        {
+          "args": [
+            []
+          ],
+          "expected": "",
+          "actual": {
+            "error": "IndexError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              "red"
+            ]
+          ],
+          "expected": "red",
+          "actual": "red",
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "expected": "a, b and c",
+          "actual": {
+            "error": "Unsupported result type"
+          },
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 3.109,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"Format string list with comma separators and final \\\"and\\\"; empty list gives an empty string.\", \"function\": \"def natural_list(items: list[Any]) -> str:\\n    \\\"\\\"\\\"Natural list.\\n\\n    Convert a list of items into a human-readable string with commas and 'and'.\\n\\n    Examples:\\n        >>> natural_list([\\\"one\\\", \\\"two\\\", \\\"three\\\"])\\n        'one, two and three'\\n        >>> natural_list([\\\"one\\\", \\\"two\\\"])\\n        'one and two'\\n        >>> natural_list([\\\"one\\\"])\\n        'one'\\n\\n    Args:\\n        items (list): An iterable of items.\\n\\n    Returns:\\n        str: A string with commas and 'and' in the right places.\\n    \\\"\\\"\\\"\\n    if len(items) == 1:\\n        return str(items[0])\\n    elif len(items) == 2:\\n        return f\\\"{str(items[0])} and {str(items[1])}\\\"\\n    else:\\n        return \\\", \\\".join(str(item) for item in items[:-1]) + f\\\" and {str(items[-1])}\\\"\", \"observations\": [{\"args\": [[]], \"expected\": \"\", \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}, {\"args\": [[\"red\"]], \"expected\": \"red\", \"actual\": \"red\", \"passed\": true}, {\"args\": [[\"a\", \"b\", \"c\"]], \"expected\": \"a, b and c\", \"actual\": \"a, b and c\", \"passed\": true}]}",
+      "response": "{\n  \"original_statement\": \"return \\\", \\\".join(str(item) for item in items[:-1]) + f\\\" and {str(items[-1])}\\\"\",\n  \"corrected_statement\": \"return \\\", \\\".join(str(item) for item  in items[:-1]) + f\\\" and {str(items[-1])}\\\",\"\n  }",
+      "input_tokens": 386,
+      "output_tokens": 77
+    }
+  ],
+  "split_seed": 81263,
+  "source_hash": "8ea01bd4e0c6b8b7efa04df5e9a3a58dba8e0628333def3ea7d5352472b454d2",
+  "split_hash": "44d9ba2fdaf985ff6e57fa32486719e22d2cdfe22e5645b4ecf323b5d9fd220f",
+  "baseline": [
+    {
+      "args": [
+        []
+      ],
+      "expected": "",
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          "red"
+        ]
+      ],
+      "expected": "red",
+      "actual": "red",
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "expected": "a, b and c",
+      "actual": "a, b and c",
+      "passed": true
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 435,
+  "seconds": 3.938
+}

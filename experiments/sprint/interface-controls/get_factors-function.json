@@ -1,0 +1,63 @@
+{
+  "task": "get_factors",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "29d42cd0c6513eab6eb105e04a47f5c9ff6a71940a217c80c2396b1c28904809",
+  "baseline": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": [
+        7
+      ],
+      "actual": [],
+      "passed": false
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": [
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.531,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"function\": \"def get_factors(n):\\n    if n == 1:\\n        return []\\n\\n    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2], \"passed\": false}]}",
+      "response": "{\"function\": \"def get_factors(n):\\n    if n == 1:\\n        return []\\n\\n    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\"}",
+      "input_tokens": 196,
+      "output_tokens": 74
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def get_factors(n):\n    if n == 1:\n        return []\n\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n\n    return []"
+  },
+  "transport_errors": [],
+  "error": "Expected exactly one changed body line; observed 0 differing aligned lines and net length change 0",
+  "seconds": 3.077999999979511
+}

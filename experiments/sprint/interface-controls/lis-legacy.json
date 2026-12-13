@@ -1,0 +1,132 @@
+{
+  "task": "lis",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "3a0fb1550ab1097701ed1561ccec3f69b2ee9b3f876eba262f7bed11b6d4be46",
+  "baseline": [
+    {
+      "args": [
+        [
+          4,
+          1,
+          5,
+          3,
+          7,
+          6,
+          2
+        ]
+      ],
+      "expected": 3,
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ],
+      "expected": 3,
+      "actual": 1,
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 4.828,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"length of longest strictly increasing subsequence of distinct integers\", \"function\": \"def lis(arr):\\n    ends = {}\\n    longest = 0\\n\\n    for i, val in enumerate(arr):\\n\\n        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]\\n\\n        length = max(prefix_lengths) if prefix_lengths else 0\\n\\n        if length == longest or val < arr[ends[length + 1]]:\\n            ends[length + 1] = i\\n            longest = length + 1\\n\\n    return longest\", \"observations\": [{\"args\": [[4, 1, 5, 3, 7, 6, 2]], \"expected\": 3, \"actual\": 2, \"passed\": false}, {\"args\": [[]], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [[1, 2, 3]], \"expected\": 3, \"actual\": 3, \"passed\": true}, {\"args\": [[1, 2, 3, 0]], \"expected\": 3, \"actual\": 1, \"passed\": false}]}",
+      "response": "{\n  \"old\": \"        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]\",\n  \"new\": \"        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val and val > arr[ends[j]]]\",\n  \"explanation\": \"The condition `arr[ends[j]] < val` is not sufficient to ensure that the new value is greater than the previous element in the subsequence. Adding `val > arr[ends[j]]` ensures that the new value is strictly greater than the last element of a\"\n}",
+      "input_tokens": 289,
+      "output_tokens": 137
+    }
+  ],
+  "valid": true,
+  "verified": false,
+  "proposal": {
+    "old": "        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]",
+    "new": "        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val and val > arr[ends[j]]]",
+    "explanation": "The condition `arr[ends[j]] < val` is not sufficient to ensure that the new value is greater than the previous element in the subsequence. Adding `val > arr[ends[j]]` ensures that the new value is strictly greater than the last element of a"
+  },
+  "transport_errors": [],
+  "diff": "--- a/lis.py\n+++ b/lis.py\n@@ -5,7 +5,7 @@\n \n     for i, val in enumerate(arr):\n \n-        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]\n+        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val and val > arr[ends[j]]]\n \n         length = max(prefix_lengths) if prefix_lengths else 0\n \n",
+  "development": [
+    {
+      "args": [
+        [
+          4,
+          1,
+          5,
+          3,
+          7,
+          6,
+          2
+        ]
+      ],
+      "expected": 3,
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ],
+      "expected": 3,
+      "actual": 1,
+      "passed": false
+    }
+  ],
+  "seconds": 5.782000000006519
+}

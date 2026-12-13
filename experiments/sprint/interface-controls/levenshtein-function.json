@@ -1,0 +1,57 @@
+{
+  "task": "levenshtein",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "e02ed7fc72772fe8105ce4f29e310e36a33492756d1f629d2553299f3cef23b7",
+  "baseline": [
+    {
+      "args": [
+        "ab",
+        "ab"
+      ],
+      "expected": 0,
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "a",
+        "b"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 4.39,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"minimum single-character insertion/deletion/substitution distance\", \"function\": \"def levenshtein(source, target):\\n    if source == '' or target == '':\\n        return len(source) or len(target)\\n\\n    elif source[0] == target[0]:\\n        return 1 + levenshtein(source[1:], target[1:])\\n\\n    else:\\n        return 1 + min(\\n            levenshtein(source,     target[1:]),\\n            levenshtein(source[1:], target[1:]),\\n            levenshtein(source[1:], target)\\n        )\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 0, \"actual\": 2, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [\"a\", \"b\"], \"expected\": 1, \"actual\": 1, \"passed\": true}]}",
+      "response": "{\"function\": \"def levenshtein(source, target):\\n    if source == '' or target == '':\\n        return len(source) or len(target)\\n\\n    elif source[0] == target[0]:\\n        return 1 + levenshtein(source[1:], target[1:])\\n\\n    else:\\n        return 1 + min(\\n            levenshtein(source,     target[1:]),\\n            levenshtein(source[1:], target[1:]),\\n            levenshtein(source[1:], target)\\n        )\"}",
+      "input_tokens": 255,
+      "output_tokens": 129
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def levenshtein(source, target):\n    if source == '' or target == '':\n        return len(source) or len(target)\n\n    elif source[0] == target[0]:\n        return 1 + levenshtein(source[1:], target[1:])\n\n    else:\n        return 1 + min(\n            levenshtein(source,     target[1:]),\n            levenshtein(source[1:], target[1:]),\n            levenshtein(source[1:], target)\n        )"
+  },
+  "transport_errors": [],
+  "error": "Expected exactly one changed body line; observed 0 differing aligned lines and net length change 0",
+  "seconds": 4.85899999999674
+}

@@ -1,0 +1,77 @@
+{
+  "task": "quicksort",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "2c5bb916c88924850dd3327bdc4f632f5b73a1238b44a0e6998b38513b64ef16",
+  "baseline": [
+    {
+      "args": [
+        []
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.891,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"return array in ascending order preserving duplicates\", \"function\": \"def quicksort(arr):\\n    if not arr:\\n        return []\\n\\n    pivot = arr[0]\\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\\n    greater = quicksort([x for x in arr[1:] if x > pivot])\\n    return lesser + [pivot] + greater\", \"observations\": [{\"args\": [[]], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [[2, 1, 2]], \"expected\": [1, 2, 2], \"actual\": [1, 2], \"passed\": false}, {\"args\": [[3, 2, 1]], \"expected\": [1, 2, 3], \"actual\": [1, 2, 3], \"passed\": true}]}",
+      "response": "{\"function\": \"def quicksort(arr):\\n    if not arr:\\n        return []\\n\\n    pivot = arr[0]\\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\\n    greater = quicksort([x for x in arr[1:] if x > pivot])\\n    return lesser + [pivot] + greater\"}",
+      "input_tokens": 227,
+      "output_tokens": 83
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def quicksort(arr):\n    if not arr:\n        return []\n\n    pivot = arr[0]\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\n    greater = quicksort([x for x in arr[1:] if x > pivot])\n    return lesser + [pivot] + greater"
+  },
+  "transport_errors": [],
+  "error": "Expected exactly one changed body line; observed 0 differing aligned lines and net length change 0",
+  "seconds": 3.4380000000237487
+}

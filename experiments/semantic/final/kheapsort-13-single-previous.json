@@ -1,0 +1,138 @@
+{
+  "task": "kheapsort",
+  "seed": 13,
+  "mode": "single",
+  "interface": "previous",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "yield heapq.heappushpop(heap, x)",
+        "corrected_statement": "yield heapq.heappushpop(heap, x) if x not in heap else x"
+      },
+      "valid": true,
+      "diff": "--- a/kheapsort.py\n+++ b/kheapsort.py\n@@ -5,7 +5,7 @@\n     heapq.heapify(heap)\n \n     for x in arr:\n-        yield heapq.heappushpop(heap, x)\n+        yield heapq.heappushpop(heap, x) if x not in heap else x\n \n     while heap:\n         yield heapq.heappop(heap)\n",
+      "development": [
+        {
+          "args": [
+            [
+              2,
+              1,
+              3
+            ],
+            1
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            2,
+            1,
+            2,
+            3
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            0
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            1,
+            2
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [],
+            0
+          ],
+          "expected": [],
+          "actual": [],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.172,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"Yield ascending unique integers from a list displaced by at most k positions.\", \"function\": \"def kheapsort(arr, k):\\n    import heapq\\n\\n    heap = arr[:k]\\n    heapq.heapify(heap)\\n\\n    for x in arr:\\n        yield heapq.heappushpop(heap, x)\\n\\n    while heap:\\n        yield heapq.heappop(heap)\", \"observations\": [{\"args\": [[2, 1, 3], 1], \"expected\": [1, 2, 3], \"actual\": [2, 1, 2, 3], \"passed\": false}, {\"args\": [[1, 2], 0], \"expected\": [1, 2], \"actual\": [1, 2], \"passed\": true}, {\"args\": [[], 0], \"expected\": [], \"actual\": [], \"passed\": true}]}",
+      "response": "{ \"original_statement\": \"yield heapq.heappushpop(heap, x)\", \"corrected_statement\": \"yield heapq.heappushpop(heap, x) if x not in heap else x\" }",
+      "input_tokens": 232,
+      "output_tokens": 44
+    }
+  ],
+  "split_seed": 81263,
+  "source_hash": "0cabf3d462d941ec01f261f2d794d960ab8ba497c42140cedbc3c872f772cea8",
+  "split_hash": "3956e4ef1df985659a0158fdf3191125135479d51ee696f9bb41fd29b78a443b",
+  "baseline": [
+    {
+      "args": [
+        [
+          2,
+          1,
+          3
+        ],
+        1
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        0
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 468,
+  "seconds": 3.109
+}

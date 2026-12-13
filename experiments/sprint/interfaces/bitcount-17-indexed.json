@@ -1,0 +1,22 @@
+{
+  "task": "bitcount",
+  "seed": 17,
+  "interface": "indexed",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.25,
+      "cap": 512,
+      "prompt": "Return the original absolute line number and its complete corrected Python line with indentation. Omit the number from replacement.\n{\"contract\": \"number of set bits in a nonnegative integer\", \"source\": \"2 |def bitcount(n):\\n3 |    count = 0\\n4 |    while n:\\n5 |        n ^= n - 1\\n6 |        count += 1\\n7 |    return count\", \"evidence\": [{\"args\": [0], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [1], \"expected\": 1, \"actual\": \"TimeoutError\", \"passed\": false}, {\"args\": [127], \"expected\": 7, \"actual\": \"TimeoutError\", \"passed\": false}, {\"args\": [128], \"expected\": 1, \"actual\": \"TimeoutError\", \"passed\": false}]}",
+      "response": "{\n  \"line\": 5,\n  \"replacement\": \"n ^= n - 1\\n\"\n}",
+      "input_tokens": 201,
+      "output_tokens": 27
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "replacement must contain exactly one Python line",
+  "seconds": 1.25
+}

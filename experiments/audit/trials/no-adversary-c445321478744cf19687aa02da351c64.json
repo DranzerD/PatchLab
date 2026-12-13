@@ -1,0 +1,101 @@
+{
+  "task": "quixbugs/is_valid_parenthesization",
+  "category": "termination condition",
+  "split_seed": 20261123,
+  "split_sha256": "7aaacaf9096fb48ed443653f9ae49bab5744140852ae3a0ea4f5140e67f06dfa",
+  "source_sha256": "2340cddfce49b055a5a7a70c3341351bf130702512278bafaed5d5b345d0ba60",
+  "mode": "no-adversary",
+  "model": "qwen3:4b",
+  "seed": 17,
+  "cpu": false,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "output_budget": 2048,
+  "attempts": [
+    {
+      "error": "Change exactly one line. Matching context is optional."
+    },
+    {
+      "error": "Change exactly one line. Matching context is optional."
+    },
+    {
+      "error": "Change exactly one line. Matching context is optional."
+    }
+  ],
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 3.328,
+      "cap": 200,
+      "prompt": "Identify the faulty line and explain the failure as JSON.\n{\"source\": \"\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\\n\\n\\n\\\"\\\"\\\"\\nNested Parens\\nInput:\\n    parens: A string of parentheses\\n\\nPrecondition:\\n    all(paren in '()' for paren in parens)\\n\\nOutput:\\n    Whether the parentheses are properly nested\\n\\nExamples:\\n    >>> is_valid_parenthesization('((()()))()')\\n    True\\n    >>> is_valid_parenthesization(')()(')\\n    False\\n\\\"\\\"\\\"\\n\", \"failures\": [{\"args\": [\"(()\"], \"expected\": false, \"actual\": true, \"passed\": false}]}",
+      "response": "{\n  \"assessment\": \"The provided code is supposed to check if a string of parentheses is properly nested. Let's analyze the code and the failure case to identify the issue.\\n\\nThe code:\\n```python\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren\" }",
+      "input_tokens": 215,
+      "output_tokens": 73
+    },
+    {
+      "role": "repair",
+      "seconds": 5.687,
+      "cap": 1024,
+      "prompt": "Fix is_valid_parenthesization: whether a string of parentheses is properly nested. Return JSON with old and new containing the exact complete lines including leading spaces, and explanation. Replace one line only.\n{\"source\": \"\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\\n\\n\\n\\\"\\\"\\\"\\nNested Parens\\nInput:\\n    parens: A string of parentheses\\n\\nPrecondition:\\n    all(paren in '()' for paren in parens)\\n\\nOutput:\\n    Whether the parentheses are properly nested\\n\\nExamples:\\n    >>> is_valid_parenthesization('((()()))()')\\n    True\\n    >>> is_valid_parenthesization(')()(')\\n    False\\n\\\"\\\"\\\"\\n\", \"feedback\": [{\"args\": [\"(()\"], \"expected\": false, \"actual\": true, \"passed\": false}], \"diagnosis\": {\"assessment\": \"The provided code is supposed to check if a string of parentheses is properly nested. Let's analyze the code and the failure case to identify the issue.\\n\\nThe code:\\n```python\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren\"}}",
+      "response": "{\n  \"old\": \"    if paren == '(':\\n        depth += 1\\n    else:\\n        depth -= 1\\n        if depth < 0:\\n            return False\",\n  \"new\": \"    if paren == '(': \\n        depth += 1\\n    elif paren == ')': \\n        depth -= 1\\n        if depth < \\n            return False\",\n  \"explanation\": \"The original code had a problem with the else clause handling the closing parenthesis. The else clause was incorrectly applied to all non-open parentheses, but the code should only handle closing parentheses. The fix is to change the else: \"}",
+      "input_tokens": 310,
+      "output_tokens": 137
+    },
+    {
+      "role": "repair",
+      "seconds": 4.656,
+      "cap": 1024,
+      "prompt": "Fix is_valid_parenthesization: whether a string of parentheses is properly nested. Return JSON with old and new containing the exact complete lines including leading spaces, and explanation. Replace one line only.\n{\"source\": \"\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\\n\\n\\n\\\"\\\"\\\"\\nNested Parens\\nInput:\\n    parens: A string of parentheses\\n\\nPrecondition:\\n    all(paren in '()' for paren in parens)\\n\\nOutput:\\n    Whether the parentheses are properly nested\\n\\nExamples:\\n    >>> is_valid_parenthesization('((()()))()')\\n    True\\n    >>> is_valid_parenthesization(')()(')\\n    False\\n\\\"\\\"\\\"\\n\", \"feedback\": \"Change exactly one line. Matching context is optional.\", \"diagnosis\": {\"assessment\": \"The provided code is supposed to check if a string of parentheses is properly nested. Let's analyze the code and the failure case to identify the issue.\\n\\nThe code:\\n```python\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren\"}}",
+      "response": "{\n  \"old\": \"    for paren in parens:\",\n  \"new\": \"    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\",\n  \"explanation\": \"The original code had a problem with the loop structure. The loop was written as a single line without proper indentation for the conditionals. The fix involves adding proper indentation for the conditionals inside the loop. This ensures we\"\n}",
+      "input_tokens": 300,
+      "output_tokens": 119
+    },
+    {
+      "role": "repair",
+      "seconds": 3.438,
+      "cap": 1024,
+      "prompt": "Fix is_valid_parenthesization: whether a string of parentheses is properly nested. Return JSON with old and new containing the exact complete lines including leading spaces, and explanation. Replace one line only.\n{\"source\": \"\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\\n\\n\\n\\\"\\\"\\\"\\nNested Parens\\nInput:\\n    parens: A string of parentheses\\n\\nPrecondition:\\n    all(paren in '()' for paren in parens)\\n\\nOutput:\\n    Whether the parentheses are properly nested\\n\\nExamples:\\n    >>> is_valid_parenthesization('((()()))()')\\n    True\\n    >>> is_valid_parenthesization(')()(')\\n    False\\n\\\"\\\"\\\"\\n\", \"feedback\": \"Change exactly one line. Matching context is optional.\", \"diagnosis\": {\"assessment\": \"The provided code is supposed to check if a string of parentheses is properly nested. Let's analyze the code and the failure case to identify the issue.\\n\\nThe code:\\n```python\\ndef is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren\"}}",
+      "response": "{\n  \"old\": \"    for paren in parens:\",\n  \"new\": \"    for paren in parens:\\n        if paren == '(':\",\n  \"explanation\": \"The original code does not check if the parenthesis is an opening parenthesis before incrementing the depth. This can cause the depth to be decremented when encountering a closing parenthesis that is not properly matched. By adding a check,\"\n  }",
+      "input_tokens": 300,
+      "output_tokens": 87
+    }
+  ],
+  "verdict": "rejected",
+  "protocol": "audit-v1",
+  "code_sha256": "961117ee438fab30f237dc921f2337a4a8f47643ce86e52ab875776c3e2cb36c",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "baseline": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "args": [
+        "(()"
+      ],
+      "expected": false,
+      "actual": true,
+      "passed": false
+    },
+    {
+      "args": [
+        ")("
+      ],
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "args": [
+        "(())"
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "seconds": 17.922
+}

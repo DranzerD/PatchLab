@@ -1,0 +1,575 @@
+{
+  "task": "get_factors",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "29d42cd0c6513eab6eb105e04a47f5c9ff6a71940a217c80c2396b1c28904809",
+  "baseline": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": [
+        7
+      ],
+      "actual": [],
+      "passed": false
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": [
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 5.406,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"function\": \"def get_factors(n):\\n    if n == 1:\\n        return []\\n\\n    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2], \"passed\": false}]}",
+      "response": "{\n  \"old\": \"    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\",\n  \"new\": \"    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return [n]\",\n  \"explanation\": \"The original code returned an empty list when no factors were found (for prime numbers). The fix adds the number itself to the list when no factors are found, ensuring prime numbers are correctly returned as [n].\"\n}",
+      "input_tokens": 193,
+      "output_tokens": 161
+    }
+  ],
+  "valid": true,
+  "verified": true,
+  "proposal": {
+    "old": "    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n\n    return []",
+    "new": "    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n\n    return [n]",
+    "explanation": "The original code returned an empty list when no factors were found (for prime numbers). The fix adds the number itself to the list when no factors are found, ensuring prime numbers are correctly returned as [n]."
+  },
+  "transport_errors": [],
+  "diff": "--- a/get_factors.py\n+++ b/get_factors.py\n@@ -7,7 +7,7 @@\n         if n % i == 0:\n             return [i] + get_factors(n // i)\n \n-    return []\n+    return [n]\n \n \n \"\"\"\n",
+  "development": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": [
+        7
+      ],
+      "actual": [
+        7
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": [
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        2,
+        3
+      ],
+      "passed": true
+    }
+  ],
+  "heldout": [
+    {
+      "args": [
+        2
+      ],
+      "expected": [
+        2
+      ],
+      "actual": [
+        2
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        13
+      ],
+      "expected": [
+        13
+      ],
+      "actual": [
+        13
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        61
+      ],
+      "expected": [
+        61
+      ],
+      "actual": [
+        61
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        29
+      ],
+      "expected": [
+        29
+      ],
+      "actual": [
+        29
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        98
+      ],
+      "expected": [
+        2,
+        7,
+        7
+      ],
+      "actual": [
+        2,
+        7,
+        7
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        56
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        7
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        7
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        40
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        5
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        97
+      ],
+      "expected": [
+        97
+      ],
+      "actual": [
+        97
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        21
+      ],
+      "expected": [
+        3,
+        7
+      ],
+      "actual": [
+        3,
+        7
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        63
+      ],
+      "expected": [
+        3,
+        3,
+        7
+      ],
+      "actual": [
+        3,
+        3,
+        7
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        31
+      ],
+      "expected": [
+        31
+      ],
+      "actual": [
+        31
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        17
+      ],
+      "expected": [
+        17
+      ],
+      "actual": [
+        17
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        81
+      ],
+      "expected": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "actual": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        24
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        38
+      ],
+      "expected": [
+        2,
+        19
+      ],
+      "actual": [
+        2,
+        19
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        44
+      ],
+      "expected": [
+        2,
+        2,
+        11
+      ],
+      "actual": [
+        2,
+        2,
+        11
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        74
+      ],
+      "expected": [
+        2,
+        37
+      ],
+      "actual": [
+        2,
+        37
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        34
+      ],
+      "expected": [
+        2,
+        17
+      ],
+      "actual": [
+        2,
+        17
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        70
+      ],
+      "expected": [
+        2,
+        5,
+        7
+      ],
+      "actual": [
+        2,
+        5,
+        7
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        37
+      ],
+      "expected": [
+        37
+      ],
+      "actual": [
+        37
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        91
+      ],
+      "expected": [
+        7,
+        13
+      ],
+      "actual": [
+        7,
+        13
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        88
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        11
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        11
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        18
+      ],
+      "expected": [
+        2,
+        3,
+        3
+      ],
+      "actual": [
+        2,
+        3,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        59
+      ],
+      "expected": [
+        59
+      ],
+      "actual": [
+        59
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        11
+      ],
+      "expected": [
+        11
+      ],
+      "actual": [
+        11
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        96
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        19
+      ],
+      "expected": [
+        19
+      ],
+      "actual": [
+        19
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        80
+      ],
+      "expected": [
+        2,
+        2,
+        2,
+        2,
+        5
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        2,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        79
+      ],
+      "expected": [
+        79
+      ],
+      "actual": [
+        79
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        58
+      ],
+      "expected": [
+        2,
+        29
+      ],
+      "actual": [
+        2,
+        29
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        8
+      ],
+      "expected": [
+        2,
+        2,
+        2
+      ],
+      "actual": [
+        2,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        35
+      ],
+      "expected": [
+        5,
+        7
+      ],
+      "actual": [
+        5,
+        7
+      ],
+      "passed": true
+    }
+  ],
+  "seconds": 6.75
+}

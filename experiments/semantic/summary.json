@@ -1,0 +1,386 @@
+{
+  "development": {
+    "statement": {
+      "trials": 12,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 12,
+      "valid": 12,
+      "duplicates": 0,
+      "mean_seconds": 3.997333333333333,
+      "median_seconds": 2.8905000000000003,
+      "input_tokens": 4260,
+      "output_tokens": 517,
+      "roles": {
+        "repair": 12
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "lcs_length/13",
+        "lcs_length/31"
+      ]
+    },
+    "line": {
+      "trials": 12,
+      "verified": 0,
+      "graded": 0,
+      "false_acceptance": 0,
+      "attempts": 12,
+      "valid": 1,
+      "duplicates": 0,
+      "mean_seconds": 2.284,
+      "median_seconds": 2.1875,
+      "input_tokens": 4380,
+      "output_tokens": 435,
+      "roles": {
+        "repair": 12
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": []
+    },
+    "block": {
+      "trials": 12,
+      "verified": 0,
+      "graded": 0,
+      "false_acceptance": 0,
+      "attempts": 12,
+      "valid": 0,
+      "duplicates": 0,
+      "mean_seconds": 2.74475,
+      "median_seconds": 2.758,
+      "input_tokens": 4380,
+      "output_tokens": 594,
+      "roles": {
+        "repair": 12
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": []
+    }
+  },
+  "selected": "statement",
+  "all": {
+    "single/previous": {
+      "trials": 16,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 16,
+      "valid": 14,
+      "duplicates": 0,
+      "mean_seconds": 3.03425,
+      "median_seconds": 3.125,
+      "input_tokens": 5404,
+      "output_tokens": 709,
+      "roles": {
+        "repair": 16
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "hanoi/13",
+        "hanoi/31"
+      ]
+    },
+    "single/statement": {
+      "trials": 16,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 16,
+      "valid": 12,
+      "duplicates": 0,
+      "mean_seconds": 3.1795625,
+      "median_seconds": 3.2030000000000003,
+      "input_tokens": 6174,
+      "output_tokens": 744,
+      "roles": {
+        "repair": 16
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "kheapsort/13",
+        "kheapsort/31"
+      ]
+    },
+    "feedback/statement": {
+      "trials": 16,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 36,
+      "valid": 20,
+      "duplicates": 8,
+      "mean_seconds": 5.631875,
+      "median_seconds": 5.4455,
+      "input_tokens": 16242,
+      "output_tokens": 1734,
+      "roles": {
+        "repair": 36
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "kheapsort/13",
+        "kheapsort/31"
+      ]
+    },
+    "full/statement": {
+      "trials": 16,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 37,
+      "valid": 19,
+      "duplicates": 8,
+      "mean_seconds": 10.554625,
+      "median_seconds": 10.172,
+      "input_tokens": 28534,
+      "output_tokens": 3471,
+      "roles": {
+        "investigator": 16,
+        "repair": 37,
+        "reviewer": 9,
+        "tester": 2
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "natural_list/13",
+        "natural_list/31"
+      ]
+    },
+    "mutation/line": {
+      "trials": 8,
+      "verified": 1,
+      "graded": 1,
+      "false_acceptance": 0,
+      "attempts": 79,
+      "valid": 79,
+      "duplicates": 0,
+      "mean_seconds": 4.869375,
+      "median_seconds": 5.375,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "roles": {},
+      "generated_tests": 8,
+      "probe_rejections": 0,
+      "successes": [
+        "knapsack/0"
+      ]
+    }
+  },
+  "QuixBugs": {
+    "single/previous": {
+      "trials": 12,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 12,
+      "valid": 10,
+      "duplicates": 0,
+      "mean_seconds": 2.871166666666667,
+      "median_seconds": 3.0700000000000003,
+      "input_tokens": 3298,
+      "output_tokens": 466,
+      "roles": {
+        "repair": 12
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "hanoi/13",
+        "hanoi/31"
+      ]
+    },
+    "single/statement": {
+      "trials": 12,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 12,
+      "valid": 8,
+      "duplicates": 0,
+      "mean_seconds": 2.99725,
+      "median_seconds": 3.0620000000000003,
+      "input_tokens": 4426,
+      "output_tokens": 488,
+      "roles": {
+        "repair": 12
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "kheapsort/13",
+        "kheapsort/31"
+      ]
+    },
+    "feedback/statement": {
+      "trials": 12,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 26,
+      "valid": 14,
+      "duplicates": 6,
+      "mean_seconds": 5.004,
+      "median_seconds": 5.258,
+      "input_tokens": 11208,
+      "output_tokens": 1084,
+      "roles": {
+        "repair": 26
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "kheapsort/13",
+        "kheapsort/31"
+      ]
+    },
+    "full/statement": {
+      "trials": 12,
+      "verified": 0,
+      "graded": 0,
+      "false_acceptance": 0,
+      "attempts": 31,
+      "valid": 13,
+      "duplicates": 6,
+      "mean_seconds": 10.423083333333333,
+      "median_seconds": 9.914,
+      "input_tokens": 22199,
+      "output_tokens": 2555,
+      "roles": {
+        "investigator": 12,
+        "repair": 31,
+        "reviewer": 7
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": []
+    },
+    "mutation/line": {
+      "trials": 6,
+      "verified": 1,
+      "graded": 1,
+      "false_acceptance": 0,
+      "attempts": 55,
+      "valid": 55,
+      "duplicates": 0,
+      "mean_seconds": 4.646,
+      "median_seconds": 5.375,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "roles": {},
+      "generated_tests": 8,
+      "probe_rejections": 0,
+      "successes": [
+        "knapsack/0"
+      ]
+    }
+  },
+  "Humanize": {
+    "single/previous": {
+      "trials": 4,
+      "verified": 0,
+      "graded": 0,
+      "false_acceptance": 0,
+      "attempts": 4,
+      "valid": 4,
+      "duplicates": 0,
+      "mean_seconds": 3.5235000000000003,
+      "median_seconds": 3.5155000000000003,
+      "input_tokens": 2106,
+      "output_tokens": 243,
+      "roles": {
+        "repair": 4
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": []
+    },
+    "single/statement": {
+      "trials": 4,
+      "verified": 0,
+      "graded": 0,
+      "false_acceptance": 0,
+      "attempts": 4,
+      "valid": 4,
+      "duplicates": 0,
+      "mean_seconds": 3.7264999999999997,
+      "median_seconds": 3.7889999999999997,
+      "input_tokens": 1748,
+      "output_tokens": 256,
+      "roles": {
+        "repair": 4
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": []
+    },
+    "feedback/statement": {
+      "trials": 4,
+      "verified": 0,
+      "graded": 0,
+      "false_acceptance": 0,
+      "attempts": 10,
+      "valid": 6,
+      "duplicates": 2,
+      "mean_seconds": 7.5155,
+      "median_seconds": 7.515499999999999,
+      "input_tokens": 5034,
+      "output_tokens": 650,
+      "roles": {
+        "repair": 10
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": []
+    },
+    "full/statement": {
+      "trials": 4,
+      "verified": 2,
+      "graded": 2,
+      "false_acceptance": 0,
+      "attempts": 6,
+      "valid": 6,
+      "duplicates": 2,
+      "mean_seconds": 10.94925,
+      "median_seconds": 10.922,
+      "input_tokens": 6335,
+      "output_tokens": 916,
+      "roles": {
+        "investigator": 4,
+        "repair": 6,
+        "reviewer": 2,
+        "tester": 2
+      },
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": [
+        "natural_list/13",
+        "natural_list/31"
+      ]
+    },
+    "mutation/line": {
+      "trials": 2,
+      "verified": 0,
+      "graded": 0,
+      "false_acceptance": 0,
+      "attempts": 24,
+      "valid": 24,
+      "duplicates": 0,
+      "mean_seconds": 5.5395,
+      "median_seconds": 5.5395,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "roles": {},
+      "generated_tests": 0,
+      "probe_rejections": 0,
+      "successes": []
+    }
+  }
+}

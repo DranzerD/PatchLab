@@ -1,0 +1,84 @@
+{
+  "task": "next_permutation",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "ef03532499c01d45bcc09ced9195af549f3f3f1b14e870701bdd5f7124f5bfc8",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "actual": {
+        "error": "Unsupported result type"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        3
+      ],
+      "actual": {
+        "error": "Unsupported result type"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": [
+        2,
+        3,
+        1
+      ],
+      "actual": {
+        "error": "Unsupported result type"
+      },
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 6.0,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"next lexicographic permutation of distinct integers; input has a successor\", \"function\": \"def next_permutation(perm):\\n    for i in range(len(perm) - 2, -1, -1):\\n        if perm[i] < perm[i + 1]:\\n            for j in range(len(perm) - 1, i, -1):\\n                if perm[j] < perm[i]:\\n                    next_perm = list(perm)\\n                    next_perm[i], next_perm[j] = perm[j], perm[i]\\n                    next_perm[i + 1:] = reversed(next_perm[i + 1:])\\n                    return next_perm\", \"observations\": [{\"args\": [[1, 2]], \"expected\": [2, 1], \"actual\": {\"error\": \"Unsupported result type\"}, \"passed\": false}, {\"args\": [[1, 3, 2]], \"expected\": [2, 1, 3], \"actual\": {\"error\": \"Unsupported result type\"}, \"passed\": false}, {\"args\": [[2, 1, 3]], \"expected\": [2, 3, 1], \"actual\": {\"error\": \"Unsupported result type\"}, \"passed\": false}]}",
+      "response": "{\n  \"old\": \"next_perm = list(perm)\\n    next_perm[i], next_perm[j] = perm[j], perm[i]\\n    next_perm[i + 1:] = reversed(next_perm[i + 1:])\\n    return next_perm\",\n  \"new\": \"next_perm = list(perm)\\n    next_perm[i], next_perm[j] = perm[j], perm[i]\\n    next_perm[i + 1:] = list(reversed(next_perm[i + 1:]))\\n    return next_perm\",\n  \"explanation\": \"The original code used `reversed()` which returns an iterator, but the code expects a list. By converting the reversed iterator to a list with `list(reversed(...))`, we ensure the result is a list, which matches the expected type.\"\n}",
+      "input_tokens": 291,
+      "output_tokens": 170
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "old": "next_perm = list(perm)\n    next_perm[i], next_perm[j] = perm[j], perm[i]\n    next_perm[i + 1:] = reversed(next_perm[i + 1:])\n    return next_perm",
+    "new": "next_perm = list(perm)\n    next_perm[i], next_perm[j] = perm[j], perm[i]\n    next_perm[i + 1:] = list(reversed(next_perm[i + 1:]))\n    return next_perm",
+    "explanation": "The original code used `reversed()` which returns an iterator, but the code expects a list. By converting the reversed iterator to a list with `list(reversed(...))`, we ensure the result is a list, which matches the expected type."
+  },
+  "transport_errors": [],
+  "error": "The old text must match exactly once, including indentation",
+  "seconds": 6.407000000006519
+}

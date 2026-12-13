@@ -1,0 +1,211 @@
+{
+  "task": "wrap",
+  "seed": 13,
+  "mode": "full",
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "line, text = text[:end], text[end:]",
+        "corrected_statement": "line, text = text[:end+1], text[end+1:]"
+      },
+      "valid": true,
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -4,7 +4,7 @@\n         end = text.rfind(' ', 0, cols + 1)\n         if end == -1:\n             end = cols\n-        line, text = text[:end], text[end:]\n+        line, text = text[:end+1], text[end+1:]\n         lines.append(line)\n \n     return lines\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false,
+          "lines": [
+            2,
+            3,
+            10
+          ]
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abcd"
+          ],
+          "passed": false,
+          "lines": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a "
+          ],
+          "passed": false,
+          "lines": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            10
+          ]
+        }
+      ],
+      "review": {
+        "assessment": "The edit failed because it changed the slicing of the string to include the space character in the line. The original code uses text[:end] which takes characters up to (but not including) the space at position 'end', and text[end:] which is"
+      }
+    },
+    {
+      "proposal": {
+        "original_statement": "line, text = text[:end], text[end:]",
+        "corrected_statement": "line, text = text[:end+1], text[end+1:]"
+      },
+      "valid": true,
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -4,7 +4,7 @@\n         end = text.rfind(' ', 0, cols + 1)\n         if end == -1:\n             end = cols\n-        line, text = text[:end], text[end:]\n+        line, text = text[:end+1], text[end+1:]\n         lines.append(line)\n \n     return lines\n",
+      "duplicate_of": 1
+    }
+  ],
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 3.625,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"Partition text into width-bounded lines, preserve every character, avoid splitting a word that fits.\", \"function\": \"1: def wrap(text, cols):\\n2:     lines = []\\n3:     while len(text) > cols:\\n4:         end = text.rfind(' ', 0, cols + 1)\\n5:         if end == -1:\\n6:             end = cols\\n7:         line, text = text[:end], text[end:]\\n8:         lines.append(line)\\n9: \\n10:     return lines\", \"observations\": [{\"args\": [\"abcd\", 6], \"expected\": [\"abcd\"], \"actual\": [], \"passed\": false}, {\"args\": [\"abcdef\", 3], \"expected\": [\"abc\", \"def\"], \"actual\": [\"abc\"], \"passed\": false}, {\"args\": [\"a bc\", 2], \"expected\": [\"a \", \"bc\"], \"actual\": {\"error\": \"TimeoutError\", \"frames\": [[\"wrap\", 8]], \"message\": \"\"}, \"passed\": false}], \"failing_path_scores\": [[2, 1.0], [3, 1.0], [4, 0.816], [5, 0.816], [7, 0.816], [8, 0.816]]}",
+      "response": "{\n  \"assessment\": \"The problem asks to identify the faulty statement and explain which observation distinguishes it from a passing case. The provided data includes a function `wrap` that's supposed to wrap text into lines of a given width, along with three 's\" }",
+      "input_tokens": 320,
+      "output_tokens": 60
+    },
+    {
+      "role": "repair",
+      "seconds": 2.609,
+      "cap": 452,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"Partition text into width-bounded lines, preserve every character, avoid splitting a word that fits.\", \"function\": \"1: def wrap(text, cols):\\n2:     lines = []\\n3:     while len(text) > cols:\\n4:         end = text.rfind(' ', 0, cols + 1)\\n5:         if end == -1:\\n6:             end = cols\\n7:         line, text = text[:end], text[end:]\\n8:         lines.append(line)\\n9: \\n10:     return lines\", \"observations\": [{\"args\": [\"abcd\", 6], \"expected\": [\"abcd\"], \"actual\": [], \"passed\": false}, {\"args\": [\"abcdef\", 3], \"expected\": [\"abc\", \"def\"], \"actual\": [\"abc\"], \"passed\": false}, {\"args\": [\"a bc\", 2], \"expected\": [\"a \", \"bc\"], \"actual\": {\"error\": \"TimeoutError\", \"frames\": [[\"wrap\", 8]], \"message\": \"\"}, \"passed\": false}], \"failing_path_scores\": [[2, 1.0], [3, 1.0], [4, 0.816], [5, 0.816], [7, 0.816], [8, 0.816]], \"diagnosis\": {\"assessment\": \"The problem asks to identify the faulty statement and explain which observation distinguishes it from a passing case. The provided data includes a function `wrap` that's supposed to wrap text into lines of a given width, along with three 's\"}}",
+      "response": "{\"original_statement\": \"line, text = text[:end], text[end:]\",\n\"corrected_statement\": \"line, text = text[:end+1], text[end+1:]\"\n}",
+      "input_tokens": 386,
+      "output_tokens": 42
+    },
+    {
+      "role": "reviewer",
+      "seconds": 2.781,
+      "cap": 80,
+      "prompt": "Explain why this specific edit failed. Recommend a different correction using the observed mismatch.\n{\"contract\": \"Partition text into width-bounded lines, preserve every character, avoid splitting a word that fits.\", \"diff\": \"--- a/wrap.py\\n+++ b/wrap.py\\n@@ -4,7 +4,7 @@\\n         end = text.rfind(' ', 0, cols + 1)\\n         if end == -1:\\n             end = cols\\n-        line, text = text[:end], text[end:]\\n+        line, text = text[:end+1], text[end+1:]\\n         lines.append(line)\\n \\n     return lines\\n\", \"evidence\": {\"proposal\": {\"original_statement\": \"line, text = text[:end], text[end:]\", \"corrected_statement\": \"line, text = text[:end+1], text[end+1:]\"}, \"failures\": [{\"args\": [\"abcd\", 6], \"expected\": [\"abcd\"], \"actual\": [], \"passed\": false, \"lines\": [2, 3, 10]}, {\"args\": [\"abcdef\", 3], \"expected\": [\"abc\", \"def\"], \"actual\": [\"abcd\"], \"passed\": false, \"lines\": [2, 3, 4, 5, 6, 7, 8, 10]}, {\"args\": [\"a bc\", 2], \"expected\": [\"a \", \"bc\"], \"actual\": [\"a \"], \"passed\": false, \"lines\": [2, 3, 4, 5, 7, 8, 10]}]}}",
+      "response": "{\n  \"assessment\": \"The edit failed because it changed the slicing of the string to include the space character in the line. The original code uses text[:end] which takes characters up to (but not including) the space at position 'end', and text[end:] which is\"\n}",
+      "input_tokens": 356,
+      "output_tokens": 63
+    },
+    {
+      "role": "repair",
+      "seconds": 1.907,
+      "cap": 347,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"Partition text into width-bounded lines, preserve every character, avoid splitting a word that fits.\", \"function\": \"1: def wrap(text, cols):\\n2:     lines = []\\n3:     while len(text) > cols:\\n4:         end = text.rfind(' ', 0, cols + 1)\\n5:         if end == -1:\\n6:             end = cols\\n7:         line, text = text[:end], text[end:]\\n8:         lines.append(line)\\n9: \\n10:     return lines\", \"observations\": [{\"args\": [\"abcd\", 6], \"expected\": [\"abcd\"], \"actual\": [], \"passed\": false}, {\"args\": [\"abcdef\", 3], \"expected\": [\"abc\", \"def\"], \"actual\": [\"abc\"], \"passed\": false}, {\"args\": [\"a bc\", 2], \"expected\": [\"a \", \"bc\"], \"actual\": {\"error\": \"TimeoutError\", \"frames\": [[\"wrap\", 8]], \"message\": \"\"}, \"passed\": false}], \"failing_path_scores\": [[2, 1.0], [3, 1.0], [4, 0.816], [5, 0.816], [7, 0.816], [8, 0.816]], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"line, text = text[:end], text[end:]\", \"corrected_statement\": \"line, text = text[:end+1], text[end+1:]\"}, \"failures\": [{\"args\": [\"abcd\", 6], \"expected\": [\"abcd\"], \"actual\": [], \"passed\": false, \"lines\": [2, 3, 10]}, {\"args\": [\"abcdef\", 3], \"expected\": [\"abc\", \"def\"], \"actual\": [\"abcd\"], \"passed\": false, \"lines\": [2, 3, 4, 5, 6, 7, 8, 10]}, {\"args\": [\"a bc\", 2], \"expected\": [\"a \", \"bc\"], \"actual\": [\"a \"], \"passed\": false, \"lines\": [2, 3, 4, 5, 7, 8, 10]}], \"review\": {\"assessment\": \"The edit failed because it changed the slicing of the string to include the space character in the line. The original code uses text[:end] which takes characters up to (but not including) the space at position 'end', and text[end:] which is\"}}, \"diagnosis\": {\"assessment\": \"The problem asks to identify the faulty statement and explain which observation distinguishes it from a passing case. The provided data includes a function `wrap` that's supposed to wrap text into lines of a given width, along with three 's\"}}",
+      "response": "{\"original_statement\": \"line, text = text[:end], text[end:]\",\n\"corrected_statement\": \"line, text = text[:end+1], text[end+1:]\"\n}",
+      "input_tokens": 647,
+      "output_tokens": 41
+    }
+  ],
+  "split_seed": 81263,
+  "source_hash": "0dc3363df6fc8fffb025e5f0aa1902c8bd680ba564df4cdf9b350c4f8c1586f7",
+  "split_hash": "0dc1d29d3466297cf2d7601760c5b7d972f1535a74616451d2d972141e185cbe",
+  "baseline": [
+    {
+      "args": [
+        "abcd",
+        6
+      ],
+      "expected": [
+        "abcd"
+      ],
+      "actual": [],
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        10
+      ]
+    },
+    {
+      "args": [
+        "abcdef",
+        3
+      ],
+      "expected": [
+        "abc",
+        "def"
+      ],
+      "actual": [
+        "abc"
+      ],
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "args": [
+        "a bc",
+        2
+      ],
+      "expected": [
+        "a ",
+        "bc"
+      ],
+      "actual": {
+        "error": "TimeoutError",
+        "frames": [
+          [
+            "wrap",
+            8
+          ]
+        ],
+        "message": ""
+      },
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ]
+    }
+  ],
+  "verdict": "duplicate_stop",
+  "remaining_tokens": 306,
+  "seconds": 12.11
+}

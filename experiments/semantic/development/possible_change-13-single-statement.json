@@ -1,0 +1,189 @@
+{
+  "task": "possible_change",
+  "seed": 13,
+  "mode": "single",
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return possible_change(coins, total - first) + possible_change(rest, total)",
+        "corrected_statement": "return possible_change(rest, total - first) + possible_change(coins, total)"
+      },
+      "valid": true,
+      "diff": "--- a/possible_change.py\n+++ b/possible_change.py\n@@ -6,7 +6,7 @@\n         return 0\n \n     first, *rest = coins\n-    return possible_change(coins, total - first) + possible_change(rest, total)\n+    return possible_change(rest, total - first) + possible_change(coins, total)\n \n \n \n",
+      "development": [
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            3
+          ],
+          "expected": 2,
+          "actual": {
+            "error": "RecursionError",
+            "frames": [
+              [
+                "possible_change",
+                9
+              ],
+              [
+                "possible_change",
+                9
+              ],
+              [
+                "possible_change",
+                3
+              ]
+            ],
+            "message": "maximum recursion depth exceeded while calling a Python object"
+          },
+          "passed": false,
+          "lines": [
+            3,
+            4,
+            5,
+            8,
+            9
+          ]
+        },
+        {
+          "args": [
+            [
+              2
+            ],
+            0
+          ],
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "lines": [
+            3,
+            4
+          ]
+        },
+        {
+          "args": [
+            [],
+            2
+          ],
+          "expected": 0,
+          "actual": {
+            "error": "ValueError",
+            "frames": [
+              [
+                "possible_change",
+                8
+              ]
+            ],
+            "message": "not enough values to unpack (expected at least 1, got 0)"
+          },
+          "passed": false,
+          "lines": [
+            3,
+            5,
+            8
+          ]
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.094,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"2: def possible_change(coins, total):\\n3:     if total == 0:\\n4:         return 1\\n5:     if total < 0:\\n6:         return 0\\n7: \\n8:     first, *rest = coins\\n9:     return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\", \"frames\": [[\"possible_change\", 9], [\"possible_change\", 9], [\"possible_change\", 8]], \"message\": \"not enough values to unpack (expected at least 1, got 0)\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\", \"frames\": [[\"possible_change\", 8]], \"message\": \"not enough values to unpack (expected at least 1, got 0)\"}, \"passed\": false}], \"failing_path_scores\": [[5, 1.0], [8, 1.0], [3, 0.816], [6, 0.707], [9, 0.707], [4, 0.5]]}",
+      "response": "{\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total)\"}",
+      "input_tokens": 364,
+      "output_tokens": 48
+    }
+  ],
+  "split_seed": 39271,
+  "source_hash": "e21854dbb1a8f299bab639e71797a14989ab6bd6b700665a2056c48a70154917",
+  "split_hash": "091c31533e953eea164e8c0749f852d2092371a93dc8cc7d0059cc50c8de7630",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "expected": 2,
+      "actual": {
+        "error": "ValueError",
+        "frames": [
+          [
+            "possible_change",
+            9
+          ],
+          [
+            "possible_change",
+            9
+          ],
+          [
+            "possible_change",
+            8
+          ]
+        ],
+        "message": "not enough values to unpack (expected at least 1, got 0)"
+      },
+      "passed": false,
+      "lines": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "lines": [
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "expected": 0,
+      "actual": {
+        "error": "ValueError",
+        "frames": [
+          [
+            "possible_change",
+            8
+          ]
+        ],
+        "message": "not enough values to unpack (expected at least 1, got 0)"
+      },
+      "passed": false,
+      "lines": [
+        3,
+        5,
+        8
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 464,
+  "seconds": 3.094
+}

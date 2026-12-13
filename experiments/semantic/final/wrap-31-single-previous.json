@@ -1,0 +1,118 @@
+{
+  "task": "wrap",
+  "seed": 31,
+  "mode": "single",
+  "interface": "previous",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "end = text.rfind(' ', 0, cols + 1)",
+        "corrected_statement": "end = text.rfind(' ', 0, cols)"
+      },
+      "valid": true,
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,7 +1,7 @@\n def wrap(text, cols):\n     lines = []\n     while len(text) > cols:\n-        end = text.rfind(' ', 0, cols + 1)\n+        end = text.rfind(' ', 0, cols)\n         if end == -1:\n             end = cols\n         line, text = text[:end], text[end:]\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": {
+            "error": "TimeoutError"
+          },
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.031,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"Partition text into width-bounded lines, preserve every character, avoid splitting a word that fits.\", \"function\": \"def wrap(text, cols):\\n    lines = []\\n    while len(text) > cols:\\n        end = text.rfind(' ', 0, cols + 1)\\n        if end == -1:\\n            end = cols\\n        line, text = text[:end], text[end:]\\n        lines.append(line)\\n\\n    return lines\", \"observations\": [{\"args\": [\"abcd\", 6], \"expected\": [\"abcd\"], \"actual\": [], \"passed\": false}, {\"args\": [\"abcdef\", 3], \"expected\": [\"abc\", \"def\"], \"actual\": [\"abc\"], \"passed\": false}, {\"args\": [\"a bc\", 2], \"expected\": [\"a \", \"bc\"], \"actual\": {\"error\": \"TimeoutError\"}, \"passed\": false}]}",
+      "response": "{\n  \"original_statement\": \"end = text.rfind(' ', 0, cols + 1)\",\n  \"corrected_statement\": \"end = text.rfind(' ', 0, cols)\"\n}",
+      "input_tokens": 233,
+      "output_tokens": 44
+    }
+  ],
+  "split_seed": 81263,
+  "source_hash": "0dc3363df6fc8fffb025e5f0aa1902c8bd680ba564df4cdf9b350c4f8c1586f7",
+  "split_hash": "0dc1d29d3466297cf2d7601760c5b7d972f1535a74616451d2d972141e185cbe",
+  "baseline": [
+    {
+      "args": [
+        "abcd",
+        6
+      ],
+      "expected": [
+        "abcd"
+      ],
+      "actual": [],
+      "passed": false
+    },
+    {
+      "args": [
+        "abcdef",
+        3
+      ],
+      "expected": [
+        "abc",
+        "def"
+      ],
+      "actual": [
+        "abc"
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        "a bc",
+        2
+      ],
+      "expected": [
+        "a ",
+        "bc"
+      ],
+      "actual": {
+        "error": "TimeoutError"
+      },
+      "passed": false
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 468,
+  "seconds": 3.422
+}

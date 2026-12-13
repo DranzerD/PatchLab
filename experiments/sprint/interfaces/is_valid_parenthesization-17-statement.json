@@ -1,0 +1,22 @@
+{
+  "task": "is_valid_parenthesization",
+  "seed": 17,
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.859,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"whether a string of parentheses is properly nested\", \"source\": \"def is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\", \"evidence\": [{\"args\": [\"\"], \"expected\": true, \"actual\": true, \"passed\": true}, {\"args\": [\"(()\"], \"expected\": false, \"actual\": true, \"passed\": false}, {\"args\": [\")(\"], \"expected\": false, \"actual\": false, \"passed\": true}, {\"args\": [\"(())\"], \"expected\": true, \"actual\": true, \"passed\": true}]}",
+      "response": "{\n  \"original_statement\": \"else:\",\n  \"corrected_statement\": \"else:\\n    depth -= 1\\n    if depth < 0:\\n        return False\"\n  }",
+      "input_tokens": 212,
+      "output_tokens": 43
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "Provide one corrected statement without line numbers or a code fence",
+  "seconds": 1.8589999999967404
+}

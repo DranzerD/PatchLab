@@ -1,0 +1,214 @@
+{
+  "task": "mergesort",
+  "seed": 13,
+  "mode": "single",
+  "interface": "line",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "location": "22",
+        "replacement": [
+          "left = mergesort(arr[:middle])"
+        ]
+      },
+      "valid": true,
+      "diff": "--- a/mergesort.py\n+++ b/mergesort.py\n@@ -19,7 +19,7 @@\n     else:\n         middle = len(arr) // 2\n         left = mergesort(arr[:middle])\n-        right = mergesort(arr[middle:])\n+        left = mergesort(arr[:middle])\n         return merge(left, right)\n \n \n",
+      "development": [
+        {
+          "args": [
+            []
+          ],
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "lines": [
+            3,
+            17,
+            18
+          ]
+        },
+        {
+          "args": [
+            [
+              3
+            ]
+          ],
+          "expected": [
+            3
+          ],
+          "actual": {
+            "error": "NameError",
+            "frames": [
+              [
+                "mergesort",
+                23
+              ]
+            ],
+            "message": "name 'right' is not defined"
+          },
+          "passed": false,
+          "lines": [
+            3,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            2
+          ],
+          "actual": {
+            "error": "NameError",
+            "frames": [
+              [
+                "mergesort",
+                21
+              ],
+              [
+                "mergesort",
+                23
+              ]
+            ],
+            "message": "name 'right' is not defined"
+          },
+          "passed": false,
+          "lines": [
+            3,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.828,
+      "cap": 512,
+      "prompt": "Correct the observed failure. Replace one numbered source line by 1 to 1 Python lines. The host adds the original indentation. Use four extra spaces for nested code. Preserve the signature.\n{\"contract\": \"return array in ascending order\", \"function\": \"2: def mergesort(arr):\\n3:     def merge(left, right):\\n4:         result = []\\n5:         i = 0\\n6:         j = 0\\n7:         while i < len(left) and j < len(right):\\n8:             if left[i] <= right[j]:\\n9:                 result.append(left[i])\\n10:                 i += 1\\n11:             else:\\n12:                 result.append(right[j])\\n13:                 j += 1\\n14:         result.extend(left[i:] or right[j:])\\n15:         return result\\n16: \\n17:     if len(arr) == 0:\\n18:         return arr\\n19:     else:\\n20:         middle = len(arr) // 2\\n21:         left = mergesort(arr[:middle])\\n22:         right = mergesort(arr[middle:])\\n23:         return merge(left, right)\", \"observations\": [{\"args\": [[]], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [[3]], \"expected\": [3], \"actual\": {\"error\": \"RecursionError\", \"frames\": [[\"mergesort\", 22], [\"mergesort\", 21], [\"mergesort\", 3]], \"message\": \"maximum recursion depth exceeded while calling a Python object\"}, \"passed\": false}, {\"args\": [[2, 1, 2]], \"expected\": [1, 2, 2], \"actual\": {\"error\": \"RecursionError\", \"frames\": [[\"mergesort\", 22], [\"mergesort\", 21], [\"mergesort\", 3]], \"message\": \"maximum recursion depth exceeded while calling a Python object\"}, \"passed\": false}], \"failing_path_scores\": [[20, 1.0], [21, 1.0], [22, 1.0], [17, 0.816], [18, 0.816]]}",
+      "response": "{\n  \"location\": \"22\",\n  \"replacement\": [\n    \"left = mergesort(arr[:middle])\"\n  ]\n}",
+      "input_tokens": 515,
+      "output_tokens": 33
+    }
+  ],
+  "split_seed": 39271,
+  "source_hash": "9e1911f1da8b7535c52d19f73d32238e72066b859a853c09cbd2644214f79d61",
+  "split_hash": "2b169f2bd8a847c18b37d429c78f0b967822fb9947266e434c5ed08a37d0f8d4",
+  "baseline": [
+    {
+      "args": [
+        []
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "lines": [
+        3,
+        17,
+        18
+      ]
+    },
+    {
+      "args": [
+        [
+          3
+        ]
+      ],
+      "expected": [
+        3
+      ],
+      "actual": {
+        "error": "RecursionError",
+        "frames": [
+          [
+            "mergesort",
+            22
+          ],
+          [
+            "mergesort",
+            21
+          ],
+          [
+            "mergesort",
+            3
+          ]
+        ],
+        "message": "maximum recursion depth exceeded while calling a Python object"
+      },
+      "passed": false,
+      "lines": [
+        3,
+        17,
+        18,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "actual": {
+        "error": "RecursionError",
+        "frames": [
+          [
+            "mergesort",
+            22
+          ],
+          [
+            "mergesort",
+            21
+          ],
+          [
+            "mergesort",
+            3
+          ]
+        ],
+        "message": "maximum recursion depth exceeded while calling a Python object"
+      },
+      "passed": false,
+      "lines": [
+        3,
+        17,
+        18,
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 479,
+  "seconds": 2.657
+}

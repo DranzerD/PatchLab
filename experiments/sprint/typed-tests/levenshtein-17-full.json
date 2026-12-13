@@ -1,0 +1,111 @@
+{
+  "protocol": "sprint-typed-tests-v1",
+  "task": "quixbugs/levenshtein",
+  "category": "sequence",
+  "seed": 17,
+  "mode": "full",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "e02ed7fc72772fe8105ce4f29e310e36a33492756d1f629d2553299f3cef23b7",
+  "source_sha256": "55f92da7c06a1eb1e398b557d18dee92d550a0ccfc72e65007729a83eda36266",
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 2.203,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"minimum single-character insertion/deletion/substitution distance\", \"function\": \"def levenshtein(source, target):\\n    if source == '' or target == '':\\n        return len(source) or len(target)\\n\\n    elif source[0] == target[0]:\\n        return 1 + levenshtein(source[1:], target[1:])\\n\\n    else:\\n        return 1 + min(\\n            levenshtein(source,     target[1:]),\\n            levenshtein(source[1:], target[1:]),\\n            levenshtein(source[1:], target)\\n        )\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 0, \"actual\": 2, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [\"a\", \"b\"], \"expected\": 1, \"actual\": 1, \"passed\": true}]}",
+      "response": "{\"assessment\": \"The given code is a recursive implementation of the Levenshtein distance algorithm. The Levenshtein distance is the minimum number of single-character insertions, deletions, or substitutions required to change one string into another. The '\"\n\n    }",
+      "input_tokens": 250,
+      "output_tokens": 59
+    },
+    {
+      "role": "repair",
+      "seconds": 2.719,
+      "cap": 453,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"minimum single-character insertion/deletion/substitution distance\", \"function\": \"def levenshtein(source, target):\\n    if source == '' or target == '':\\n        return len(source) or len(target)\\n\\n    elif source[0] == target[0]:\\n        return 1 + levenshtein(source[1:], target[1:])\\n\\n    else:\\n        return 1 + min(\\n            levenshtein(source,     target[1:]),\\n            levenshtein(source[1:], target[1:]),\\n            levenshtein(source[1:], target)\\n        )\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 0, \"actual\": 2, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [\"a\", \"b\"], \"expected\": 1, \"actual\": 1, \"passed\": true}], \"diagnosis\": {\"assessment\": \"The given code is a recursive implementation of the Levenshtein distance algorithm. The Levenshtein distance is the minimum number of single-character insertions, deletions, or substitutions required to change one string into another. The '\"}}",
+      "response": "{ \"original_statement\": \"return 1 + min(\", \"corrected_statement\": \"return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))\" }",
+      "input_tokens": 316,
+      "output_tokens": 69
+    },
+    {
+      "role": "repair",
+      "seconds": 2.469,
+      "cap": 384,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"minimum single-character insertion/deletion/substitution distance\", \"function\": \"def levenshtein(source, target):\\n    if source == '' or target == '':\\n        return len(source) or len(target)\\n\\n    elif source[0] == target[0]:\\n        return 1 + levenshtein(source[1:], target[1:])\\n\\n    else:\\n        return 1 + min(\\n            levenshtein(source,     target[1:]),\\n            levenshtein(source[1:], target[1:]),\\n            levenshtein(source[1:], target)\\n        )\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 0, \"actual\": 2, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [\"a\", \"b\"], \"expected\": 1, \"actual\": 1, \"passed\": true}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"return 1 + min(\", \"corrected_statement\": \"return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))\"}, \"validation_error\": \"Invalid Python function: unexpected indent (levenshtein.py, line 10)\"}, \"diagnosis\": {\"assessment\": \"The given code is a recursive implementation of the Levenshtein distance algorithm. The Levenshtein distance is the minimum number of single-character insertions, deletions, or substitutions required to change one string into another. The '\"}}",
+      "response": "{\n  \"original_statement\": \"return 1 + min(\",\n  \"corrected_statement\": \"return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))\"\n}",
+      "input_tokens": 410,
+      "output_tokens": 68
+    },
+    {
+      "role": "repair",
+      "seconds": 2.391,
+      "cap": 316,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"minimum single-character insertion/deletion/substitution distance\", \"function\": \"def levenshtein(source, target):\\n    if source == '' or target == '':\\n        return len(source) or len(target)\\n\\n    elif source[0] == target[0]:\\n        return 1 + levenshtein(source[1:], target[1:])\\n\\n    else:\\n        return 1 + min(\\n            levenshtein(source,     target[1:]),\\n            levenshtein(source[1:], target[1:]),\\n            levenshtein(source[1:], target)\\n        )\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 0, \"actual\": 2, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [\"a\", \"b\"], \"expected\": 1, \"actual\": 1, \"passed\": true}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"return 1 + min(\", \"corrected_statement\": \"return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))\"}, \"validation_error\": \"Invalid Python function: unexpected indent (levenshtein.py, line 10)\"}, \"diagnosis\": {\"assessment\": \"The given code is a recursive implementation of the Levenshtein distance algorithm. The Levenshtein distance is the minimum number of single-character insertions, deletions, or substitutions required to change one string into another. The '\"}}",
+      "response": "{\n  \"original_statement\": \"return 1 + min(\",\n  \"corrected_statement\": \"return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))\"\n  }",
+      "input_tokens": 410,
+      "output_tokens": 69
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return 1 + min(",
+        "corrected_statement": "return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))"
+      },
+      "valid": false,
+      "validation_error": "Invalid Python function: unexpected indent (levenshtein.py, line 10)"
+    },
+    {
+      "proposal": {
+        "original_statement": "return 1 + min(",
+        "corrected_statement": "return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))"
+      },
+      "valid": false,
+      "validation_error": "Invalid Python function: unexpected indent (levenshtein.py, line 10)"
+    },
+    {
+      "proposal": {
+        "original_statement": "return 1 + min(",
+        "corrected_statement": "return min(1 + levenshtein(source[1:], target[1:]), 1 + levenshtein(source, target[1:]), 1 + levenshtein(source[1:], target))"
+      },
+      "valid": false,
+      "validation_error": "Invalid Python function: unexpected indent (levenshtein.py, line 10)"
+    }
+  ],
+  "verdict": "rejected",
+  "code_sha256": "c20f0912864d4ec0c33ac1bf85f401d54ad5eb423aaadc7583acb9bcb051ecc7",
+  "baseline": [
+    {
+      "args": [
+        "ab",
+        "ab"
+      ],
+      "expected": 0,
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "a",
+        "b"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "remaining_tokens": 247,
+  "seconds": 10.281
+}

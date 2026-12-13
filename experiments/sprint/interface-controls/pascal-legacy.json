@@ -1,0 +1,107 @@
+{
+  "task": "pascal",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "04de0de483ff37324748111ac6f92b5176750a566d52d91014ae0fa571587dce",
+  "baseline": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          6,
+          4,
+          1
+        ]
+      ],
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 7.89,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"first n rows of Pascal triangle starting with [1]\", \"function\": \"def pascal(n):\\n    rows = [[1]]\\n    for r in range(1, n):\\n        row = []\\n        for c in range(0, r):\\n            upleft = rows[r - 1][c - 1] if c > 0 else 0\\n            upright = rows[r - 1][c] if c < r else 0\\n            row.append(upleft + upright)\\n        rows.append(row)\\n\\n    return rows\", \"observations\": [{\"args\": [1], \"expected\": [[1]], \"actual\": [[1]], \"passed\": true}, {\"args\": [3], \"expected\": [[1], [1, 1], [1, 2, 1]], \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}, {\"args\": [5], \"expected\": [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]], \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}]}",
+      "response": "{\n  \"old\": \"    row = []\\n    for c in range(0, r):\\n        upleft = rows[r - 1][c - 1] if c > 0 else 0\\n        upright = rows[r - 1][c] if c < r else 0\\n        row.append(upleft + upright)\\n    rows.append(row)\\n\",\n  \"new\": \"    row = []\\n    for c in range(0, r):\\n        upleft = rows[r - 1][c - 1] if c > 0 else 0\\n        upright = rows[r - 1][c] if c < r else 0\\n        row.append(upleft + upright)\\n    rows.append(row)\\n\",\n  \"explanation\": \"The code for generating the Pascal's triangle rows is correct. The error in the test cases is due to the function not handling the case when n=0 or n=1 correctly. The function should return [[1]] for n=1, but the current implementation uses\"\n}",
+      "input_tokens": 291,
+      "output_tokens": 226
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "old": "    row = []\n    for c in range(0, r):\n        upleft = rows[r - 1][c - 1] if c > 0 else 0\n        upright = rows[r - 1][c] if c < r else 0\n        row.append(upleft + upright)\n    rows.append(row)\n",
+    "new": "    row = []\n    for c in range(0, r):\n        upleft = rows[r - 1][c - 1] if c > 0 else 0\n        upright = rows[r - 1][c] if c < r else 0\n        row.append(upleft + upright)\n    rows.append(row)\n",
+    "explanation": "The code for generating the Pascal's triangle rows is correct. The error in the test cases is due to the function not handling the case when n=0 or n=1 correctly. The function should return [[1]] for n=1, but the current implementation uses"
+  },
+  "transport_errors": [],
+  "error": "Supply exact source lines including indentation",
+  "seconds": 8.344000000040978
+}

@@ -1,0 +1,219 @@
+{
+  "protocol": "sprint-typed-tests-v1",
+  "task": "quixbugs/possible_change",
+  "category": "combinatorial",
+  "seed": 17,
+  "mode": "full",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "9cad3eabf25c3b14ae92c70bbe63862c2478669691305a0a11b63001bed8d19d",
+  "source_sha256": "e21854dbb1a8f299bab639e71797a14989ab6bd6b700665a2056c48a70154917",
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 1.031,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}]}",
+      "response": "{\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}",
+      "input_tokens": 200,
+      "output_tokens": 26
+    },
+    {
+      "role": "repair",
+      "seconds": 1.797,
+      "cap": 486,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}], \"diagnosis\": {\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}}",
+      "response": "{\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(rest, total)\"}",
+      "input_tokens": 236,
+      "output_tokens": 47
+    },
+    {
+      "role": "reviewer",
+      "seconds": 2.125,
+      "cap": 80,
+      "prompt": "Explain why this specific edit failed. Recommend a different correction using the observed mismatch.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"diff\": \"--- a/possible_change.py\\n+++ b/possible_change.py\\n@@ -6,7 +6,7 @@\\n         return 0\\n \\n     first, *rest = coins\\n-    return possible_change(coins, total - first) + possible_change(rest, total)\\n+    return possible_change(rest, total - first) + possible_change(rest, total)\\n \\n \\n \\n\", \"evidence\": {\"proposal\": {\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(rest, total)\"}, \"failures\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}]}}",
+      "response": "{\n  \"assessment\": \"The edit failed because it incorrectly swapped the order of the recursive calls and the arguments, leading to invalid function calls. The original code was trying to compute the number of combinations by recursively solving two subproblems:\"\n  }",
+      "input_tokens": 251,
+      "output_tokens": 56
+    },
+    {
+      "role": "repair",
+      "seconds": 1.953,
+      "cap": 383,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(rest, total)\"}, \"failures\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}], \"review\": {\"assessment\": \"The edit failed because it incorrectly swapped the order of the recursive calls and the arguments, leading to invalid function calls. The original code was trying to compute the number of combinations by recursively solving two subproblems:\"}}, \"diagnosis\": {\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}}",
+      "response": "{\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total - first)\"}",
+      "input_tokens": 403,
+      "output_tokens": 49
+    },
+    {
+      "role": "reviewer",
+      "seconds": 2.469,
+      "cap": 80,
+      "prompt": "Explain why this specific edit failed. Recommend a different correction using the observed mismatch.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"diff\": \"--- a/possible_change.py\\n+++ b/possible_change.py\\n@@ -6,7 +6,7 @@\\n         return 0\\n \\n     first, *rest = coins\\n-    return possible_change(coins, total - first) + possible_change(rest, total)\\n+    return possible_change(rest, total - first) + possible_change(coins, total - first)\\n \\n \\n \\n\", \"evidence\": {\"proposal\": {\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total - first)\"}, \"failures\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": 4, \"passed\": false}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}]}}",
+      "response": "{\n  \"assessment\": \"The edit failed because it swapped the order of the recursive calls and the arguments, which caused the function to compute the wrong combinations. The evidence shows that for the input [1, 2] with total 3, the expected result is 2 but the \"\n\n  }",
+      "input_tokens": 253,
+      "output_tokens": 66
+    },
+    {
+      "role": "repair",
+      "seconds": 1.812,
+      "cap": 268,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total - first)\"}, \"failures\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": 4, \"passed\": false}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}], \"review\": {\"assessment\": \"The edit failed because it swapped the order of the recursive calls and the arguments, which caused the function to compute the wrong combinations. The evidence shows that for the input [1, 2] with total 3, the expected result is 2 but the \"}}, \"diagnosis\": {\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}}",
+      "response": "{\"original_statement\": \"return possible_change(coins, total - first) + possible_change(rest, total)\", \"corrected_statement\": \"return possible_change(rest, total - first) + possible_change(coins, total - first)\"}",
+      "input_tokens": 414,
+      "output_tokens": 49
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return possible_change(coins, total - first) + possible_change(rest, total)",
+        "corrected_statement": "return possible_change(rest, total - first) + possible_change(rest, total)"
+      },
+      "valid": true,
+      "diff": "--- a/possible_change.py\n+++ b/possible_change.py\n@@ -6,7 +6,7 @@\n         return 0\n \n     first, *rest = coins\n-    return possible_change(coins, total - first) + possible_change(rest, total)\n+    return possible_change(rest, total - first) + possible_change(rest, total)\n \n \n \n",
+      "development": [
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            3
+          ],
+          "expected": 2,
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              2
+            ],
+            0
+          ],
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "args": [
+            [],
+            2
+          ],
+          "expected": 0,
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": false
+        }
+      ],
+      "review": {
+        "assessment": "The edit failed because it incorrectly swapped the order of the recursive calls and the arguments, leading to invalid function calls. The original code was trying to compute the number of combinations by recursively solving two subproblems:"
+      }
+    },
+    {
+      "proposal": {
+        "original_statement": "return possible_change(coins, total - first) + possible_change(rest, total)",
+        "corrected_statement": "return possible_change(rest, total - first) + possible_change(coins, total - first)"
+      },
+      "valid": true,
+      "diff": "--- a/possible_change.py\n+++ b/possible_change.py\n@@ -6,7 +6,7 @@\n         return 0\n \n     first, *rest = coins\n-    return possible_change(coins, total - first) + possible_change(rest, total)\n+    return possible_change(rest, total - first) + possible_change(coins, total - first)\n \n \n \n",
+      "development": [
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            3
+          ],
+          "expected": 2,
+          "actual": 4,
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              2
+            ],
+            0
+          ],
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "args": [
+            [],
+            2
+          ],
+          "expected": 0,
+          "actual": {
+            "error": "ValueError"
+          },
+          "passed": false
+        }
+      ],
+      "review": {
+        "assessment": "The edit failed because it swapped the order of the recursive calls and the arguments, which caused the function to compute the wrong combinations. The evidence shows that for the input [1, 2] with total 3, the expected result is 2 but the "
+      }
+    },
+    {
+      "proposal": {
+        "original_statement": "return possible_change(coins, total - first) + possible_change(rest, total)",
+        "corrected_statement": "return possible_change(rest, total - first) + possible_change(coins, total - first)"
+      },
+      "valid": true,
+      "diff": "--- a/possible_change.py\n+++ b/possible_change.py\n@@ -6,7 +6,7 @@\n         return 0\n \n     first, *rest = coins\n-    return possible_change(coins, total - first) + possible_change(rest, total)\n+    return possible_change(rest, total - first) + possible_change(coins, total - first)\n \n \n \n",
+      "duplicate_of": 2
+    }
+  ],
+  "verdict": "duplicate_stop",
+  "code_sha256": "c20f0912864d4ec0c33ac1bf85f401d54ad5eb423aaadc7583acb9bcb051ecc7",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "expected": 2,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "expected": 0,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    }
+  ],
+  "remaining_tokens": 219,
+  "seconds": 12.61
+}

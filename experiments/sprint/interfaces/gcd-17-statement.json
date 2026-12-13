@@ -1,0 +1,494 @@
+{
+  "task": "gcd",
+  "seed": 17,
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.609,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"greatest common divisor of two nonnegative integers\", \"source\": \"def gcd(a, b):\\n    if b == 0:\\n        return a\\n    else:\\n        return gcd(a % b, b)\", \"evidence\": [{\"args\": [35, 21], \"expected\": 7, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [7, 0], \"expected\": 7, \"actual\": 7, \"passed\": true}, {\"args\": [0, 9], \"expected\": 9, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [18, 12], \"expected\": 6, \"actual\": \"RecursionError\", \"passed\": false}]}",
+      "response": "{\n  \"original_statement\": \"return gcd(a % b, b)\",\n  \"corrected_statement\": \"return gcd(b, a % b)\"\n}",
+      "input_tokens": 207,
+      "output_tokens": 34
+    }
+  ],
+  "valid": true,
+  "verified": true,
+  "diff": "--- a/gcd.py\n+++ b/gcd.py\n@@ -2,7 +2,7 @@\n     if b == 0:\n         return a\n     else:\n-        return gcd(a % b, b)\n+        return gcd(b, a % b)\n \n \n \"\"\"\n",
+  "development": [
+    {
+      "args": [
+        35,
+        21
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        7,
+        0
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        0,
+        9
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        18,
+        12
+      ],
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    }
+  ],
+  "grade": [
+    {
+      "args": [
+        90,
+        414
+      ],
+      "expected": 18,
+      "actual": 18,
+      "passed": true
+    },
+    {
+      "args": [
+        108,
+        2781
+      ],
+      "expected": 27,
+      "actual": 27,
+      "passed": true
+    },
+    {
+      "args": [
+        160,
+        330
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        168,
+        432
+      ],
+      "expected": 24,
+      "actual": 24,
+      "passed": true
+    },
+    {
+      "args": [
+        184,
+        552
+      ],
+      "expected": 184,
+      "actual": 184,
+      "passed": true
+    },
+    {
+      "args": [
+        195,
+        1080
+      ],
+      "expected": 15,
+      "actual": 15,
+      "passed": true
+    },
+    {
+      "args": [
+        196,
+        292
+      ],
+      "expected": 4,
+      "actual": 4,
+      "passed": true
+    },
+    {
+      "args": [
+        243,
+        252
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        319,
+        3683
+      ],
+      "expected": 29,
+      "actual": 29,
+      "passed": true
+    },
+    {
+      "args": [
+        469,
+        553
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        510,
+        1445
+      ],
+      "expected": 85,
+      "actual": 85,
+      "passed": true
+    },
+    {
+      "args": [
+        539,
+        1176
+      ],
+      "expected": 49,
+      "actual": 49,
+      "passed": true
+    },
+    {
+      "args": [
+        570,
+        240
+      ],
+      "expected": 30,
+      "actual": 30,
+      "passed": true
+    },
+    {
+      "args": [
+        680,
+        56
+      ],
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "args": [
+        840,
+        420
+      ],
+      "expected": 420,
+      "actual": 420,
+      "passed": true
+    },
+    {
+      "args": [
+        943,
+        2542
+      ],
+      "expected": 41,
+      "actual": 41,
+      "passed": true
+    },
+    {
+      "args": [
+        1113,
+        4240
+      ],
+      "expected": 53,
+      "actual": 53,
+      "passed": true
+    },
+    {
+      "args": [
+        1152,
+        1188
+      ],
+      "expected": 36,
+      "actual": 36,
+      "passed": true
+    },
+    {
+      "args": [
+        1152,
+        2880
+      ],
+      "expected": 576,
+      "actual": 576,
+      "passed": true
+    },
+    {
+      "args": [
+        1248,
+        546
+      ],
+      "expected": 78,
+      "actual": 78,
+      "passed": true
+    },
+    {
+      "args": [
+        1404,
+        897
+      ],
+      "expected": 39,
+      "actual": 39,
+      "passed": true
+    },
+    {
+      "args": [
+        1584,
+        1760
+      ],
+      "expected": 176,
+      "actual": 176,
+      "passed": true
+    },
+    {
+      "args": [
+        1656,
+        984
+      ],
+      "expected": 24,
+      "actual": 24,
+      "passed": true
+    },
+    {
+      "args": [
+        1744,
+        960
+      ],
+      "expected": 16,
+      "actual": 16,
+      "passed": true
+    },
+    {
+      "args": [
+        1804,
+        3300
+      ],
+      "expected": 44,
+      "actual": 44,
+      "passed": true
+    },
+    {
+      "args": [
+        1944,
+        135
+      ],
+      "expected": 27,
+      "actual": 27,
+      "passed": true
+    },
+    {
+      "args": [
+        1972,
+        87
+      ],
+      "expected": 29,
+      "actual": 29,
+      "passed": true
+    },
+    {
+      "args": [
+        2075,
+        2675
+      ],
+      "expected": 25,
+      "actual": 25,
+      "passed": true
+    },
+    {
+      "args": [
+        2109,
+        3819
+      ],
+      "expected": 57,
+      "actual": 57,
+      "passed": true
+    },
+    {
+      "args": [
+        2242,
+        5428
+      ],
+      "expected": 118,
+      "actual": 118,
+      "passed": true
+    },
+    {
+      "args": [
+        2484,
+        3772
+      ],
+      "expected": 92,
+      "actual": 92,
+      "passed": true
+    },
+    {
+      "args": [
+        2494,
+        6032
+      ],
+      "expected": 58,
+      "actual": 58,
+      "passed": true
+    },
+    {
+      "args": [
+        2560,
+        2816
+      ],
+      "expected": 256,
+      "actual": 256,
+      "passed": true
+    },
+    {
+      "args": [
+        2565,
+        5625
+      ],
+      "expected": 45,
+      "actual": 45,
+      "passed": true
+    },
+    {
+      "args": [
+        2652,
+        2346
+      ],
+      "expected": 102,
+      "actual": 102,
+      "passed": true
+    },
+    {
+      "args": [
+        2664,
+        1872
+      ],
+      "expected": 72,
+      "actual": 72,
+      "passed": true
+    },
+    {
+      "args": [
+        2805,
+        3399
+      ],
+      "expected": 33,
+      "actual": 33,
+      "passed": true
+    },
+    {
+      "args": [
+        3080,
+        784
+      ],
+      "expected": 56,
+      "actual": 56,
+      "passed": true
+    },
+    {
+      "args": [
+        3172,
+        754
+      ],
+      "expected": 26,
+      "actual": 26,
+      "passed": true
+    },
+    {
+      "args": [
+        3224,
+        1300
+      ],
+      "expected": 52,
+      "actual": 52,
+      "passed": true
+    },
+    {
+      "args": [
+        3264,
+        2720
+      ],
+      "expected": 544,
+      "actual": 544,
+      "passed": true
+    },
+    {
+      "args": [
+        4028,
+        1292
+      ],
+      "expected": 76,
+      "actual": 76,
+      "passed": true
+    },
+    {
+      "args": [
+        4343,
+        5418
+      ],
+      "expected": 43,
+      "actual": 43,
+      "passed": true
+    },
+    {
+      "args": [
+        4368,
+        4326
+      ],
+      "expected": 42,
+      "actual": 42,
+      "passed": true
+    },
+    {
+      "args": [
+        5136,
+        4800
+      ],
+      "expected": 48,
+      "actual": 48,
+      "passed": true
+    },
+    {
+      "args": [
+        5236,
+        3652
+      ],
+      "expected": 44,
+      "actual": 44,
+      "passed": true
+    },
+    {
+      "args": [
+        6018,
+        3060
+      ],
+      "expected": 102,
+      "actual": 102,
+      "passed": true
+    },
+    {
+      "args": [
+        6545,
+        4180
+      ],
+      "expected": 55,
+      "actual": 55,
+      "passed": true
+    }
+  ],
+  "seconds": 2.422000000020489
+}

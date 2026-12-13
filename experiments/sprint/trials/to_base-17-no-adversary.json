@@ -1,0 +1,396 @@
+{
+  "protocol": "sprint-v1",
+  "task": "quixbugs/to_base",
+  "category": "numeric",
+  "seed": 17,
+  "mode": "no-adversary",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "c826e7e76a2a0ebda49aeb6ac015e0507fcf43c676328a2cd1161b2b32217e53",
+  "source_sha256": "e6f2d42474e4e641f08d2e6d5c0e8c8bf8a540e79aaaf1ab903031c163193744",
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 2.469,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"represent positive integer in base 2 through 36 using uppercase digits\", \"function\": \"def to_base(num, b):\\n    result = ''\\n    alphabet = string.digits + string.ascii_uppercase\\n    while num > 0:\\n        i = num % b\\n        num = num // b\\n        result = result + alphabet[i]\\n    return result\", \"observations\": [{\"args\": [31, 16], \"expected\": \"1F\", \"actual\": \"F1\", \"passed\": false}, {\"args\": [1, 2], \"expected\": \"1\", \"actual\": \"1\", \"passed\": true}, {\"args\": [12, 10], \"expected\": \"12\", \"actual\": \"21\", \"passed\": false}]}",
+      "response": "{\"assessment\": \"The function `to_base` is supposed to convert a positive integer into a base `b` using digits from 0-9 and A-Z (up to 36). Let's analyze the function and the observations to find the faulty statement.\\n\\nThe function:\\n```python\\ndef to_base(n,\"}",
+      "input_tokens": 201,
+      "output_tokens": 72
+    },
+    {
+      "role": "repair",
+      "seconds": 1.172,
+      "cap": 440,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"represent positive integer in base 2 through 36 using uppercase digits\", \"function\": \"def to_base(num, b):\\n    result = ''\\n    alphabet = string.digits + string.ascii_uppercase\\n    while num > 0:\\n        i = num % b\\n        num = num // b\\n        result = result + alphabet[i]\\n    return result\", \"observations\": [{\"args\": [31, 16], \"expected\": \"1F\", \"actual\": \"F1\", \"passed\": false}, {\"args\": [1, 2], \"expected\": \"1\", \"actual\": \"1\", \"passed\": true}, {\"args\": [12, 10], \"expected\": \"12\", \"actual\": \"21\", \"passed\": false}], \"diagnosis\": {\"assessment\": \"The function `to_base` is supposed to convert a positive integer into a base `b` using digits from 0-9 and A-Z (up to 36). Let's analyze the function and the observations to find the faulty statement.\\n\\nThe function:\\n```python\\ndef to_base(n,\"}}",
+      "response": "{ \"original_statement\": \"result = result + alphabet[i]\", \"corrected_statement\": \"result = alphabet[i] + result\" }",
+      "input_tokens": 284,
+      "output_tokens": 31
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "result = result + alphabet[i]",
+        "corrected_statement": "result = alphabet[i] + result"
+      },
+      "valid": true,
+      "diff": "--- a/to_base.py\n+++ b/to_base.py\n@@ -6,7 +6,7 @@\n     while num > 0:\n         i = num % b\n         num = num // b\n-        result = result + alphabet[i]\n+        result = alphabet[i] + result\n     return result\n \n \n",
+      "development": [
+        {
+          "args": [
+            31,
+            16
+          ],
+          "expected": "1F",
+          "actual": "1F",
+          "passed": true
+        },
+        {
+          "args": [
+            1,
+            2
+          ],
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "args": [
+            12,
+            10
+          ],
+          "expected": "12",
+          "actual": "12",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "verdict": "verified",
+  "code_sha256": "567af0664c119a1c258f84c0c88dba96f4a583df09c1fcaeca69491795b83d3a",
+  "baseline": [
+    {
+      "args": [
+        31,
+        16
+      ],
+      "expected": "1F",
+      "actual": "F1",
+      "passed": false
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "args": [
+        12,
+        10
+      ],
+      "expected": "12",
+      "actual": "21",
+      "passed": false
+    }
+  ],
+  "heldout": [
+    {
+      "args": [
+        259,
+        28
+      ],
+      "expected": "97",
+      "actual": "97",
+      "passed": true
+    },
+    {
+      "args": [
+        329,
+        36
+      ],
+      "expected": "95",
+      "actual": "95",
+      "passed": true
+    },
+    {
+      "args": [
+        37,
+        32
+      ],
+      "expected": "15",
+      "actual": "15",
+      "passed": true
+    },
+    {
+      "args": [
+        184,
+        23
+      ],
+      "expected": "80",
+      "actual": "80",
+      "passed": true
+    },
+    {
+      "args": [
+        108,
+        32
+      ],
+      "expected": "3C",
+      "actual": "3C",
+      "passed": true
+    },
+    {
+      "args": [
+        59,
+        29
+      ],
+      "expected": "21",
+      "actual": "21",
+      "passed": true
+    },
+    {
+      "args": [
+        269,
+        16
+      ],
+      "expected": "10D",
+      "actual": "10D",
+      "passed": true
+    },
+    {
+      "args": [
+        318,
+        12
+      ],
+      "expected": "226",
+      "actual": "226",
+      "passed": true
+    },
+    {
+      "args": [
+        203,
+        4
+      ],
+      "expected": "3023",
+      "actual": "3023",
+      "passed": true
+    },
+    {
+      "args": [
+        409,
+        4
+      ],
+      "expected": "12121",
+      "actual": "12121",
+      "passed": true
+    },
+    {
+      "args": [
+        386,
+        9
+      ],
+      "expected": "468",
+      "actual": "468",
+      "passed": true
+    },
+    {
+      "args": [
+        89,
+        24
+      ],
+      "expected": "3H",
+      "actual": "3H",
+      "passed": true
+    },
+    {
+      "args": [
+        299,
+        10
+      ],
+      "expected": "299",
+      "actual": "299",
+      "passed": true
+    },
+    {
+      "args": [
+        251,
+        34
+      ],
+      "expected": "7D",
+      "actual": "7D",
+      "passed": true
+    },
+    {
+      "args": [
+        415,
+        3
+      ],
+      "expected": "120101",
+      "actual": "120101",
+      "passed": true
+    },
+    {
+      "args": [
+        399,
+        20
+      ],
+      "expected": "JJ",
+      "actual": "JJ",
+      "passed": true
+    },
+    {
+      "args": [
+        117,
+        27
+      ],
+      "expected": "49",
+      "actual": "49",
+      "passed": true
+    },
+    {
+      "args": [
+        340,
+        17
+      ],
+      "expected": "130",
+      "actual": "130",
+      "passed": true
+    },
+    {
+      "args": [
+        55,
+        3
+      ],
+      "expected": "2001",
+      "actual": "2001",
+      "passed": true
+    },
+    {
+      "args": [
+        445,
+        23
+      ],
+      "expected": "J8",
+      "actual": "J8",
+      "passed": true
+    },
+    {
+      "args": [
+        302,
+        36
+      ],
+      "expected": "8E",
+      "actual": "8E",
+      "passed": true
+    },
+    {
+      "args": [
+        389,
+        31
+      ],
+      "expected": "CH",
+      "actual": "CH",
+      "passed": true
+    },
+    {
+      "args": [
+        334,
+        30
+      ],
+      "expected": "B4",
+      "actual": "B4",
+      "passed": true
+    },
+    {
+      "args": [
+        394,
+        24
+      ],
+      "expected": "GA",
+      "actual": "GA",
+      "passed": true
+    },
+    {
+      "args": [
+        151,
+        3
+      ],
+      "expected": "12121",
+      "actual": "12121",
+      "passed": true
+    },
+    {
+      "args": [
+        313,
+        30
+      ],
+      "expected": "AD",
+      "actual": "AD",
+      "passed": true
+    },
+    {
+      "args": [
+        53,
+        16
+      ],
+      "expected": "35",
+      "actual": "35",
+      "passed": true
+    },
+    {
+      "args": [
+        428,
+        18
+      ],
+      "expected": "15E",
+      "actual": "15E",
+      "passed": true
+    },
+    {
+      "args": [
+        95,
+        14
+      ],
+      "expected": "6B",
+      "actual": "6B",
+      "passed": true
+    },
+    {
+      "args": [
+        511,
+        25
+      ],
+      "expected": "KB",
+      "actual": "KB",
+      "passed": true
+    },
+    {
+      "args": [
+        34,
+        15
+      ],
+      "expected": "24",
+      "actual": "24",
+      "passed": true
+    },
+    {
+      "args": [
+        314,
+        27
+      ],
+      "expected": "BH",
+      "actual": "BH",
+      "passed": true
+    }
+  ],
+  "remaining_tokens": 409,
+  "seconds": 5.015
+}

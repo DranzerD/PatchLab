@@ -1,0 +1,138 @@
+{
+  "protocol": "sprint-v1",
+  "task": "quixbugs/bucketsort",
+  "category": "sorting",
+  "seed": 29,
+  "mode": "single",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "6f030cfcff2ad1fc199ee2ce1566f9a24f1f160d40c5b7b00c7779b6e9035cba",
+  "source_sha256": "1cc4197c2ee524ec8dd3a45c0e943acf31fa429cb8b179195334f51ff939b9fd",
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.281,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"sort nonnegative integer array with exclusive upper bound k\", \"function\": \"def bucketsort(arr, k):\\n    counts = [0] * k\\n    for x in arr:\\n        counts[x] += 1\\n\\n    sorted_arr = []\\n    for i, count in enumerate(arr):\\n        sorted_arr.extend([i] * count)\\n\\n    return sorted_arr\", \"observations\": [{\"args\": [[2, 0, 2], 3], \"expected\": [0, 2, 2], \"actual\": [0, 0, 2, 2], \"passed\": false}, {\"args\": [[], 3], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [[1, 0], 2], \"expected\": [0, 1], \"actual\": [0], \"passed\": false}]}",
+      "response": "{ \"original_statement\": \"for i, count in enumerate(arr):\", \"corrected_statement\": \"for i in range(k):\" }",
+      "input_tokens": 228,
+      "output_tokens": 32
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "for i, count in enumerate(arr):",
+        "corrected_statement": "for i in range(k):"
+      },
+      "valid": true,
+      "diff": "--- a/bucketsort.py\n+++ b/bucketsort.py\n@@ -4,7 +4,7 @@\n         counts[x] += 1\n \n     sorted_arr = []\n-    for i, count in enumerate(arr):\n+    for i in range(k):\n         sorted_arr.extend([i] * count)\n \n     return sorted_arr\n",
+      "development": [
+        {
+          "args": [
+            [
+              2,
+              0,
+              2
+            ],
+            3
+          ],
+          "expected": [
+            0,
+            2,
+            2
+          ],
+          "actual": {
+            "error": "NameError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [],
+            3
+          ],
+          "expected": [],
+          "actual": {
+            "error": "NameError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              0
+            ],
+            2
+          ],
+          "expected": [
+            0,
+            1
+          ],
+          "actual": {
+            "error": "NameError"
+          },
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "code_sha256": "567af0664c119a1c258f84c0c88dba96f4a583df09c1fcaeca69491795b83d3a",
+  "baseline": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          2
+        ],
+        3
+      ],
+      "expected": [
+        0,
+        2,
+        2
+      ],
+      "actual": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          0
+        ],
+        2
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        0
+      ],
+      "passed": false
+    }
+  ],
+  "remaining_tokens": 480,
+  "seconds": 2.234
+}

@@ -1,0 +1,433 @@
+{
+  "total": 31,
+  "primary": {
+    "unchanged edit": 11,
+    "trailing newline": 14,
+    "outside one-line scope": 6
+  },
+  "overlapping": {
+    "unchanged edit": 13,
+    "old block not uniquely located": 11,
+    "trailing newline": 14,
+    "outside one-line scope": 7
+  },
+  "rows": [
+    {
+      "trace": "feedback-1617acc311694ecf9a96bc2d02e6ba32.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "feedback-1617acc311694ecf9a96bc2d02e6ba32.json",
+      "attempt": 2,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "feedback-1617acc311694ecf9a96bc2d02e6ba32.json",
+      "attempt": 3,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "feedback-44877415df4c4166b405d3c160a24838.json",
+      "attempt": 1,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "feedback-5267a45564574f83a775bcd392a4800b.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "feedback-5267a45564574f83a775bcd392a4800b.json",
+      "attempt": 2,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "feedback-5267a45564574f83a775bcd392a4800b.json",
+      "attempt": 3,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "feedback-c6b9a3e1e03d4fadb4c322e5c85ca1a5.json",
+      "attempt": 1,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-5f786b9830b74244a54cb9e87594b9ba.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    for paren in parens:\n        if paren == '(':\n            depth += 1\n        else:\n            depth -= 1\n            if depth < 0:\n                return False\n\n    return True\n",
+      "new": "    for paren in parens:\n        if paren == '(':  # Fixed: Added space after colon\n            depth += 1\n        else:\n            depth -= \n            if depth < 0:\n                return False\n\n    return True\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline",
+        "outside one-line scope"
+      ],
+      "syntax_after_newline_normalization": "invalid syntax"
+    },
+    {
+      "trace": "full-5f786b9830b74244a54cb9e87594b9ba.json",
+      "attempt": 2,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    for paren in parens:\n",
+      "new": "    for paren in parens:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline",
+        "unchanged edit"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-5f786b9830b74244a54cb9e87594b9ba.json",
+      "attempt": 3,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    for paren in parens:\n",
+      "new": "    for paren in parens:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline",
+        "unchanged edit"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-696b367ca9684ea9a409a0929fb5cd64.json",
+      "attempt": 1,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-696b367ca9684ea9a409a0929fb5cd64.json",
+      "attempt": 2,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-696b367ca9684ea9a409a0929fb5cd64.json",
+      "attempt": 3,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-7561f9e5f6104491802a7caf5450a52e.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if paren == '(':\n        depth += 1\n    else:\n        depth -= 1\n        if depth < 0:\n            return False",
+      "new": "    if paren == '(': \n        depth += 1\n    elif paren == ')': \n        depth -= 1\n        if depth < 0:\n            return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "outside one-line scope",
+      "all_flags": [
+        "outside one-line scope",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "full-7561f9e5f6104491802a7caf5450a52e.json",
+      "attempt": 2,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    for paren in parens:",
+      "new": "    for paren in parens:\n        if paren == '(':",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "outside one-line scope",
+      "all_flags": [
+        "outside one-line scope"
+      ],
+      "syntax_after_newline_normalization": "expected an indented block after 'if' statement on line 5"
+    },
+    {
+      "trace": "full-c220d690cf9a4992b7df034f04a032d7.json",
+      "attempt": 1,
+      "task": "quixbugs/gcd",
+      "old": "    if b == 0:\n        return a",
+      "new": "    if b == 0:\n        return a",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-c220d690cf9a4992b7df034f04a032d7.json",
+      "attempt": 2,
+      "task": "quixbugs/gcd",
+      "old": "    if b == 0:\n        return a",
+      "new": "    if b == 0:\n        return a",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "full-c220d690cf9a4992b7df034f04a032d7.json",
+      "attempt": 3,
+      "task": "quixbugs/gcd",
+      "old": "    if b == 0:\n        return a",
+      "new": "    if b == 0:\n        return a",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "no-adversary-58ee99e0d70948bda1938accac33040d.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if paren == '(':\n        depth += 1\n    else:\n        depth -= 1\n        if depth < 0:\n            return False",
+      "new": "    if paren == '(': \n        depth += 1\n    elif paren == ')': \n        depth -= 1\n        if depth < 0:\n            return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "outside one-line scope",
+      "all_flags": [
+        "outside one-line scope",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "no-adversary-b95c73ced6cc4d149b066876b207c5cc.json",
+      "attempt": 1,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "no-adversary-b95c73ced6cc4d149b066876b207c5cc.json",
+      "attempt": 2,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "no-adversary-b95c73ced6cc4d149b066876b207c5cc.json",
+      "attempt": 3,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "no-adversary-c445321478744cf19687aa02da351c64.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if paren == '(':\n        depth += 1\n    else:\n        depth -= 1\n        if depth < 0:\n            return False",
+      "new": "    if paren == '(': \n        depth += 1\n    elif paren == ')': \n        depth -= 1\n        if depth < \n            return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "outside one-line scope",
+      "all_flags": [
+        "outside one-line scope",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "no-adversary-c445321478744cf19687aa02da351c64.json",
+      "attempt": 2,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    for paren in parens:",
+      "new": "    for paren in parens:\n        if paren == '(':\n            depth += 1\n        else:\n            depth -= 1\n            if depth < 0:\n                return False\n\n    return True",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "outside one-line scope",
+      "all_flags": [
+        "outside one-line scope"
+      ],
+      "syntax_after_newline_normalization": "unexpected indent"
+    },
+    {
+      "trace": "no-adversary-c445321478744cf19687aa02da351c64.json",
+      "attempt": 3,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    for paren in parens:",
+      "new": "    for paren in parens:\n        if paren == '(':",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "outside one-line scope",
+      "all_flags": [
+        "outside one-line scope"
+      ],
+      "syntax_after_newline_normalization": "expected an indented block after 'if' statement on line 5"
+    },
+    {
+      "trace": "no-adversary-cbcab12617c34b4881da896230fa59e4.json",
+      "attempt": 1,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "no-adversary-cbcab12617c34b4881da896230fa59e4.json",
+      "attempt": 2,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "no-adversary-cbcab12617c34b4881da896230fa59e4.json",
+      "attempt": 3,
+      "task": "quixbugs/bitcount",
+      "old": "    while n:\n",
+      "new": "    while n != 0:\n",
+      "parser_error": "Supply exact source lines including indentation",
+      "primary": "trailing newline",
+      "all_flags": [
+        "trailing newline"
+      ],
+      "syntax_after_newline_normalization": "compiles"
+    },
+    {
+      "trace": "single-0daeca3fe32f4ef0b1428402c9cf1410.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    },
+    {
+      "trace": "single-4525e49db6bb4ee4ad6b20c5603273ec.json",
+      "attempt": 1,
+      "task": "quixbugs/is_valid_parenthesization",
+      "old": "    if depth < 0:\n        return False",
+      "new": "    if depth < 0:\n        return False",
+      "parser_error": "Change exactly one line. Matching context is optional.",
+      "primary": "unchanged edit",
+      "all_flags": [
+        "unchanged edit",
+        "old block not uniquely located"
+      ],
+      "syntax_after_newline_normalization": null
+    }
+  ]
+}

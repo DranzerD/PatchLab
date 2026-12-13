@@ -1,0 +1,478 @@
+{
+  "17": {
+    "modes": {
+      "single": {
+        "trials": 17,
+        "verified": 3,
+        "graded": 3,
+        "false_acceptances": 0,
+        "attempts": 17,
+        "valid": 13,
+        "duplicates": 0,
+        "executed": 13,
+        "regression_free": 10,
+        "regression_eligible": 12,
+        "attempts_per_trial": 1.0,
+        "mean_seconds": 2.867470588235294,
+        "median_seconds": 3.015,
+        "input_tokens": 4149,
+        "output_tokens": 761,
+        "role_calls": {
+          "repair": 17
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "verified": 3,
+          "rejected": 14
+        }
+      },
+      "feedback": {
+        "trials": 17,
+        "verified": 4,
+        "graded": 4,
+        "false_acceptances": 0,
+        "attempts": 35,
+        "valid": 23,
+        "duplicates": 9,
+        "executed": 14,
+        "regression_free": 11,
+        "regression_eligible": 13,
+        "attempts_per_trial": 2.0588235294117645,
+        "mean_seconds": 4.739882352941176,
+        "median_seconds": 4.563,
+        "input_tokens": 10591,
+        "output_tokens": 1590,
+        "role_calls": {
+          "repair": 35
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "verified": 4,
+          "duplicate_stop": 9,
+          "rejected": 4
+        }
+      },
+      "full": {
+        "trials": 17,
+        "verified": 3,
+        "graded": 3,
+        "false_acceptances": 0,
+        "attempts": 37,
+        "valid": 24,
+        "duplicates": 9,
+        "executed": 15,
+        "regression_free": 11,
+        "regression_eligible": 14,
+        "attempts_per_trial": 2.176470588235294,
+        "mean_seconds": 9.296000000000001,
+        "median_seconds": 8.922,
+        "input_tokens": 21002,
+        "output_tokens": 3399,
+        "role_calls": {
+          "investigator": 17,
+          "repair": 37,
+          "reviewer": 12,
+          "tester": 3
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "duplicate_stop": 9,
+          "rejected": 5,
+          "verified": 3
+        }
+      },
+      "no-adversary": {
+        "trials": 17,
+        "verified": 3,
+        "graded": 3,
+        "false_acceptances": 0,
+        "attempts": 37,
+        "valid": 24,
+        "duplicates": 9,
+        "executed": 15,
+        "regression_free": 11,
+        "regression_eligible": 14,
+        "attempts_per_trial": 2.176470588235294,
+        "mean_seconds": 8.981470588235293,
+        "median_seconds": 8.844,
+        "input_tokens": 20541,
+        "output_tokens": 3286,
+        "role_calls": {
+          "investigator": 17,
+          "repair": 37,
+          "reviewer": 12
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "duplicate_stop": 9,
+          "rejected": 5,
+          "verified": 3
+        }
+      }
+    },
+    "paired": {
+      "single": {
+        "wins": 1,
+        "ties": 15,
+        "losses": 1,
+        "delta": 0,
+        "paired_bootstrap_95": [
+          -0.17647058823529413,
+          0.17647058823529413
+        ]
+      },
+      "feedback": {
+        "wins": 0,
+        "ties": 16,
+        "losses": 1,
+        "delta": -0.058823529411764705,
+        "paired_bootstrap_95": [
+          -0.17647058823529413,
+          0
+        ]
+      },
+      "no-adversary": {
+        "wins": 0,
+        "ties": 17,
+        "losses": 0,
+        "delta": 0,
+        "paired_bootstrap_95": [
+          0,
+          0
+        ]
+      }
+    },
+    "categories": {
+      "combinatorial": {
+        "single": 0,
+        "feedback": 0,
+        "full": 0,
+        "no-adversary": 0
+      },
+      "numeric": {
+        "single": 2,
+        "feedback": 2,
+        "full": 2,
+        "no-adversary": 2
+      },
+      "search": {
+        "single": 0,
+        "feedback": 0,
+        "full": 0,
+        "no-adversary": 0
+      },
+      "selection": {
+        "single": 0,
+        "feedback": 0,
+        "full": 0,
+        "no-adversary": 0
+      },
+      "sequence": {
+        "single": 0,
+        "feedback": 0,
+        "full": 0,
+        "no-adversary": 0
+      },
+      "sorting": {
+        "single": 1,
+        "feedback": 2,
+        "full": 1,
+        "no-adversary": 1
+      }
+    },
+    "tasks": {
+      "quixbugs/bucketsort": {
+        "feedback": "verified",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "verified"
+      },
+      "quixbugs/find_first_in_sorted": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/find_in_sorted": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/get_factors": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/kth": {
+        "feedback": "rejected",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/lcs_length": {
+        "feedback": "duplicate_stop",
+        "full": "rejected",
+        "no-adversary": "rejected",
+        "single": "rejected"
+      },
+      "quixbugs/levenshtein": {
+        "feedback": "rejected",
+        "full": "rejected",
+        "no-adversary": "rejected",
+        "single": "rejected"
+      },
+      "quixbugs/lis": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/max_sublist_sum": {
+        "feedback": "duplicate_stop",
+        "full": "rejected",
+        "no-adversary": "rejected",
+        "single": "rejected"
+      },
+      "quixbugs/mergesort": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/next_permutation": {
+        "feedback": "rejected",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/pascal": {
+        "feedback": "rejected",
+        "full": "rejected",
+        "no-adversary": "rejected",
+        "single": "rejected"
+      },
+      "quixbugs/possible_change": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/powerset": {
+        "feedback": "duplicate_stop",
+        "full": "rejected",
+        "no-adversary": "rejected",
+        "single": "rejected"
+      },
+      "quixbugs/quicksort": {
+        "feedback": "verified",
+        "full": "verified",
+        "no-adversary": "verified",
+        "single": "rejected"
+      },
+      "quixbugs/sieve": {
+        "feedback": "verified",
+        "full": "verified",
+        "no-adversary": "verified",
+        "single": "verified"
+      },
+      "quixbugs/to_base": {
+        "feedback": "verified",
+        "full": "verified",
+        "no-adversary": "verified",
+        "single": "verified"
+      }
+    }
+  },
+  "29": {
+    "modes": {
+      "single": {
+        "trials": 4,
+        "verified": 0,
+        "graded": 0,
+        "false_acceptances": 0,
+        "attempts": 4,
+        "valid": 4,
+        "duplicates": 0,
+        "executed": 4,
+        "regression_free": 2,
+        "regression_eligible": 4,
+        "attempts_per_trial": 1.0,
+        "mean_seconds": 3.01175,
+        "median_seconds": 2.8205,
+        "input_tokens": 941,
+        "output_tokens": 172,
+        "role_calls": {
+          "repair": 4
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "rejected": 4
+        }
+      },
+      "feedback": {
+        "trials": 4,
+        "verified": 0,
+        "graded": 0,
+        "false_acceptances": 0,
+        "attempts": 8,
+        "valid": 8,
+        "duplicates": 4,
+        "executed": 4,
+        "regression_free": 2,
+        "regression_eligible": 4,
+        "attempts_per_trial": 2.0,
+        "mean_seconds": 4.672,
+        "median_seconds": 4.4145,
+        "input_tokens": 2372,
+        "output_tokens": 346,
+        "role_calls": {
+          "repair": 8
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "duplicate_stop": 4
+        }
+      },
+      "full": {
+        "trials": 4,
+        "verified": 0,
+        "graded": 0,
+        "false_acceptances": 0,
+        "attempts": 8,
+        "valid": 8,
+        "duplicates": 4,
+        "executed": 4,
+        "regression_free": 2,
+        "regression_eligible": 4,
+        "attempts_per_trial": 2.0,
+        "mean_seconds": 8.996,
+        "median_seconds": 8.945,
+        "input_tokens": 4849,
+        "output_tokens": 763,
+        "role_calls": {
+          "investigator": 4,
+          "repair": 8,
+          "reviewer": 4
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "duplicate_stop": 4
+        }
+      },
+      "no-adversary": {
+        "trials": 4,
+        "verified": 0,
+        "graded": 0,
+        "false_acceptances": 0,
+        "attempts": 8,
+        "valid": 8,
+        "duplicates": 4,
+        "executed": 4,
+        "regression_free": 2,
+        "regression_eligible": 4,
+        "attempts_per_trial": 2.0,
+        "mean_seconds": 9.16025,
+        "median_seconds": 9.391,
+        "input_tokens": 4849,
+        "output_tokens": 763,
+        "role_calls": {
+          "investigator": 4,
+          "repair": 8,
+          "reviewer": 4
+        },
+        "generated_inputs": 0,
+        "unique_catches": 0,
+        "verdicts": {
+          "duplicate_stop": 4
+        }
+      }
+    },
+    "paired": {
+      "single": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "delta": 0,
+        "paired_bootstrap_95": [
+          0,
+          0
+        ]
+      },
+      "feedback": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "delta": 0,
+        "paired_bootstrap_95": [
+          0,
+          0
+        ]
+      },
+      "no-adversary": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0,
+        "delta": 0,
+        "paired_bootstrap_95": [
+          0,
+          0
+        ]
+      }
+    },
+    "categories": {
+      "numeric": {
+        "single": 0,
+        "feedback": 0,
+        "full": 0,
+        "no-adversary": 0
+      },
+      "search": {
+        "single": 0,
+        "feedback": 0,
+        "full": 0,
+        "no-adversary": 0
+      },
+      "sorting": {
+        "single": 0,
+        "feedback": 0,
+        "full": 0,
+        "no-adversary": 0
+      }
+    },
+    "tasks": {
+      "quixbugs/bucketsort": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/find_first_in_sorted": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/find_in_sorted": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      },
+      "quixbugs/get_factors": {
+        "feedback": "duplicate_stop",
+        "full": "duplicate_stop",
+        "no-adversary": "duplicate_stop",
+        "single": "rejected"
+      }
+    }
+  }
+}

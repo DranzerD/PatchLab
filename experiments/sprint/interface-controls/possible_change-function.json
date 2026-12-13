@@ -1,0 +1,66 @@
+{
+  "task": "possible_change",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "9cad3eabf25c3b14ae92c70bbe63862c2478669691305a0a11b63001bed8d19d",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "expected": 2,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "expected": 0,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.391,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}]}",
+      "response": "{\"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\"}",
+      "input_tokens": 205,
+      "output_tokens": 68
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "function": "def possible_change(coins, total):\n    if total == 0:\n        return 1\n    if total < 0:\n        return 0\n\n    first, *rest = coins\n    return possible_change(coins, total - first) + possible_change(rest, total)"
+  },
+  "transport_errors": [],
+  "error": "Expected exactly one changed body line; observed 0 differing aligned lines and net length change 0",
+  "seconds": 2.7969999999622814
+}

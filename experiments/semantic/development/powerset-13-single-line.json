@@ -1,0 +1,117 @@
+{
+  "task": "powerset",
+  "seed": 13,
+  "mode": "single",
+  "interface": "line",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "location": "3",
+        "replacement": [
+          "    if arr:\n"
+        ]
+      },
+      "valid": false,
+      "validation_error": "Each replacement must be one nonempty physical line"
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.718,
+      "cap": 512,
+      "prompt": "Correct the observed failure. Replace one numbered source line by 1 to 1 Python lines. The host adds the original indentation. Use four extra spaces for nested code. Preserve the signature.\n{\"contract\": \"all subsets of distinct integers exactly once, order irrelevant\", \"function\": \"2: def powerset(arr):\\n3:     if arr:\\n4:         first, *rest = arr #python3 just like car and cdr (in this case anyway..)\\n5:         rest_subsets = powerset(rest)\\n6:         return [[first] + subset for subset in rest_subsets]\\n7:     else:\\n8:         return [[]]\", \"observations\": [{\"args\": [[]], \"expected\": [[]], \"actual\": [[]], \"passed\": true}, {\"args\": [[1]], \"expected\": [[], [1]], \"actual\": [[1]], \"passed\": false}, {\"args\": [[2, 1]], \"expected\": [[], [2], [1], [2, 1]], \"actual\": [[2, 1]], \"passed\": false}], \"failing_path_scores\": [[4, 1.0], [5, 1.0], [6, 1.0], [3, 0.816], [8, 0.816]]}",
+      "response": "{\n  \"location\": \"3\",\n  \"replacement\": [\n    \"    if arr:\\n\"\n    ]\n  }",
+      "input_tokens": 287,
+      "output_tokens": 31
+    }
+  ],
+  "split_seed": 39271,
+  "source_hash": "3e3deb045ed61fbe82725cd7e7b0fb4d00f411f87f0f91358109ec0204c61ae9",
+  "split_hash": "17f6dc36c25a91f2030bf49fdfca7a6061fe48ec03aeccb316c6ad51f6434233",
+  "baseline": [
+    {
+      "args": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "passed": true,
+      "lines": [
+        3,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "passed": false,
+      "lines": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          1
+        ]
+      ],
+      "passed": false,
+      "lines": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 481,
+  "seconds": 2.156
+}

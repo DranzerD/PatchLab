@@ -1,0 +1,166 @@
+{
+  "protocol": "sprint-v1",
+  "task": "quixbugs/powerset",
+  "category": "combinatorial",
+  "seed": 17,
+  "mode": "single",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "ad941f7540a652c57ec614602ca7f02bbb3ecb60da03aaa41c3e1ed6bae160ca",
+  "source_sha256": "3e3deb045ed61fbe82725cd7e7b0fb4d00f411f87f0f91358109ec0204c61ae9",
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.922,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"all subsets of distinct integers exactly once, order irrelevant\", \"function\": \"def powerset(arr):\\n    if arr:\\n        first, *rest = arr #python3 just like car and cdr (in this case anyway..)\\n        rest_subsets = powerset(rest)\\n        return [[first] + subset for subset in rest_subsets]\\n    else:\\n        return [[]]\", \"observations\": [{\"args\": [[]], \"expected\": [[]], \"actual\": [[]], \"passed\": true}, {\"args\": [[1]], \"expected\": [[], [1]], \"actual\": [[1]], \"passed\": false}, {\"args\": [[2, 1]], \"expected\": [[], [2], [1], [2, 1]], \"actual\": [[2, 1]], \"passed\": false}]}",
+      "response": "{\n  \"original_statement\": \"return [[first] + subset for subset in rest_subsets]\",\n  \"corrected_statement\": \"return [[first] + subset for subset in rest_subsets] + [[]]\"\n  }",
+      "input_tokens": 213,
+      "output_tokens": 47
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return [[first] + subset for subset in rest_subsets]",
+        "corrected_statement": "return [[first] + subset for subset in rest_subsets] + [[]]"
+      },
+      "valid": true,
+      "diff": "--- a/powerset.py\n+++ b/powerset.py\n@@ -3,7 +3,7 @@\n     if arr:\n         first, *rest = arr #python3 just like car and cdr (in this case anyway..)\n         rest_subsets = powerset(rest)\n-        return [[first] + subset for subset in rest_subsets]\n+        return [[first] + subset for subset in rest_subsets] + [[]]\n     else:\n         return [[]]\n \n",
+      "development": [
+        {
+          "args": [
+            []
+          ],
+          "expected": [
+            []
+          ],
+          "actual": [
+            []
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": [
+            [],
+            [
+              1
+            ]
+          ],
+          "actual": [
+            [
+              1
+            ],
+            []
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            [],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "actual": [
+            [
+              2,
+              1
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "code_sha256": "567af0664c119a1c258f84c0c88dba96f4a583df09c1fcaeca69491795b83d3a",
+  "baseline": [
+    {
+      "args": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "actual": [
+        []
+      ],
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          1
+        ]
+      ],
+      "passed": false
+    }
+  ],
+  "remaining_tokens": 465,
+  "seconds": 3.031
+}

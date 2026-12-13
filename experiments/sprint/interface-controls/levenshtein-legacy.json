@@ -1,0 +1,59 @@
+{
+  "task": "levenshtein",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "e02ed7fc72772fe8105ce4f29e310e36a33492756d1f629d2553299f3cef23b7",
+  "baseline": [
+    {
+      "args": [
+        "ab",
+        "ab"
+      ],
+      "expected": 0,
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        "a",
+        "b"
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 5.219,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"minimum single-character insertion/deletion/substitution distance\", \"function\": \"def levenshtein(source, target):\\n    if source == '' or target == '':\\n        return len(source) or len(target)\\n\\n    elif source[0] == target[0]:\\n        return 1 + levenshtein(source[1:], target[1:])\\n\\n    else:\\n        return 1 + min(\\n            levenshtein(source,     target[1:]),\\n            levenshtein(source[1:], target[1:]),\\n            levenshtein(source[1:], target)\\n        )\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 0, \"actual\": 2, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [\"a\", \"b\"], \"expected\": 1, \"actual\": 1, \"passed\": true}]}",
+      "response": "{\n  \"old\": \"    return 1 + min(\\n        levenshtein(source,     target[1:]),\\n        levenshtein(source[1:], target[1:]),\\n        levenshtein(source[1:], target)\\n    )\",\n  \"new\": \"    return 1 + min(\\n        levenshtein(source, target[1:]),\\n        levenshtein(source[1:], target[1:]),\\n        levenshtein(source[1:], target)\\n    )\",\n  \"explanation\": \"Removed extra spaces around 'target[1:]' in the first argument of levenshtein to fix indentation and alignment issues.\"\n}",
+      "input_tokens": 252,
+      "output_tokens": 152
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "old": "    return 1 + min(\n        levenshtein(source,     target[1:]),\n        levenshtein(source[1:], target[1:]),\n        levenshtein(source[1:], target)\n    )",
+    "new": "    return 1 + min(\n        levenshtein(source, target[1:]),\n        levenshtein(source[1:], target[1:]),\n        levenshtein(source[1:], target)\n    )",
+    "explanation": "Removed extra spaces around 'target[1:]' in the first argument of levenshtein to fix indentation and alignment issues."
+  },
+  "transport_errors": [],
+  "error": "The old text must match exactly once, including indentation",
+  "seconds": 5.6560000000172295
+}

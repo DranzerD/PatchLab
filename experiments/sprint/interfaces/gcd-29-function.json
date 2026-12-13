@@ -1,0 +1,22 @@
+{
+  "task": "gcd",
+  "seed": 29,
+  "interface": "function",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.063,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"greatest common divisor of two nonnegative integers\", \"source\": \"def gcd(a, b):\\n    if b == 0:\\n        return a\\n    else:\\n        return gcd(a % b, b)\", \"evidence\": [{\"args\": [35, 21], \"expected\": 7, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [7, 0], \"expected\": 7, \"actual\": 7, \"passed\": true}, {\"args\": [0, 9], \"expected\": 9, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [18, 12], \"expected\": 6, \"actual\": \"RecursionError\", \"passed\": false}]}",
+      "response": "{\"function\": \"gcd(a, b): ... (corrected version)\" }",
+      "input_tokens": 201,
+      "output_tokens": 21
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "Expected exactly one changed body line; observed 21 differing aligned lines and net length change -4",
+  "seconds": 1.0630000000237487
+}

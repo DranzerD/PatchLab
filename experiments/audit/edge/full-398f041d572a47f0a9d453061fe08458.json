@@ -1,0 +1,21 @@
+{
+  "task": "quixbugs/gcd",
+  "category": "recursive arguments",
+  "split_seed": 20261123,
+  "split_sha256": "e0f78bdaf73baf44328022ee73adfe007d9ab884779497fc6ecc39fd87013b48",
+  "source_sha256": "d68e155c2af40d787f617f03c596005edabee3d9e33626b9185d83650895636f",
+  "mode": "full",
+  "model": "missing-patchlab-audit-model",
+  "seed": 42,
+  "cpu": false,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "output_budget": 2048,
+  "attempts": [],
+  "calls": [],
+  "verdict": "infrastructure_error",
+  "protocol": "audit-v1",
+  "code_sha256": "961117ee438fab30f237dc921f2337a4a8f47643ce86e52ab875776c3e2cb36c",
+  "model_digest": null,
+  "error": "RuntimeError: Local Ollama model unavailable: missing-patchlab-audit-model",
+  "seconds": 0.063
+}

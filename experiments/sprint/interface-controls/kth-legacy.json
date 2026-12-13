@@ -1,0 +1,548 @@
+{
+  "task": "kth",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "6fffc480320338f4f3964be7f2811c7b3cd4eb3a2795ecd09d507c59f64f8262",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2
+        ],
+        2
+      ],
+      "expected": 3,
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        0
+      ],
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.875,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"zero-based kth smallest array value\", \"function\": \"def kth(arr, k):\\n    pivot = arr[0]\\n    below = [x for x in arr if x < pivot]\\n    above = [x for x in arr if x > pivot]\\n\\n    num_less = len(below)\\n    num_lessoreq = len(arr) - len(above)\\n\\n    if k < num_less:\\n        return kth(below, k)\\n    elif k >= num_lessoreq:\\n        return kth(above, k)\\n    else:\\n        return pivot\", \"observations\": [{\"args\": [[1, 3, 2], 2], \"expected\": 3, \"actual\": {\"error\": \"IndexError\"}, \"passed\": false}, {\"args\": [[2, 1], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[5], 0], \"expected\": 5, \"actual\": 5, \"passed\": true}]}",
+      "response": "{\n  \"old\": \"    num_lessoreq = len(arr) - len(above)\",\n  \"new\": \"    num_lessoreq = len(arr) - len(above) + 1\",\n  \"explanation\": \"The line was changed to add 1 to num_lessoreq to fix the off-by-one error in the kth smallest array value calculation.\"\n}",
+      "input_tokens": 258,
+      "output_tokens": 80
+    }
+  ],
+  "valid": true,
+  "verified": false,
+  "proposal": {
+    "old": "    num_lessoreq = len(arr) - len(above)",
+    "new": "    num_lessoreq = len(arr) - len(above) + 1",
+    "explanation": "The line was changed to add 1 to num_lessoreq to fix the off-by-one error in the kth smallest array value calculation."
+  },
+  "transport_errors": [],
+  "diff": "--- a/kth.py\n+++ b/kth.py\n@@ -4,7 +4,7 @@\n     above = [x for x in arr if x > pivot]\n \n     num_less = len(below)\n-    num_lessoreq = len(arr) - len(above)\n+    num_lessoreq = len(arr) - len(above) + 1\n \n     if k < num_less:\n         return kth(below, k)\n",
+  "development": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2
+        ],
+        2
+      ],
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        0
+      ],
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    }
+  ],
+  "heldout": [
+    {
+      "args": [
+        [
+          -4,
+          4
+        ],
+        1
+      ],
+      "expected": 4,
+      "actual": -4,
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          4,
+          -4,
+          0,
+          -3,
+          -2,
+          -2
+        ],
+        2
+      ],
+      "expected": -2,
+      "actual": -2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          4,
+          2,
+          2
+        ],
+        0
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          3,
+          1
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -3,
+          1,
+          3,
+          -3,
+          -2
+        ],
+        3
+      ],
+      "expected": 1,
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          -2,
+          4,
+          0,
+          -2,
+          -3,
+          -3
+        ],
+        2
+      ],
+      "expected": -2,
+      "actual": -2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -2,
+          -3
+        ],
+        1
+      ],
+      "expected": -2,
+      "actual": -2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -4,
+          2,
+          -3,
+          0,
+          1
+        ],
+        4
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          0,
+          -1
+        ],
+        1
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          -3,
+          2
+        ],
+        1
+      ],
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -2,
+          -2,
+          0,
+          3,
+          -3
+        ],
+        2
+      ],
+      "expected": -2,
+      "actual": -2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -2,
+          1,
+          -3
+        ],
+        0
+      ],
+      "expected": -3,
+      "actual": -3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          4,
+          -4,
+          -4,
+          -2
+        ],
+        2
+      ],
+      "expected": -2,
+      "actual": -4,
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          -1,
+          -3,
+          0,
+          0,
+          -2
+        ],
+        1
+      ],
+      "expected": -2,
+      "actual": -3,
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          -4,
+          -2,
+          2,
+          1,
+          -4
+        ],
+        3
+      ],
+      "expected": 1,
+      "actual": {
+        "error": "IndexError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          -4,
+          -4,
+          -3,
+          3
+        ],
+        1
+      ],
+      "expected": -4,
+      "actual": -4,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          4,
+          -2,
+          -2,
+          -1
+        ],
+        1
+      ],
+      "expected": -2,
+      "actual": -2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -4,
+          -4,
+          2,
+          2,
+          0
+        ],
+        1
+      ],
+      "expected": -4,
+      "actual": -4,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        0
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -4,
+          1
+        ],
+        0
+      ],
+      "expected": -4,
+      "actual": -4,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          0,
+          1
+        ],
+        0
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          -4,
+          1,
+          3,
+          -2
+        ],
+        0
+      ],
+      "expected": -4,
+      "actual": -4,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          3,
+          0,
+          -2,
+          1,
+          2
+        ],
+        0
+      ],
+      "expected": -2,
+      "actual": -2,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3,
+          -1
+        ],
+        0
+      ],
+      "expected": -1,
+      "actual": -1,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          -2,
+          2,
+          3
+        ],
+        2
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -2,
+          -1,
+          2,
+          -4
+        ],
+        0
+      ],
+      "expected": -4,
+      "actual": -4,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          -3,
+          -4
+        ],
+        1
+      ],
+      "expected": -3,
+      "actual": -3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        0
+      ],
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          3,
+          4,
+          -1
+        ],
+        1
+      ],
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          -4,
+          -1,
+          0,
+          4
+        ],
+        0
+      ],
+      "expected": -4,
+      "actual": -4,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        0
+      ],
+      "expected": 4,
+      "actual": 4,
+      "passed": true
+    }
+  ],
+  "seconds": 4.10999999998603
+}

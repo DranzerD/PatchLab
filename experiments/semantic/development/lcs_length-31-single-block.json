@@ -1,0 +1,91 @@
+{
+  "task": "lcs_length",
+  "seed": 31,
+  "mode": "single",
+  "interface": "block",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "location": "11",
+        "replacement": [
+          "    return max(dp.values()) if dp else 0"
+        ]
+      },
+      "valid": false,
+      "validation_error": "Omit the inherited indentation on the first replacement line"
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.891,
+      "cap": 512,
+      "prompt": "Correct the observed failure. Replace one numbered source line by 1 to 3 Python lines. The host adds the original indentation. Use four extra spaces for nested code. Preserve the signature.\n{\"contract\": \"length of longest common contiguous substring\", \"function\": \"1: def lcs_length(s, t):\\n2:     from collections import Counter\\n3: \\n4:     dp = Counter()\\n5: \\n6:     for i in range(len(s)):\\n7:         for j in range(len(t)):\\n8:             if s[i] == t[j]:\\n9:                 dp[i, j] = dp[i - 1, j] + 1\\n10: \\n11:     return max(dp.values()) if dp else 0\", \"observations\": [{\"args\": [\"ab\", \"ab\"], \"expected\": 2, \"actual\": 1, \"passed\": false}, {\"args\": [\"\", \"a\"], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [\"aa\", \"a\"], \"expected\": 1, \"actual\": 2, \"passed\": false}], \"failing_path_scores\": [[7, 1.0], [8, 1.0], [9, 1.0], [2, 0.816], [4, 0.816], [6, 0.816]]}",
+      "response": "{\n  \"location\": \"11\",\n  \"replacement\": [\n    \"    return max(dp.values()) if dp else 0\"\n  ]\n}",
+      "input_tokens": 317,
+      "output_tokens": 38
+    }
+  ],
+  "split_seed": 39271,
+  "source_hash": "ab35b03aa24601348e41e39b70514c9837d5d029009862c0b1d9c90e09b9f532",
+  "split_hash": "f7520f0e259b681873ca1173f33d25011fe8bdcbd2a10972490be1fb823625e3",
+  "baseline": [
+    {
+      "args": [
+        "ab",
+        "ab"
+      ],
+      "expected": 2,
+      "actual": 1,
+      "passed": false,
+      "lines": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "lines": [
+        2,
+        4,
+        6,
+        11
+      ]
+    },
+    {
+      "args": [
+        "aa",
+        "a"
+      ],
+      "expected": 1,
+      "actual": 2,
+      "passed": false,
+      "lines": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 474,
+  "seconds": 2.328
+}

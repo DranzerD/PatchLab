@@ -1,0 +1,100 @@
+{
+  "task": "max_sublist_sum",
+  "interface": "function",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "6191c7b391b0e18bebd4a9a07dd586065f85b6acd523d9f1c65f85cc33501be0",
+  "baseline": [
+    {
+      "args": [
+        [
+          -5,
+          3,
+          4
+        ]
+      ],
+      "expected": 7,
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          -2,
+          4
+        ]
+      ],
+      "expected": 4,
+      "actual": 3,
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.781,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"maximum contiguous slice sum, allowing empty slice\", \"function\": \"def max_sublist_sum(arr):\\n    max_ending_here = 0\\n    max_so_far = 0\\n\\n    for x in arr:\\n        max_ending_here = max_ending_here + x\\n        max_so_far = max(max_so_far, max_ending_here)\\n\\n    return max_so_far\", \"observations\": [{\"args\": [[-5, 3, 4]], \"expected\": 7, \"actual\": 2, \"passed\": false}, {\"args\": [[]], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [[1, -2, 4]], \"expected\": 4, \"actual\": 3, \"passed\": false}]}",
+      "response": "{\"function\": \"def max_sublist_sum(arr):\\n    max_ending_here = 0\\n    max_so_far = 0\\n\\n    for x in arr:\\n        max_ending_here = max_  # <--- This is the faulty line\\n        max_so_far = max(max_so_far, max_ending_here)\\n\\n    return max_so_far\"}",
+      "input_tokens": 203,
+      "output_tokens": 79
+    }
+  ],
+  "valid": true,
+  "verified": false,
+  "proposal": {
+    "function": "def max_sublist_sum(arr):\n    max_ending_here = 0\n    max_so_far = 0\n\n    for x in arr:\n        max_ending_here = max_  # <--- This is the faulty line\n        max_so_far = max(max_so_far, max_ending_here)\n\n    return max_so_far"
+  },
+  "transport_errors": [],
+  "diff": "--- a/max_sublist_sum.py\n+++ b/max_sublist_sum.py\n@@ -4,7 +4,7 @@\n     max_so_far = 0\n \n     for x in arr:\n-        max_ending_here = max_ending_here + x\n+        max_ending_here = max_  # <--- This is the faulty line\n         max_so_far = max(max_so_far, max_ending_here)\n \n     return max_so_far\n",
+  "development": [
+    {
+      "args": [
+        [
+          -5,
+          3,
+          4
+        ]
+      ],
+      "expected": 7,
+      "actual": {
+        "error": "NameError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          -2,
+          4
+        ]
+      ],
+      "expected": 4,
+      "actual": {
+        "error": "NameError"
+      },
+      "passed": false
+    }
+  ],
+  "seconds": 3.7030000000377186
+}

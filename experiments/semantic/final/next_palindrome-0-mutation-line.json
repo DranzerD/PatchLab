@@ -1,0 +1,1201 @@
+{
+  "task": "next_palindrome",
+  "seed": 0,
+  "mode": "mutation",
+  "interface": "line",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [1] - (len(digit_list)) * [0] + [1]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [1] - (len(digit_list)) * [0] + [1]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": {
+            "error": "TypeError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": {
+            "error": "TypeError"
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [1] + (len(digit_list)) * [0] - [1]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [1] + (len(digit_list)) * [0] - [1]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": {
+            "error": "TypeError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": {
+            "error": "TypeError"
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "6",
+        "replacement": [
+          "digit_list[high_mid] = -1"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -3,7 +3,7 @@\n     low_mid = (len(digit_list) - 1) // 2\n     while high_mid < len(digit_list) and low_mid >= 0:\n         if digit_list[high_mid] == 9:\n-            digit_list[high_mid] = 0\n+            digit_list[high_mid] = -1\n             digit_list[low_mid] = 0\n             high_mid += 1\n             low_mid -= 1\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "6",
+        "replacement": [
+          "digit_list[high_mid] = 1"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -3,7 +3,7 @@\n     low_mid = (len(digit_list) - 1) // 2\n     while high_mid < len(digit_list) and low_mid >= 0:\n         if digit_list[high_mid] == 9:\n-            digit_list[high_mid] = 0\n+            digit_list[high_mid] = 1\n             digit_list[low_mid] = 0\n             high_mid += 1\n             low_mid -= 1\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "7",
+        "replacement": [
+          "digit_list[low_mid] = -1"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -4,7 +4,7 @@\n     while high_mid < len(digit_list) and low_mid >= 0:\n         if digit_list[high_mid] == 9:\n             digit_list[high_mid] = 0\n-            digit_list[low_mid] = 0\n+            digit_list[low_mid] = -1\n             high_mid += 1\n             low_mid -= 1\n         else:\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "7",
+        "replacement": [
+          "digit_list[low_mid] = 1"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -4,7 +4,7 @@\n     while high_mid < len(digit_list) and low_mid >= 0:\n         if digit_list[high_mid] == 9:\n             digit_list[high_mid] = 0\n-            digit_list[low_mid] = 0\n+            digit_list[low_mid] = 1\n             high_mid += 1\n             low_mid -= 1\n         else:\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "8",
+        "replacement": [
+          "high_mid += 0"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -5,7 +5,7 @@\n         if digit_list[high_mid] == 9:\n             digit_list[high_mid] = 0\n             digit_list[low_mid] = 0\n-            high_mid += 1\n+            high_mid += 0\n             low_mid -= 1\n         else:\n             digit_list[high_mid] += 1\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "8",
+        "replacement": [
+          "high_mid += 2"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -5,7 +5,7 @@\n         if digit_list[high_mid] == 9:\n             digit_list[high_mid] = 0\n             digit_list[low_mid] = 0\n-            high_mid += 1\n+            high_mid += 2\n             low_mid -= 1\n         else:\n             digit_list[high_mid] += 1\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "9",
+        "replacement": [
+          "low_mid -= 0"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -6,7 +6,7 @@\n             digit_list[high_mid] = 0\n             digit_list[low_mid] = 0\n             high_mid += 1\n-            low_mid -= 1\n+            low_mid -= 0\n         else:\n             digit_list[high_mid] += 1\n             if low_mid != high_mid:\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "9",
+        "replacement": [
+          "low_mid -= 2"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -6,7 +6,7 @@\n             digit_list[high_mid] = 0\n             digit_list[low_mid] = 0\n             high_mid += 1\n-            low_mid -= 1\n+            low_mid -= 2\n         else:\n             digit_list[high_mid] += 1\n             if low_mid != high_mid:\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [0] + (len(digit_list)) * [0] + [1]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [0] + (len(digit_list)) * [0] + [1]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [2] + (len(digit_list)) * [0] + [1]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [2] + (len(digit_list)) * [0] + [1]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            2,
+            0,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [1] + (len(digit_list)) * [-1] + [1]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [1] + (len(digit_list)) * [-1] + [1]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            -1,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [1] + (len(digit_list)) * [1] + [1]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [1] + (len(digit_list)) * [1] + [1]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [1] + (len(digit_list)) * [0] + [0]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [1] + (len(digit_list)) * [0] + [0]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "15",
+        "replacement": [
+          "return [1] + (len(digit_list)) * [0] + [2]"
+        ]
+      },
+      "diff": "--- a/next_palindrome.py\n+++ b/next_palindrome.py\n@@ -12,7 +12,7 @@\n             if low_mid != high_mid:\n                 digit_list[low_mid] += 1\n             return digit_list\n-    return [1] + (len(digit_list)) * [0] + [1]\n+    return [1] + (len(digit_list)) * [0] + [2]\n \n \"\"\"\n Finds the next palindromic integer when given the current integer\n",
+      "development": [
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            2
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            3,
+            1
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              9,
+              9
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            1
+          ],
+          "actual": [
+            1,
+            0,
+            0,
+            2
+          ],
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "calls": [],
+  "split_seed": 81263,
+  "source_hash": "e383f403abe2f85fff232871f691b560d5aadd6cccbfbbf205d25099abe734ce",
+  "split_hash": "7c3a852556bc4a4b2dec9d642bcfbb23c4a1a588b692dc7cb5cf570bb5405ef5",
+  "baseline": [
+    {
+      "args": [
+        [
+          9
+        ]
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        0,
+        1
+      ],
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        3,
+        1
+      ],
+      "actual": [
+        1,
+        3,
+        1
+      ],
+      "passed": true,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "args": [
+        [
+          9,
+          9
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "actual": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "seconds": 6.844
+}

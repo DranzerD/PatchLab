@@ -1,0 +1,22 @@
+{
+  "task": "gcd",
+  "seed": 29,
+  "interface": "legacy",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.953,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"greatest common divisor of two nonnegative integers\", \"source\": \"def gcd(a, b):\\n    if b == 0:\\n        return a\\n    else:\\n        return gcd(a % b, b)\", \"evidence\": [{\"args\": [35, 21], \"expected\": 7, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [7, 0], \"expected\": 7, \"actual\": 7, \"passed\": true}, {\"args\": [0, 9], \"expected\": 9, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [18, 12], \"expected\": 6, \"actual\": \"RecursionError\", \"passed\": false}]}",
+      "response": "{\n  \"old\": \"    if b == 0:\\n        return a\",\n  \"new\": \"    if b == 0:\\n        return a\",\n  \"explanation\": \"The line is already correct. No change needed.\"\n}",
+      "input_tokens": 198,
+      "output_tokens": 53
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "Change exactly one line. Matching context is optional.",
+  "seconds": 1.952999999979511
+}

@@ -1,0 +1,704 @@
+{
+  "task": "wrap",
+  "seed": 0,
+  "mode": "mutation",
+  "interface": "line",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "valid": true,
+      "proposal": {
+        "location": "3",
+        "replacement": [
+          "while len(text) >= cols:"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,6 +1,6 @@\n def wrap(text, cols):\n     lines = []\n-    while len(text) > cols:\n+    while len(text) >= cols:\n         end = text.rfind(' ', 0, cols + 1)\n         if end == -1:\n             end = cols\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc",
+            "def"
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": {
+            "error": "TimeoutError"
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "3",
+        "replacement": [
+          "while (len(text) + 1) > cols:"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,6 +1,6 @@\n def wrap(text, cols):\n     lines = []\n-    while len(text) > cols:\n+    while (len(text) + 1) > cols:\n         end = text.rfind(' ', 0, cols + 1)\n         if end == -1:\n             end = cols\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc",
+            "def"
+          ],
+          "passed": true
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": {
+            "error": "TimeoutError"
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "3",
+        "replacement": [
+          "while (len(text) - 1) > cols:"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,6 +1,6 @@\n def wrap(text, cols):\n     lines = []\n-    while len(text) > cols:\n+    while (len(text) - 1) > cols:\n         end = text.rfind(' ', 0, cols + 1)\n         if end == -1:\n             end = cols\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a"
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "4",
+        "replacement": [
+          "end = text.rfind(' ', 0, cols - 1)"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,7 +1,7 @@\n def wrap(text, cols):\n     lines = []\n     while len(text) > cols:\n-        end = text.rfind(' ', 0, cols + 1)\n+        end = text.rfind(' ', 0, cols - 1)\n         if end == -1:\n             end = cols\n         line, text = text[:end], text[end:]\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a "
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "5",
+        "replacement": [
+          "if end != -1:"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -2,7 +2,7 @@\n     lines = []\n     while len(text) > cols:\n         end = text.rfind(' ', 0, cols + 1)\n-        if end == -1:\n+        if end != -1:\n             end = cols\n         line, text = text[:end], text[end:]\n         lines.append(line)\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abcde"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a "
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "5",
+        "replacement": [
+          "if end == +1:"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -2,7 +2,7 @@\n     lines = []\n     while len(text) > cols:\n         end = text.rfind(' ', 0, cols + 1)\n-        if end == -1:\n+        if end == +1:\n             end = cols\n         line, text = text[:end], text[end:]\n         lines.append(line)\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abcde"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a "
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "4",
+        "replacement": [
+          "end = text.rfind(' ', -1, cols + 1)"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,7 +1,7 @@\n def wrap(text, cols):\n     lines = []\n     while len(text) > cols:\n-        end = text.rfind(' ', 0, cols + 1)\n+        end = text.rfind(' ', -1, cols + 1)\n         if end == -1:\n             end = cols\n         line, text = text[:end], text[end:]\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a "
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "4",
+        "replacement": [
+          "end = text.rfind(' ', 1, cols + 1)"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,7 +1,7 @@\n def wrap(text, cols):\n     lines = []\n     while len(text) > cols:\n-        end = text.rfind(' ', 0, cols + 1)\n+        end = text.rfind(' ', 1, cols + 1)\n         if end == -1:\n             end = cols\n         line, text = text[:end], text[end:]\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a",
+            " b"
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "4",
+        "replacement": [
+          "end = text.rfind(' ', 0, cols + 0)"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,7 +1,7 @@\n def wrap(text, cols):\n     lines = []\n     while len(text) > cols:\n-        end = text.rfind(' ', 0, cols + 1)\n+        end = text.rfind(' ', 0, cols + 0)\n         if end == -1:\n             end = cols\n         line, text = text[:end], text[end:]\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": {
+            "error": "TimeoutError"
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "4",
+        "replacement": [
+          "end = text.rfind(' ', 0, cols + 2)"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -1,7 +1,7 @@\n def wrap(text, cols):\n     lines = []\n     while len(text) > cols:\n-        end = text.rfind(' ', 0, cols + 1)\n+        end = text.rfind(' ', 0, cols + 2)\n         if end == -1:\n             end = cols\n         line, text = text[:end], text[end:]\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abc"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": {
+            "error": "TimeoutError"
+          },
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "5",
+        "replacement": [
+          "if end == -0:"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -2,7 +2,7 @@\n     lines = []\n     while len(text) > cols:\n         end = text.rfind(' ', 0, cols + 1)\n-        if end == -1:\n+        if end == -0:\n             end = cols\n         line, text = text[:end], text[end:]\n         lines.append(line)\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abcde"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": [
+            "a",
+            " b"
+          ],
+          "passed": false
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "proposal": {
+        "location": "5",
+        "replacement": [
+          "if end == -2:"
+        ]
+      },
+      "diff": "--- a/wrap.py\n+++ b/wrap.py\n@@ -2,7 +2,7 @@\n     lines = []\n     while len(text) > cols:\n         end = text.rfind(' ', 0, cols + 1)\n-        if end == -1:\n+        if end == -2:\n             end = cols\n         line, text = text[:end], text[end:]\n         lines.append(line)\n",
+      "development": [
+        {
+          "args": [
+            "abcd",
+            6
+          ],
+          "expected": [
+            "abcd"
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            "abcdef",
+            3
+          ],
+          "expected": [
+            "abc",
+            "def"
+          ],
+          "actual": [
+            "abcde"
+          ],
+          "passed": false
+        },
+        {
+          "args": [
+            "a bc",
+            2
+          ],
+          "expected": [
+            "a ",
+            "bc"
+          ],
+          "actual": {
+            "error": "TimeoutError"
+          },
+          "passed": false
+        }
+      ]
+    }
+  ],
+  "calls": [],
+  "split_seed": 81263,
+  "source_hash": "0dc3363df6fc8fffb025e5f0aa1902c8bd680ba564df4cdf9b350c4f8c1586f7",
+  "split_hash": "0dc1d29d3466297cf2d7601760c5b7d972f1535a74616451d2d972141e185cbe",
+  "baseline": [
+    {
+      "args": [
+        "abcd",
+        6
+      ],
+      "expected": [
+        "abcd"
+      ],
+      "actual": [],
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        10
+      ]
+    },
+    {
+      "args": [
+        "abcdef",
+        3
+      ],
+      "expected": [
+        "abc",
+        "def"
+      ],
+      "actual": [
+        "abc"
+      ],
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "args": [
+        "a bc",
+        2
+      ],
+      "expected": [
+        "a ",
+        "bc"
+      ],
+      "actual": {
+        "error": "TimeoutError",
+        "frames": [
+          [
+            "wrap",
+            5
+          ]
+        ],
+        "message": ""
+      },
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "seconds": 6.844
+}

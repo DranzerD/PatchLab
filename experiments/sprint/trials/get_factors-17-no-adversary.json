@@ -1,0 +1,150 @@
+{
+  "protocol": "sprint-v1",
+  "task": "quixbugs/get_factors",
+  "category": "numeric",
+  "seed": 17,
+  "mode": "no-adversary",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "29d42cd0c6513eab6eb105e04a47f5c9ff6a71940a217c80c2396b1c28904809",
+  "source_sha256": "7eff7ef2adbb266142cf20e8fa64b05b16ec7e1536a20fa10f036091b1d3290d",
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 1.25,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"function\": \"def get_factors(n):\\n    if n == 1:\\n        return []\\n\\n    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2], \"passed\": false}]}",
+      "response": "{\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}",
+      "input_tokens": 191,
+      "output_tokens": 26
+    },
+    {
+      "role": "repair",
+      "seconds": 1.703,
+      "cap": 486,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"function\": \"def get_factors(n):\\n    if n == 1:\\n        return []\\n\\n    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2], \"passed\": false}], \"diagnosis\": {\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}}",
+      "response": "{ \"original_statement\": \"return [i] + get_factors(n // i)\", \"corrected_statement\": \"return [i] + get_factors(n // i) + [i]\" }",
+      "input_tokens": 227,
+      "output_tokens": 42
+    },
+    {
+      "role": "reviewer",
+      "seconds": 2.641,
+      "cap": 80,
+      "prompt": "Explain why this specific edit failed. Recommend a different correction using the observed mismatch.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"diff\": \"--- a/get_factors.py\\n+++ b/get_factors.py\\n@@ -5,7 +5,7 @@\\n \\n     for i in range(2, int(n ** 0.5) + 1):\\n         if n % i == 0:\\n-            return [i] + get_factors(n // i)\\n+            return [i] + get_factors(n // i) + [i]\\n \\n     return []\\n \\n\", \"evidence\": {\"proposal\": {\"original_statement\": \"return [i] + get_factors(n // i)\", \"corrected_statement\": \"return [i] + get_factors(n // i) + [i]\"}, \"failures\": [{\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2, 2, 2], \"passed\": false}]}}",
+      "response": "{\n  \"assessment\": \"The edit failed because it incorrectly added an extra [i] to the list of factors. The original code was supposed to return the factor i followed by the factors of n//i. However, the corrected code adds an extra [i] which causes the list to \"\n\n  }",
+      "input_tokens": 253,
+      "output_tokens": 68
+    },
+    {
+      "role": "repair",
+      "seconds": 1.828,
+      "cap": 376,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"function\": \"def get_factors(n):\\n    if n == 1:\\n        return []\\n\\n    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2], \"passed\": false}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"return [i] + get_factors(n // i)\", \"corrected_statement\": \"return [i] + get_factors(n // i) + [i]\"}, \"failures\": [{\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2, 2, 2], \"passed\": false}], \"review\": {\"assessment\": \"The edit failed because it incorrectly added an extra [i] to the list of factors. The original code was supposed to return the factor i followed by the factors of n//i. However, the corrected code adds an extra [i] which causes the list to \"}}, \"diagnosis\": {\"assessment\": \"Identify the faulty statement and explain which observation distinguishes it from a passing case.\"}}",
+      "response": "{\n  \"original_statement\": \"return [i] + get_factors(n // i)\",\n  \"corrected_statement\": \"return [i] + get_factors(n // i) + [i]\"\n  }",
+      "input_tokens": 398,
+      "output_tokens": 43
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return [i] + get_factors(n // i)",
+        "corrected_statement": "return [i] + get_factors(n // i) + [i]"
+      },
+      "valid": true,
+      "diff": "--- a/get_factors.py\n+++ b/get_factors.py\n@@ -5,7 +5,7 @@\n \n     for i in range(2, int(n ** 0.5) + 1):\n         if n % i == 0:\n-            return [i] + get_factors(n // i)\n+            return [i] + get_factors(n // i) + [i]\n \n     return []\n \n",
+      "development": [
+        {
+          "args": [
+            1
+          ],
+          "expected": [],
+          "actual": [],
+          "passed": true
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": [
+            7
+          ],
+          "actual": [],
+          "passed": false
+        },
+        {
+          "args": [
+            12
+          ],
+          "expected": [
+            2,
+            2,
+            3
+          ],
+          "actual": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passed": false
+        }
+      ],
+      "review": {
+        "assessment": "The edit failed because it incorrectly added an extra [i] to the list of factors. The original code was supposed to return the factor i followed by the factors of n//i. However, the corrected code adds an extra [i] which causes the list to "
+      }
+    },
+    {
+      "proposal": {
+        "original_statement": "return [i] + get_factors(n // i)",
+        "corrected_statement": "return [i] + get_factors(n // i) + [i]"
+      },
+      "valid": true,
+      "diff": "--- a/get_factors.py\n+++ b/get_factors.py\n@@ -5,7 +5,7 @@\n \n     for i in range(2, int(n ** 0.5) + 1):\n         if n % i == 0:\n-            return [i] + get_factors(n // i)\n+            return [i] + get_factors(n // i) + [i]\n \n     return []\n \n",
+      "duplicate_of": 1
+    }
+  ],
+  "verdict": "duplicate_stop",
+  "code_sha256": "567af0664c119a1c258f84c0c88dba96f4a583df09c1fcaeca69491795b83d3a",
+  "baseline": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": [
+        7
+      ],
+      "actual": [],
+      "passed": false
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": [
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "passed": false
+    }
+  ],
+  "remaining_tokens": 333,
+  "seconds": 8.359
+}

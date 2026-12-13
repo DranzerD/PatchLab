@@ -1,0 +1,186 @@
+{
+  "protocol": "sprint-v1",
+  "task": "quixbugs/lis",
+  "category": "sequence",
+  "seed": 17,
+  "mode": "full",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "output_budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_seed": 482031,
+  "split_sha256": "3a0fb1550ab1097701ed1561ccec3f69b2ee9b3f876eba262f7bed11b6d4be46",
+  "source_sha256": "fe9e751f62674299be95f5026c30c778ec331eb449caaa9a13f6b2908e44a016",
+  "calls": [
+    {
+      "role": "investigator",
+      "seconds": 2.5,
+      "cap": 96,
+      "prompt": "Identify the faulty statement and explain which observation distinguishes it from a passing case.\n{\"contract\": \"length of longest strictly increasing subsequence of distinct integers\", \"function\": \"def lis(arr):\\n    ends = {}\\n    longest = 0\\n\\n    for i, val in enumerate(arr):\\n\\n        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]\\n\\n        length = max(prefix_lengths) if prefix_lengths else 0\\n\\n        if length == longest or val < arr[ends[length + 1]]:\\n            ends[length + 1] = i\\n            longest = length + 1\\n\\n    return longest\", \"observations\": [{\"args\": [[4, 1, 5, 3, 7, 6, 2]], \"expected\": 3, \"actual\": 2, \"passed\": false}, {\"args\": [[]], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [[1, 2, 3]], \"expected\": 3, \"actual\": 3, \"passed\": true}, {\"args\": [[1, 2, 3, 0]], \"expected\": 3, \"actual\": 1, \"passed\": false}]}",
+      "response": "{\"assessment\": \"The problem is to identify the faulty statement in the provided code and explain which observation distinguishes it from a passing case. Let me analyze the code and the observations to find the issue.\\n\\nFirst, let's understand what the code,\"\n\n    }",
+      "input_tokens": 287,
+      "output_tokens": 59
+    },
+    {
+      "role": "repair",
+      "seconds": 1.984,
+      "cap": 453,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"length of longest strictly increasing subsequence of distinct integers\", \"function\": \"def lis(arr):\\n    ends = {}\\n    longest = 0\\n\\n    for i, val in enumerate(arr):\\n\\n        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]\\n\\n        length = max(prefix_lengths) if prefix_lengths else 0\\n\\n        if length == longest or val < arr[ends[length + 1]]:\\n            ends[length + 1] = i\\n            longest = length + 1\\n\\n    return longest\", \"observations\": [{\"args\": [[4, 1, 5, 3, 7, 6, 2]], \"expected\": 3, \"actual\": 2, \"passed\": false}, {\"args\": [[]], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [[1, 2, 3]], \"expected\": 3, \"actual\": 3, \"passed\": true}, {\"args\": [[1, 2, 3, 0]], \"expected\": 3, \"actual\": 1, \"passed\": false}], \"diagnosis\": {\"assessment\": \"The problem is to identify the faulty statement in the provided code and explain which observation distinguishes it from a passing case. Let me analyze the code and the observations to find the issue.\\n\\nFirst, let's understand what the code,\"}}",
+      "response": "{\"original_statement\": \"if length == longest or val < arr[ends[length + 1]]:\", \"corrected_statement\": \"if length + 1 == longest or val < arr[ends[length + 1]]:\"}",
+      "input_tokens": 354,
+      "output_tokens": 49
+    },
+    {
+      "role": "reviewer",
+      "seconds": 2.328,
+      "cap": 80,
+      "prompt": "Explain why this specific edit failed. Recommend a different correction using the observed mismatch.\n{\"contract\": \"length of longest strictly increasing subsequence of distinct integers\", \"diff\": \"--- a/lis.py\\n+++ b/lis.py\\n@@ -9,7 +9,7 @@\\n \\n         length = max(prefix_lengths) if prefix_lengths else 0\\n \\n-        if length == longest or val < arr[ends[length + 1]]:\\n+        if length + 1 == longest or val < arr[ends[length + 1]]:\\n             ends[length + 1] = i\\n             longest = length + 1\\n \\n\", \"evidence\": {\"proposal\": {\"original_statement\": \"if length == longest or val < arr[ends[length + 1]]:\", \"corrected_statement\": \"if length + 1 == longest or val < arr[ends[length + 1]]:\"}, \"failures\": [{\"args\": [[4, 1, 5, 3, 7, 6, 2]], \"expected\": 3, \"actual\": {\"error\": \"KeyError\"}, \"passed\": false}, {\"args\": [[1, 2, 3]], \"expected\": 3, \"actual\": {\"error\": \"KeyError\"}, \"passed\": false}, {\"args\": [[1, 2, 3, 0]], \"expected\": 3, \"actual\": {\"error\": \"KeyError\"}, \"passed\": false}]}}",
+      "response": "{\n  \"assessment\": \"The edit failed because the condition in the code was incorrectly adjusted. The original condition was checking if the current length equals the longest or if the current value is less than the value at the end of the longest subsequence. \\n\"\n}",
+      "input_tokens": 322,
+      "output_tokens": 59
+    },
+    {
+      "role": "repair",
+      "seconds": 1.922,
+      "cap": 345,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"length of longest strictly increasing subsequence of distinct integers\", \"function\": \"def lis(arr):\\n    ends = {}\\n    longest = 0\\n\\n    for i, val in enumerate(arr):\\n\\n        prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]\\n\\n        length = max(prefix_lengths) if prefix_lengths else 0\\n\\n        if length == longest or val < arr[ends[length + 1]]:\\n            ends[length + 1] = i\\n            longest = length + 1\\n\\n    return longest\", \"observations\": [{\"args\": [[4, 1, 5, 3, 7, 6, 2]], \"expected\": 3, \"actual\": 2, \"passed\": false}, {\"args\": [[]], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [[1, 2, 3]], \"expected\": 3, \"actual\": 3, \"passed\": true}, {\"args\": [[1, 2, 3, 0]], \"expected\": 3, \"actual\": 1, \"passed\": false}], \"previous_attempt\": {\"proposal\": {\"original_statement\": \"if length == longest or val < arr[ends[length + 1]]:\", \"corrected_statement\": \"if length + 1 == longest or val < arr[ends[length + 1]]:\"}, \"failures\": [{\"args\": [[4, 1, 5, 3, 7, 6, 2]], \"expected\": 3, \"actual\": {\"error\": \"KeyError\"}, \"passed\": false}, {\"args\": [[1, 2, 3]], \"expected\": 3, \"actual\": {\"error\": \"KeyError\"}, \"passed\": false}, {\"args\": [[1, 2, 3, 0]], \"expected\": 3, \"actual\": {\"error\": \"KeyError\"}, \"passed\": false}], \"review\": {\"assessment\": \"The edit failed because the condition in the code was incorrectly adjusted. The original condition was checking if the current length equals the longest or if the current value is less than the value at the end of the longest subsequence. \\n\"}}, \"diagnosis\": {\"assessment\": \"The problem is to identify the faulty statement in the provided code and explain which observation distinguishes it from a passing case. Let me analyze the code and the observations to find the issue.\\n\\nFirst, let's understand what the code,\"}}",
+      "response": "{\"original_statement\": \"if length == longest or val < arr[ends[length + 1]]:\", \"corrected_statement\": \"if length + 1 == longest or val < arr[ends[length + 1]]:\"}",
+      "input_tokens": 581,
+      "output_tokens": 48
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "if length == longest or val < arr[ends[length + 1]]:",
+        "corrected_statement": "if length + 1 == longest or val < arr[ends[length + 1]]:"
+      },
+      "valid": true,
+      "diff": "--- a/lis.py\n+++ b/lis.py\n@@ -9,7 +9,7 @@\n \n         length = max(prefix_lengths) if prefix_lengths else 0\n \n-        if length == longest or val < arr[ends[length + 1]]:\n+        if length + 1 == longest or val < arr[ends[length + 1]]:\n             ends[length + 1] = i\n             longest = length + 1\n \n",
+      "development": [
+        {
+          "args": [
+            [
+              4,
+              1,
+              5,
+              3,
+              7,
+              6,
+              2
+            ]
+          ],
+          "expected": 3,
+          "actual": {
+            "error": "KeyError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 3,
+          "actual": {
+            "error": "KeyError"
+          },
+          "passed": false
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              0
+            ]
+          ],
+          "expected": 3,
+          "actual": {
+            "error": "KeyError"
+          },
+          "passed": false
+        }
+      ],
+      "review": {
+        "assessment": "The edit failed because the condition in the code was incorrectly adjusted. The original condition was checking if the current length equals the longest or if the current value is less than the value at the end of the longest subsequence. \n"
+      }
+    },
+    {
+      "proposal": {
+        "original_statement": "if length == longest or val < arr[ends[length + 1]]:",
+        "corrected_statement": "if length + 1 == longest or val < arr[ends[length + 1]]:"
+      },
+      "valid": true,
+      "diff": "--- a/lis.py\n+++ b/lis.py\n@@ -9,7 +9,7 @@\n \n         length = max(prefix_lengths) if prefix_lengths else 0\n \n-        if length == longest or val < arr[ends[length + 1]]:\n+        if length + 1 == longest or val < arr[ends[length + 1]]:\n             ends[length + 1] = i\n             longest = length + 1\n \n",
+      "duplicate_of": 1
+    }
+  ],
+  "verdict": "duplicate_stop",
+  "code_sha256": "567af0664c119a1c258f84c0c88dba96f4a583df09c1fcaeca69491795b83d3a",
+  "baseline": [
+    {
+      "args": [
+        [
+          4,
+          1,
+          5,
+          3,
+          7,
+          6,
+          2
+        ]
+      ],
+      "expected": 3,
+      "actual": 2,
+      "passed": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          0
+        ]
+      ],
+      "expected": 3,
+      "actual": 1,
+      "passed": false
+    }
+  ],
+  "remaining_tokens": 297,
+  "seconds": 9.688
+}

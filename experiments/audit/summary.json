@@ -1,0 +1,230 @@
+{
+  "by_mode": {
+    "single": {
+      "trials": 6,
+      "verdicts": {
+        "rejected": 4,
+        "verified": 2
+      },
+      "verified": {
+        "count": 2,
+        "denominator": 6,
+        "rate": 0.3333333333333333
+      },
+      "regression_free": {
+        "count": 4,
+        "denominator": 4,
+        "rate": 1.0
+      },
+      "false_acceptance": {
+        "count": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "attempts": 1,
+      "mean_seconds": 7.218833333333333,
+      "median_seconds": 5.093999999999999,
+      "mean_success_seconds": 11.445500000000001,
+      "roles": {
+        "repair": {
+          "calls": 6,
+          "input": 1542,
+          "output": 556,
+          "seconds": 28.204
+        }
+      },
+      "generated_inputs": 0,
+      "generated_case_failures_including_retests": 0,
+      "attempts_rejected_only_by_generated_cases": 0
+    },
+    "feedback": {
+      "trials": 6,
+      "verdicts": {
+        "rejected": 4,
+        "verified": 2
+      },
+      "verified": {
+        "count": 2,
+        "denominator": 6,
+        "rate": 0.3333333333333333
+      },
+      "regression_free": {
+        "count": 6,
+        "denominator": 6,
+        "rate": 1.0
+      },
+      "false_acceptance": {
+        "count": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "attempts": 2.3333333333333335,
+      "mean_seconds": 8.968666666666667,
+      "median_seconds": 8.8905,
+      "mean_success_seconds": 4.891,
+      "roles": {
+        "repair": {
+          "calls": 14,
+          "input": 3516,
+          "output": 1091,
+          "seconds": 43.986
+        }
+      },
+      "generated_inputs": 0,
+      "generated_case_failures_including_retests": 0,
+      "attempts_rejected_only_by_generated_cases": 0
+    },
+    "full": {
+      "trials": 6,
+      "verdicts": {
+        "rejected": 5,
+        "verified": 1
+      },
+      "verified": {
+        "count": 1,
+        "denominator": 6,
+        "rate": 0.16666666666666666
+      },
+      "regression_free": {
+        "count": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "false_acceptance": {
+        "count": 0,
+        "denominator": 1,
+        "rate": 0.0
+      },
+      "attempts": 2.6666666666666665,
+      "mean_seconds": 21.2945,
+      "median_seconds": 17.1405,
+      "mean_success_seconds": 14.375,
+      "roles": {
+        "investigator": {
+          "calls": 6,
+          "input": 1366,
+          "output": 414,
+          "seconds": 18.516
+        },
+        "repair": {
+          "calls": 16,
+          "input": 5472,
+          "output": 1613,
+          "seconds": 65.453
+        },
+        "tester": {
+          "calls": 5,
+          "input": 829,
+          "output": 622,
+          "seconds": 23.703000000000003
+        },
+        "reviewer": {
+          "calls": 2,
+          "input": 840,
+          "output": 124,
+          "seconds": 5.751
+        }
+      },
+      "generated_inputs": 30,
+      "generated_case_failures_including_retests": 38,
+      "attempts_rejected_only_by_generated_cases": 0
+    },
+    "no-adversary": {
+      "trials": 6,
+      "verdicts": {
+        "verified": 2,
+        "rejected": 4
+      },
+      "verified": {
+        "count": 2,
+        "denominator": 6,
+        "rate": 0.3333333333333333
+      },
+      "regression_free": {
+        "count": 2,
+        "denominator": 4,
+        "rate": 0.5
+      },
+      "false_acceptance": {
+        "count": 0,
+        "denominator": 2,
+        "rate": 0.0
+      },
+      "attempts": 2.3333333333333335,
+      "mean_seconds": 13.926833333333333,
+      "median_seconds": 14.5465,
+      "mean_success_seconds": 7.8515,
+      "roles": {
+        "investigator": {
+          "calls": 6,
+          "input": 1366,
+          "output": 392,
+          "seconds": 17.485
+        },
+        "repair": {
+          "calls": 14,
+          "input": 4240,
+          "output": 1407,
+          "seconds": 55.998999999999995
+        },
+        "reviewer": {
+          "calls": 1,
+          "input": 189,
+          "output": 64,
+          "seconds": 2.625
+        }
+      },
+      "generated_inputs": 0,
+      "generated_case_failures_including_retests": 0,
+      "attempts_rejected_only_by_generated_cases": 0
+    }
+  },
+  "by_task": {
+    "quixbugs/gcd": {
+      "single": 2,
+      "feedback": 2,
+      "full": 1,
+      "no-adversary": 2
+    },
+    "quixbugs/bitcount": {
+      "single": 0,
+      "feedback": 0,
+      "full": 0,
+      "no-adversary": 0
+    },
+    "quixbugs/is_valid_parenthesization": {
+      "single": 0,
+      "feedback": 0,
+      "full": 0,
+      "no-adversary": 0
+    }
+  },
+  "by_seed": {
+    "17": {
+      "single": 1,
+      "feedback": 1,
+      "full": 0,
+      "no-adversary": 1
+    },
+    "29": {
+      "single": 1,
+      "feedback": 1,
+      "full": 1,
+      "no-adversary": 1
+    }
+  },
+  "paired_full_vs": {
+    "single": {
+      "comparison_only": 1,
+      "tie": 5
+    },
+    "feedback": {
+      "comparison_only": 1,
+      "tie": 5
+    },
+    "no-adversary": {
+      "comparison_only": 1,
+      "tie": 5
+    }
+  }
+}

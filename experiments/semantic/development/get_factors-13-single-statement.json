@@ -1,0 +1,142 @@
+{
+  "task": "get_factors",
+  "seed": 13,
+  "mode": "single",
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return [i] + get_factors(n // i)",
+        "corrected_statement": "return [i] + get_factors(n // i) + [i]"
+      },
+      "valid": true,
+      "diff": "--- a/get_factors.py\n+++ b/get_factors.py\n@@ -5,7 +5,7 @@\n \n     for i in range(2, int(n ** 0.5) + 1):\n         if n % i == 0:\n-            return [i] + get_factors(n // i)\n+            return [i] + get_factors(n // i) + [i]\n \n     return []\n \n",
+      "development": [
+        {
+          "args": [
+            1
+          ],
+          "expected": [],
+          "actual": [],
+          "passed": true,
+          "lines": [
+            3,
+            4
+          ]
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": [
+            7
+          ],
+          "actual": [],
+          "passed": false,
+          "lines": [
+            3,
+            6,
+            7,
+            10
+          ]
+        },
+        {
+          "args": [
+            12
+          ],
+          "expected": [
+            2,
+            2,
+            3
+          ],
+          "actual": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "passed": false,
+          "lines": [
+            3,
+            6,
+            7,
+            8,
+            10
+          ]
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 7.329,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"sorted prime factors with multiplicity for positive n\", \"function\": \"2: def get_factors(n):\\n3:     if n == 1:\\n4:         return []\\n5: \\n6:     for i in range(2, int(n ** 0.5) + 1):\\n7:         if n % i == 0:\\n8:             return [i] + get_factors(n // i)\\n9: \\n10:     return []\", \"observations\": [{\"args\": [1], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [7], \"expected\": [7], \"actual\": [], \"passed\": false}, {\"args\": [12], \"expected\": [2, 2, 3], \"actual\": [2, 2], \"passed\": false}], \"failing_path_scores\": [[6, 1.0], [7, 1.0], [10, 1.0], [3, 0.816], [8, 0.707]]}",
+      "response": "{\"original_statement\": \"return [i] + get_factors(n // i)\", \"corrected_statement\": \"return [i] + get_factors(n // i) + [i]\"}",
+      "input_tokens": 274,
+      "output_tokens": 40
+    }
+  ],
+  "split_seed": 39271,
+  "source_hash": "7eff7ef2adbb266142cf20e8fa64b05b16ec7e1536a20fa10f036091b1d3290d",
+  "split_hash": "78752c05a273170c7dec48833e509070f5976131b131defed63a0033850a609d",
+  "baseline": [
+    {
+      "args": [
+        1
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "lines": [
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": [
+        7
+      ],
+      "actual": [],
+      "passed": false,
+      "lines": [
+        3,
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": [
+        2,
+        2,
+        3
+      ],
+      "actual": [
+        2,
+        2
+      ],
+      "passed": false,
+      "lines": [
+        3,
+        6,
+        7,
+        8,
+        10
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 472,
+  "seconds": 16.0
+}

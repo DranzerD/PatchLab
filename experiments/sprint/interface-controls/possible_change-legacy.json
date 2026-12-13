@@ -1,0 +1,106 @@
+{
+  "task": "possible_change",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "9cad3eabf25c3b14ae92c70bbe63862c2478669691305a0a11b63001bed8d19d",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "expected": 2,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "expected": 0,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 3.656,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"count combinations making total using unlimited positive distinct denominations\", \"function\": \"def possible_change(coins, total):\\n    if total == 0:\\n        return 1\\n    if total < 0:\\n        return 0\\n\\n    first, *rest = coins\\n    return possible_change(coins, total - first) + possible_change(rest, total)\", \"observations\": [{\"args\": [[1, 2], 3], \"expected\": 2, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}, {\"args\": [[2], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[], 2], \"expected\": 0, \"actual\": {\"error\": \"ValueError\"}, \"passed\": false}]}",
+      "response": "{\n  \"old\": \"    return possible_change(coins, total - first) + possible_change(rest, total)\",\n  \"new\": \"    return possible_change(rest, total - first) + possible_change(coins, total)\",\n  \"explanation\": \"The original line had the order of arguments reversed in the recursive calls. The first recursive call should use the remaining coins (rest) and the updated total (total - first), while the second call should use the original coins (coins) \"\n}",
+      "input_tokens": 202,
+      "output_tokens": 104
+    }
+  ],
+  "valid": true,
+  "verified": false,
+  "proposal": {
+    "old": "    return possible_change(coins, total - first) + possible_change(rest, total)",
+    "new": "    return possible_change(rest, total - first) + possible_change(coins, total)",
+    "explanation": "The original line had the order of arguments reversed in the recursive calls. The first recursive call should use the remaining coins (rest) and the updated total (total - first), while the second call should use the original coins (coins) "
+  },
+  "transport_errors": [],
+  "diff": "--- a/possible_change.py\n+++ b/possible_change.py\n@@ -6,7 +6,7 @@\n         return 0\n \n     first, *rest = coins\n-    return possible_change(coins, total - first) + possible_change(rest, total)\n+    return possible_change(rest, total - first) + possible_change(coins, total)\n \n \n \n",
+  "development": [
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        3
+      ],
+      "expected": 2,
+      "actual": {
+        "error": "RecursionError"
+      },
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        [],
+        2
+      ],
+      "expected": 0,
+      "actual": {
+        "error": "ValueError"
+      },
+      "passed": false
+    }
+  ],
+  "seconds": 4.64100000000326
+}

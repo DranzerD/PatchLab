@@ -1,0 +1,22 @@
+{
+  "task": "gcd",
+  "seed": 17,
+  "interface": "indexed",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.046,
+      "cap": 512,
+      "prompt": "Return the original absolute line number and its complete corrected Python line with indentation. Omit the number from replacement.\n{\"contract\": \"greatest common divisor of two nonnegative integers\", \"source\": \"1 |def gcd(a, b):\\n2 |    if b == 0:\\n3 |        return a\\n4 |    else:\\n5 |        return gcd(a % b, b)\", \"evidence\": [{\"args\": [35, 21], \"expected\": 7, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [7, 0], \"expected\": 7, \"actual\": 7, \"passed\": true}, {\"args\": [0, 9], \"expected\": 9, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [18, 12], \"expected\": 6, \"actual\": \"RecursionError\", \"passed\": false}]}",
+      "response": "{\n  \"line\": 3,\n  \"replacement\": \"    return a\"\n}",
+      "input_tokens": 211,
+      "output_tokens": 23
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "Invalid Python function: expected an indented block after 'if' statement on line 2 (gcd.py, line 3)",
+  "seconds": 1.0619999999762513
+}

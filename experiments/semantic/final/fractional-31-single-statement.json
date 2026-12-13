@@ -1,0 +1,214 @@
+{
+  "task": "fractional",
+  "seed": 31,
+  "mode": "single",
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "original_statement": "return f\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\"",
+        "corrected_statement": "return f\"{whole_number} {numerator}/{denominator}\""
+      },
+      "valid": true,
+      "diff": "--- a/fractional.py\n+++ b/fractional.py\n@@ -61,4 +61,4 @@\n     if not whole_number:\n         return f\"{numerator:.0f}/{denominator:.0f}\"\n \n-    return f\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\"\n+    return f\"{whole_number} {numerator}/{denominator}\"\n",
+      "development": [
+        {
+          "args": [
+            "-1.5"
+          ],
+          "expected": "-1 1/2",
+          "actual": "-1 -1/2",
+          "passed": false,
+          "lines": [
+            42,
+            44,
+            45,
+            46,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            61,
+            64
+          ]
+        },
+        {
+          "args": [
+            "1.25"
+          ],
+          "expected": "1 1/4",
+          "actual": "1 1/4",
+          "passed": true,
+          "lines": [
+            42,
+            44,
+            45,
+            46,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            61,
+            64
+          ]
+        },
+        {
+          "args": [
+            "-0.5"
+          ],
+          "expected": "-1/2",
+          "actual": "-1/2",
+          "passed": true,
+          "lines": [
+            42,
+            44,
+            45,
+            46,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            61,
+            62
+          ]
+        },
+        {
+          "args": [
+            "2"
+          ],
+          "expected": "2",
+          "actual": "2",
+          "passed": true,
+          "lines": [
+            42,
+            44,
+            45,
+            46,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            59
+          ]
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.579,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"Format finite numeric strings as reduced fractions or mixed numbers with one leading minus sign.\", \"function\": \"3: def fractional(value: NumberOrString) -> str:\\n42:     import math\\n43: \\n44:     try:\\n45:         number = float(value)\\n46:         if not math.isfinite(number):\\n47:             return _format_not_finite(number)\\n48:     except (TypeError, ValueError):\\n49:         return str(value)\\n50:     from fractions import Fraction\\n51: \\n52:     whole_number = int(number)\\n53:     frac = Fraction(number - whole_number).limit_denominator(1000)\\n54:     numerator = frac.numerator\\n55:     denominator = frac.denominator\\n56:     if whole_number and not numerator and denominator == 1:\\n57:         # this means that an integer was passed in\\n58:         # (or variants of that integer like 1.0000)\\n59:         return f\\\"{whole_number:.0f}\\\"\\n60: \\n61:     if not whole_number:\\n62:         return f\\\"{numerator:.0f}/{denominator:.0f}\\\"\\n63: \\n64:     return f\\\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\\\"\", \"observations\": [{\"args\": [\"-1.5\"], \"expected\": \"-1 1/2\", \"actual\": \"-1 -1/2\", \"passed\": false}, {\"args\": [\"1.25\"], \"expected\": \"1 1/4\", \"actual\": \"1 1/4\", \"passed\": true}, {\"args\": [\"-0.5\"], \"expected\": \"-1/2\", \"actual\": \"-1/2\", \"passed\": true}, {\"args\": [\"2\"], \"expected\": \"2\", \"actual\": \"2\", \"passed\": true}], \"failing_path_scores\": [[64, 0.707], [61, 0.577], [42, 0.5], [44, 0.5], [45, 0.5], [46, 0.5]]}",
+      "response": "{\"original_statement\": \"return f\\\"{whole_number:.0f} {numerator:.0f}/{denominator:.0f}\\\"\", \"corrected_statement\": \"return f\\\"{whole_number} {numerator}/{denominator}\\\"\"}",
+      "input_tokens": 544,
+      "output_tokens": 52
+    }
+  ],
+  "split_seed": 81263,
+  "source_hash": "f456916d98899584cffa1cee1426138f5187826efc3ecab519b935c119fce41a",
+  "split_hash": "18e26e187e4d0e9e1f93f331051e5cd4ecaa8bc9401bb5372a988d96311f7eba",
+  "baseline": [
+    {
+      "args": [
+        "-1.5"
+      ],
+      "expected": "-1 1/2",
+      "actual": "-1 -1/2",
+      "passed": false,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        61,
+        64
+      ]
+    },
+    {
+      "args": [
+        "1.25"
+      ],
+      "expected": "1 1/4",
+      "actual": "1 1/4",
+      "passed": true,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        61,
+        64
+      ]
+    },
+    {
+      "args": [
+        "-0.5"
+      ],
+      "expected": "-1/2",
+      "actual": "-1/2",
+      "passed": true,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        61,
+        62
+      ]
+    },
+    {
+      "args": [
+        "2"
+      ],
+      "expected": "2",
+      "actual": "2",
+      "passed": true,
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        50,
+        52,
+        53,
+        54,
+        55,
+        56,
+        59
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 460,
+  "seconds": 3.578
+}

@@ -1,0 +1,79 @@
+{
+  "task": "bucketsort",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "6f030cfcff2ad1fc199ee2ce1566f9a24f1f160d40c5b7b00c7779b6e9035cba",
+  "baseline": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          2
+        ],
+        3
+      ],
+      "expected": [
+        0,
+        2,
+        2
+      ],
+      "actual": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          1,
+          0
+        ],
+        2
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        0
+      ],
+      "passed": false
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 4.532,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"sort nonnegative integer array with exclusive upper bound k\", \"function\": \"def bucketsort(arr, k):\\n    counts = [0] * k\\n    for x in arr:\\n        counts[x] += 1\\n\\n    sorted_arr = []\\n    for i, count in enumerate(arr):\\n        sorted_arr.extend([i] * count)\\n\\n    return sorted_arr\", \"observations\": [{\"args\": [[2, 0, 2], 3], \"expected\": [0, 2, 2], \"actual\": [0, 0, 2, 2], \"passed\": false}, {\"args\": [[], 3], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [[1, 0], 2], \"expected\": [0, 1], \"actual\": [0], \"passed\": false}]}",
+      "response": "{\n  \"old\": \"    for i, count in enumerate(arr):\\n        sorted_arr.extend([i] * count)\\n\",\n  \"new\": \"    for i in range(k):\\n        sorted_arr.extend([i] * counts[i])\",\n  \"explanation\": \"The original loop incorrectly iterates over `arr` instead of `counts` (which has length `k`). This causes the loop to run for each element in `arr` (which may be larger than `k-1`), leading to incorrect behavior. The new loop iterates over \"\n}",
+      "input_tokens": 219,
+      "output_tokens": 121
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "old": "    for i, count in enumerate(arr):\n        sorted_arr.extend([i] * count)\n",
+    "new": "    for i in range(k):\n        sorted_arr.extend([i] * counts[i])",
+    "explanation": "The original loop incorrectly iterates over `arr` instead of `counts` (which has length `k`). This causes the loop to run for each element in `arr` (which may be larger than `k-1`), leading to incorrect behavior. The new loop iterates over "
+  },
+  "error": "Supply exact source lines including indentation",
+  "seconds": 4.907000000006519
+}

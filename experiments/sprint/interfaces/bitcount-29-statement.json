@@ -1,0 +1,442 @@
+{
+  "task": "bitcount",
+  "seed": 29,
+  "interface": "statement",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.234,
+      "cap": 512,
+      "prompt": "Repair the algorithm so that every example has its expected result. Select the buggy statement and write its corrected Python statement. The runner supplies indentation.\n{\"contract\": \"number of set bits in a nonnegative integer\", \"source\": \"def bitcount(n):\\n    count = 0\\n    while n:\\n        n ^= n - 1\\n        count += 1\\n    return count\", \"evidence\": [{\"args\": [0], \"expected\": 0, \"actual\": 0, \"passed\": true}, {\"args\": [1], \"expected\": 1, \"actual\": \"TimeoutError\", \"passed\": false}, {\"args\": [127], \"expected\": 7, \"actual\": \"TimeoutError\", \"passed\": false}, {\"args\": [128], \"expected\": 1, \"actual\": \"TimeoutError\", \"passed\": false}]}",
+      "response": "{ \"original_statement\": \"n ^= n - 1\", \"corrected_statement\": \"n &= n - 1\" }",
+      "input_tokens": 195,
+      "output_tokens": 30
+    }
+  ],
+  "valid": true,
+  "verified": true,
+  "diff": "--- a/bitcount.py\n+++ b/bitcount.py\n@@ -2,7 +2,7 @@\n def bitcount(n):\n     count = 0\n     while n:\n-        n ^= n - 1\n+        n &= n - 1\n         count += 1\n     return count\n \n",
+  "development": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "args": [
+        127
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        128
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "grade": [
+    {
+      "args": [
+        30844
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        47114
+      ],
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "args": [
+        52879
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        55672
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        63655
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        77428
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        93121
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        105810
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        116120
+      ],
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "args": [
+        167680
+      ],
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "args": [
+        181816
+      ],
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "args": [
+        194912
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        205421
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        246702
+      ],
+      "expected": 11,
+      "actual": 11,
+      "passed": true
+    },
+    {
+      "args": [
+        284863
+      ],
+      "expected": 11,
+      "actual": 11,
+      "passed": true
+    },
+    {
+      "args": [
+        285377
+      ],
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "args": [
+        295621
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        342546
+      ],
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "args": [
+        358762
+      ],
+      "expected": 11,
+      "actual": 11,
+      "passed": true
+    },
+    {
+      "args": [
+        395748
+      ],
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "args": [
+        407510
+      ],
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "args": [
+        445134
+      ],
+      "expected": 11,
+      "actual": 11,
+      "passed": true
+    },
+    {
+      "args": [
+        489334
+      ],
+      "expected": 14,
+      "actual": 14,
+      "passed": true
+    },
+    {
+      "args": [
+        494017
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        517853
+      ],
+      "expected": 14,
+      "actual": 14,
+      "passed": true
+    },
+    {
+      "args": [
+        565529
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        587703
+      ],
+      "expected": 14,
+      "actual": 14,
+      "passed": true
+    },
+    {
+      "args": [
+        592704
+      ],
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "args": [
+        603693
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        684327
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        686270
+      ],
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "args": [
+        686798
+      ],
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "args": [
+        693029
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        706799
+      ],
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "args": [
+        762589
+      ],
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "args": [
+        771707
+      ],
+      "expected": 13,
+      "actual": 13,
+      "passed": true
+    },
+    {
+      "args": [
+        791514
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        793792
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        794843
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        842883
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        852315
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        862272
+      ],
+      "expected": 6,
+      "actual": 6,
+      "passed": true
+    },
+    {
+      "args": [
+        868764
+      ],
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "args": [
+        894585
+      ],
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "args": [
+        905966
+      ],
+      "expected": 13,
+      "actual": 13,
+      "passed": true
+    },
+    {
+      "args": [
+        935661
+      ],
+      "expected": 12,
+      "actual": 12,
+      "passed": true
+    },
+    {
+      "args": [
+        941077
+      ],
+      "expected": 10,
+      "actual": 10,
+      "passed": true
+    },
+    {
+      "args": [
+        994961
+      ],
+      "expected": 11,
+      "actual": 11,
+      "passed": true
+    }
+  ],
+  "seconds": 2.1560000000172295
+}

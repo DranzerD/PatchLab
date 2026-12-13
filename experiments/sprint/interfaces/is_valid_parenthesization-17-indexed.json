@@ -1,0 +1,22 @@
+{
+  "task": "is_valid_parenthesization",
+  "seed": 17,
+  "interface": "indexed",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.813,
+      "cap": 512,
+      "prompt": "Return the original absolute line number and its complete corrected Python line with indentation. Omit the number from replacement.\n{\"contract\": \"whether a string of parentheses is properly nested\", \"source\": \"2 |def is_valid_parenthesization(parens):\\n3 |    depth = 0\\n4 |    for paren in parens:\\n5 |        if paren == '(':\\n6 |            depth += 1\\n7 |        else:\\n8 |            depth -= 1\\n9 |            if depth < 0:\\n10 |                return False\\n11 |\\n12 |    return True\", \"evidence\": [{\"args\": [\"\"], \"expected\": true, \"actual\": true, \"passed\": true}, {\"args\": [\"(()\"], \"expected\": false, \"actual\": true, \"passed\": false}, {\"args\": [\")(\"], \"expected\": false, \"actual\": false, \"passed\": true}, {\"args\": [\"(())\"], \"expected\": true, \"actual\": true, \"passed\": true}]}",
+      "response": "{\n  \"line\": 10,\n  \"replacement\": \"    depth -= 1\\n    if depth < 0:\\n        return False\"\n}",
+      "input_tokens": 231,
+      "output_tokens": 38
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "replacement must contain exactly one Python line",
+  "seconds": 1.8130000000237487
+}

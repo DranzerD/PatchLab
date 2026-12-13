@@ -1,0 +1,93 @@
+{
+  "development": {
+    "legacy": {
+      "observations": 6,
+      "infrastructure_errors": 0,
+      "valid": 0,
+      "verified": 0,
+      "input_tokens": 1174,
+      "output_tokens": 453
+    },
+    "indexed": {
+      "observations": 6,
+      "infrastructure_errors": 0,
+      "valid": 0,
+      "verified": 0,
+      "input_tokens": 1286,
+      "output_tokens": 176
+    },
+    "function": {
+      "observations": 6,
+      "infrastructure_errors": 0,
+      "valid": 0,
+      "verified": 0,
+      "input_tokens": 1192,
+      "output_tokens": 111
+    },
+    "statement": {
+      "observations": 6,
+      "infrastructure_errors": 0,
+      "valid": 4,
+      "verified": 4,
+      "input_tokens": 1228,
+      "output_tokens": 214
+    }
+  },
+  "heldout_single_shot": {
+    "legacy": {
+      "observations": 17,
+      "infrastructure_errors": 0,
+      "valid": 5,
+      "verified": 1,
+      "input_tokens": 3996,
+      "output_tokens": 2261
+    },
+    "function": {
+      "observations": 17,
+      "infrastructure_errors": 1,
+      "valid": 2,
+      "verified": 0,
+      "input_tokens": 3802,
+      "output_tokens": 1545
+    },
+    "statement": {
+      "observations": 17,
+      "infrastructure_errors": 0,
+      "valid": 13,
+      "verified": 3,
+      "input_tokens": 4149,
+      "output_tokens": 761
+    }
+  },
+  "typed_followup": {
+    "trials": 17,
+    "verified": 3,
+    "graded": 3,
+    "false_acceptances": 0,
+    "attempts": 37,
+    "valid": 24,
+    "duplicates": 9,
+    "executed": 15,
+    "regression_free": 11,
+    "regression_eligible": 14,
+    "attempts_per_trial": 2.176470588235294,
+    "mean_seconds": 9.08364705882353,
+    "median_seconds": 8.75,
+    "input_tokens": 21015,
+    "output_tokens": 3488,
+    "role_calls": {
+      "investigator": 17,
+      "repair": 37,
+      "reviewer": 12,
+      "tester": 3
+    },
+    "generated_inputs": 3,
+    "unique_catches": 0,
+    "verdicts": {
+      "duplicate_stop": 9,
+      "rejected": 5,
+      "verified": 3
+    }
+  },
+  "changed_verdicts": {}
+}

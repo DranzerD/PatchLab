@@ -1,0 +1,22 @@
+{
+  "task": "is_valid_parenthesization",
+  "seed": 29,
+  "interface": "legacy",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.672,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"whether a string of parentheses is properly nested\", \"source\": \"def is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\", \"evidence\": [{\"args\": [\"\"], \"expected\": true, \"actual\": true, \"passed\": true}, {\"args\": [\"(()\"], \"expected\": false, \"actual\": true, \"passed\": false}, {\"args\": [\")(\"], \"expected\": false, \"actual\": false, \"passed\": true}, {\"args\": [\"(())\"], \"expected\": true, \"actual\": true, \"passed\": true}]}",
+      "response": "{\n  \"old\": \"    if depth < 0:\\n        return False\",\n  \"new\": \"    if depth < 0:\\n        return False\",\n  \"explanation\": \"This line is already correct and doesn't need change. The code checks if the depth becomes negative, which would indicate an unmatched closing parenthesis, and returns False immediately.\"\n}",
+      "input_tokens": 203,
+      "output_tokens": 76
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "Change exactly one line. Matching context is optional.",
+  "seconds": 2.6719999999622814
+}

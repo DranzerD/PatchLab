@@ -1,0 +1,20 @@
+[
+  {
+    "trial": "quicksort-17-full.json",
+    "task": "quicksort",
+    "passed": 32,
+    "total": 32
+  },
+  {
+    "trial": "sieve-17-full.json",
+    "task": "sieve",
+    "passed": 32,
+    "total": 32
+  },
+  {
+    "trial": "to_base-17-full.json",
+    "task": "to_base",
+    "passed": 32,
+    "total": 32
+  }
+]

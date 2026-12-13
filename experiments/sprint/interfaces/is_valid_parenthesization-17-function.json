@@ -1,0 +1,22 @@
+{
+  "task": "is_valid_parenthesization",
+  "seed": 17,
+  "interface": "function",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 0.844,
+      "cap": 512,
+      "prompt": "Return the complete corrected function definition. Preserve all lines except the single faulty line, including blank lines and indentation.\n{\"contract\": \"whether a string of parentheses is properly nested\", \"source\": \"def is_valid_parenthesization(parens):\\n    depth = 0\\n    for paren in parens:\\n        if paren == '(':\\n            depth += 1\\n        else:\\n            depth -= 1\\n            if depth < 0:\\n                return False\\n\\n    return True\", \"evidence\": [{\"args\": [\"\"], \"expected\": true, \"actual\": true, \"passed\": true}, {\"args\": [\"(()\"], \"expected\": false, \"actual\": true, \"passed\": false}, {\"args\": [\")(\"], \"expected\": false, \"actual\": false, \"passed\": true}, {\"args\": [\"(())\"], \"expected\": true, \"actual\": true, \"passed\": true}]}",
+      "response": "{\"function\": \"is_valid_parenthesization\"}",
+      "input_tokens": 206,
+      "output_tokens": 15
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "error": "Expected exactly one changed body line; observed 20 differing aligned lines and net length change -10",
+  "seconds": 0.8439999999827705
+}

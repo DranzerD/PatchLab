@@ -1,0 +1,79 @@
+{
+  "task": "quicksort",
+  "interface": "legacy",
+  "seed": 17,
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "budget": 512,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "split_sha256": "2c5bb916c88924850dd3327bdc4f632f5b73a1238b44a0e6998b38513b64ef16",
+  "baseline": [
+    {
+      "args": [
+        []
+      ],
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "args": [
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "passed": false
+    },
+    {
+      "args": [
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 1.859,
+      "cap": 512,
+      "prompt": "Return the exact old and new lines with indentation and a short explanation. Change exactly one line.\n{\"contract\": \"return array in ascending order preserving duplicates\", \"function\": \"def quicksort(arr):\\n    if not arr:\\n        return []\\n\\n    pivot = arr[0]\\n    lesser = quicksort([x for x in arr[1:] if x < pivot])\\n    greater = quicksort([x for x in arr[1:] if x > pivot])\\n    return lesser + [pivot] + greater\", \"observations\": [{\"args\": [[]], \"expected\": [], \"actual\": [], \"passed\": true}, {\"args\": [[2, 1, 2]], \"expected\": [1, 2, 2], \"actual\": [1, 2], \"passed\": false}, {\"args\": [[3, 2, 1]], \"expected\": [1, 2, 3], \"actual\": [1, 2, 3], \"passed\": true}]}",
+      "response": "{\n  \"old\": \"    if not arr:\\n        return []\",\n  \"new\": \"    if not arr:\\n        return []\",\n  \"explanation\": \"This line is already correct and doesn't need change.\"\n}",
+      "input_tokens": 224,
+      "output_tokens": 50
+    }
+  ],
+  "valid": false,
+  "verified": false,
+  "proposal": {
+    "old": "    if not arr:\n        return []",
+    "new": "    if not arr:\n        return []",
+    "explanation": "This line is already correct and doesn't need change."
+  },
+  "transport_errors": [],
+  "error": "Change exactly one line. Matching context is optional.",
+  "seconds": 2.327999999979511
+}

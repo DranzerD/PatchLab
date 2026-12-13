@@ -1,0 +1,124 @@
+{
+  "task": "kth",
+  "seed": 31,
+  "mode": "single",
+  "interface": "block",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "budget": 512,
+  "attempts": [
+    {
+      "proposal": {
+        "location": "12",
+        "replacement": [
+          "    return kth(above, k - num_less)"
+        ]
+      },
+      "valid": false,
+      "validation_error": "Omit the inherited indentation on the first replacement line"
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "seconds": 2.015,
+      "cap": 512,
+      "prompt": "Correct the observed failure. Replace one numbered source line by 1 to 3 Python lines. The host adds the original indentation. Use four extra spaces for nested code. Preserve the signature.\n{\"contract\": \"zero-based kth smallest array value\", \"function\": \"1: def kth(arr, k):\\n2:     pivot = arr[0]\\n3:     below = [x for x in arr if x < pivot]\\n4:     above = [x for x in arr if x > pivot]\\n5: \\n6:     num_less = len(below)\\n7:     num_lessoreq = len(arr) - len(above)\\n8: \\n9:     if k < num_less:\\n10:         return kth(below, k)\\n11:     elif k >= num_lessoreq:\\n12:         return kth(above, k)\\n13:     else:\\n14:         return pivot\", \"observations\": [{\"args\": [[1, 3, 2], 2], \"expected\": 3, \"actual\": {\"error\": \"IndexError\", \"frames\": [[\"kth\", 12], [\"kth\", 12], [\"kth\", 2]], \"message\": \"list index out of range\"}, \"passed\": false}, {\"args\": [[2, 1], 0], \"expected\": 1, \"actual\": 1, \"passed\": true}, {\"args\": [[5], 0], \"expected\": 5, \"actual\": 5, \"passed\": true}], \"failing_path_scores\": [[12, 1.0], [2, 0.577], [3, 0.577], [4, 0.577], [6, 0.577], [7, 0.577]]}",
+      "response": "{\n  \"location\": \"12\",\n  \"replacement\": [\n    \"    return kth(above, k - num_less)\"\n  ]\n}",
+      "input_tokens": 413,
+      "output_tokens": 40
+    }
+  ],
+  "split_seed": 39271,
+  "source_hash": "505b7d8079de35173a8371dc40e6064d12f597441e1e7c49b782ed3892c37e7b",
+  "split_hash": "ca6b972926e8cbab661877f82341da03f6eb771ceafb38fe771c6403e52ccd8b",
+  "baseline": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          2
+        ],
+        2
+      ],
+      "expected": 3,
+      "actual": {
+        "error": "IndexError",
+        "frames": [
+          [
+            "kth",
+            12
+          ],
+          [
+            "kth",
+            12
+          ],
+          [
+            "kth",
+            2
+          ]
+        ],
+        "message": "list index out of range"
+      },
+      "passed": false,
+      "lines": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          1
+        ],
+        0
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "lines": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        14
+      ]
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        0
+      ],
+      "expected": 5,
+      "actual": 5,
+      "passed": true,
+      "lines": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        11,
+        14
+      ]
+    }
+  ],
+  "verdict": "rejected",
+  "remaining_tokens": 472,
+  "seconds": 2.5
+}

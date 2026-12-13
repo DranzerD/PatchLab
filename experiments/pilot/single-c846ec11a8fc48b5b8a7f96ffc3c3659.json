@@ -1,0 +1,65 @@
+{
+  "task": "quixbugs/gcd",
+  "source_sha256": "d68e155c2af40d787f617f03c596005edabee3d9e33626b9185d83650895636f",
+  "mode": "single",
+  "model": "qwen3:4b",
+  "seed": 42,
+  "cpu": false,
+  "image": "python@sha256:7fbad8e4652eae0186429a6f26cf5b23e27e8c6fd7ac4d0cfd7a6988cdeea1e1",
+  "output_budget": 2048,
+  "attempts": [
+    {
+      "error": "Return one complete old and new line including indentation"
+    }
+  ],
+  "calls": [
+    {
+      "role": "repair",
+      "prompt": "Fix gcd for nonnegative integers. Return JSON with old and new containing the exact complete lines including leading spaces, and explanation. Replace one line only.\n{\"source\": \"def gcd(a, b):\\n    if b == 0:\\n        return a\\n    else:\\n        return gcd(a % b, b)\\n\\n\\n\\\"\\\"\\\"\\nInput:\\n    a: A nonnegative int\\n    b: A nonnegative int\\n\\n\\nGreatest Common Divisor\\n\\nPrecondition:\\n    isinstance(a, int) and isinstance(b, int)\\n\\nOutput:\\n    The greatest int that divides evenly into a and b\\n\\nExample:\\n    >>> gcd(35, 21)\\n    7\\n\\n\\\"\\\"\\\"\\n\", \"feedback\": [{\"args\": [35, 21], \"expected\": 7, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [0, 9], \"expected\": 9, \"actual\": \"RecursionError\", \"passed\": false}, {\"args\": [18, 12], \"expected\": 6, \"actual\": \"RecursionError\", \"passed\": false}], \"diagnosis\": {}}",
+      "response": "{\n  \"source\": \"def gcd(a, b):\\n    if b == 0:\\n        return a\\n    else:\\n        return gcd(a % b, b)\\n\\n\\n\\\"\\\"\\\"\\nInput:\\n    a: A nonnegative int\\n    b: A nonnegative int\\n\\n\\nGreatest Common Divisor\\n\\nPrecondition:\\n    isinstance(a, int) and isinstance(b, int)\\n\\nOutput:\\n    The greatest int that divides evenly into a and b\\n\\nExample:\\n    >>> gcd(35, 21)\\n    \\n    7\\n\\n\\\"\\\"\\\"\",\n  \"feedback\": [\n    {\n      \"args\": [\n        35,\n        21\n      ],\n      \"expected\": 7,\n      \"actual\": \"RecursionError\",\n      \"passed\": false\n    },\n    {\n      \"args\": [\n        0,\n        9\n      ],\n      \"expected\": 9,\n      \"actual\": \"RecursionError\",\n      \"passed\": false\n    },\n    {\n      \"args\": [\n        18,\n        12\n      ],\n      \"expected\": 6,\n      \"actual\": \"RecursionError\",\n      \"passed\": false\n    }\n  ],\n  \"diagnosis\": {\n    \"issue\": \"RecursionError: maximum recursion depth exceeded\",\n    \"reason\": \"The current implementation uses recursion and for large inputs, the recursion depth exceeds the default recursion limit. However, the main issue here is that the function does not handle the case where a < b correctly, which leads to infinite recursion or stack overflow. In the current implementation, if a < b, then a % b will be a (since a < b), and the next call will be gcd(a, b) which is the same as the original call, leading to infinite recursion. For example, when a=35 and b=21, the first call is gcd(35,21), then gcd(14,21), then gcd(7,14), then gcd(7,7), then gcd(0,7), which is correct. Wait, but the problem says the function returns RecursionError for the examples. Let me check the examples again.\\n\\nWait, the problem says the function returns RecursionError for the examples. Let's see: for gcd(35,21), the function should work without recursion error. The recursion depth for gcd(35,21) is 3 steps: gcd(35,21) -> gcd(14,21) -> gcd(7,14) -> gcd(7,7) -> gcd(0,7) -> return 7. So it should work. But the feedback says it's a RecursionError. So maybe the issue is that the function is not handling the case where a < b correctly? Wait, no, the Euclidean algorithm works for a < b as well. Let's see: gcd(21,35) would be gcd(21, 35 % 21) = gcd(21, 14), which is the same as above.\\n\\nWait, the problem says the function returns RecursionError for the examples. Let me check the code again. The code is:\\n    if b == 0:\\n        return a\\n    else:\\n        return gcd(a % b, b)\\n\\nThis is the standard Euclidean algorithm. But the problem says it's causing RecursionError. Wait, maybe the issue is that the function is called with a < b, but the code handles it correctly. Let's test with a=0, b=9: gcd(0,9) -> b != 0, so gcd(0 % 9, 9) = gcd(0,9), which is the same as the original call, leading to infinite recursion. Ah! That's the problem. When a < b, a % b is a, so the next call is gcd(a, b), which is the same as the original call. Wait, no: for a=0, b=9: 0 % 9 is 0, so gcd(0,9) -> gcd(0,9) -> infinite recursion. For a=35, b=21: 35 % 21 = 14, so gcd(14,21) -> 14 % 21 = 14, so gcd(14,21) -> gcd(14,21) -> infinite recursion? Wait, no, the Euclidean algorithm is usually written as gcd(a,b) = gcd(b, a % b), so the order matters. The standard implementation is:\\n    def gcd(a, b):\\n        if b == 0:\\n            return a\\n        return gcd(b",
+      "input_tokens": 267,
+      "output_tokens": 1024
+    }
+  ],
+  "verdict": "rejected",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "baseline": [
+    {
+      "args": [
+        35,
+        21
+      ],
+      "expected": 7,
+      "actual": "RecursionError",
+      "passed": false
+    },
+    {
+      "args": [
+        7,
+        0
+      ],
+      "expected": 7,
+      "actual": 7,
+      "passed": true
+    },
+    {
+      "args": [
+        0,
+        9
+      ],
+      "expected": 9,
+      "actual": "RecursionError",
+      "passed": false
+    },
+    {
+      "args": [
+        18,
+        12
+      ],
+      "expected": 6,
+      "actual": "RecursionError",
+      "passed": false
+    }
+  ],
+  "seconds": 45.484
+}
